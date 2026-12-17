@@ -3574,9 +3574,17 @@
       color: var(--accent);
     }
     .event-date-pill {
-      font-size: 10.5px;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 10px;
       font-weight: 800;
-      padding: 2px 8px;
+      line-height: 1.2;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #ff269a;
       color: #ffffff;
@@ -4085,14 +4093,16 @@
     }
     .event-date-pill {
       display: inline-flex;
-      flex-direction: column;
-      align-items: flex-end;
+      flex-direction: row;
+      align-items: center;
       justify-content: center;
-      line-height: 1.25;
-      padding: 4px 9px;
-      border-radius: 10px;
-      text-align: right;
+      gap: 6px;
+      white-space: nowrap;
       flex-shrink: 0;
+      font-size: 10px;
+      line-height: 1.2;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
     .audio-sheet {
       max-width: 390px;
@@ -7666,20 +7676,22 @@
        v139 POLISH: 1-LINE SPEECH, GREY LOCKED FRAMES, CLEAN CORNER BTNS,
        NUMERIC NAV BADGES & PERMANENT CANVAS 5-ITEM BAR
        ========================================================= */
-    /* 1. Single-line Speech Bubble on Mobile */
+    /* 1. v194 Wrapping Speech Bubble (2-line max, zero ellipsis truncation) */
     #v2HomeSpeechMount .pet-speech-bubble {
-      height: 42px !important;
+      height: auto !important;
       min-height: 42px !important;
-      max-height: 42px !important;
-      padding: 0 13px !important;
-      overflow: hidden !important;
+      max-height: 64px !important;
+      max-width: 86% !important;
+      padding: 7px 14px !important;
+      overflow: visible !important;
     }
     #v2HomeSpeechMount #petSpeechText {
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      word-break: break-word !important;
       font-size: 11.5px !important;
-      line-height: 1.2 !important;
+      line-height: 1.32 !important;
       flex: 1 1 auto;
       min-width: 0;
     }
@@ -7887,8 +7899,8 @@
       overflow: visible !important;
       background: #eef3ff !important;
       border: 2.5px solid #2f0882 !important;
-      border-radius: 999px !important;
-      padding: 0 16px !important;
+      border-radius: 22px !important;
+      padding: 7px 15px !important;
     }
     #v2HomeSpeechMount .pet-speech-bubble::before {
       display: none !important;
@@ -8870,9 +8882,9 @@
     #v2HomeSpeechMount {
       position: relative;
       z-index: 6;
-      height: 42px !important;
-      min-height: 42px !important;
-      max-height: 42px !important;
+      height: auto !important;
+      min-height: 44px !important;
+      max-height: 68px !important;
       padding-bottom: 0 !important;
       margin-bottom: -6px !important;
     }
@@ -8884,9 +8896,9 @@
     /* Keep Desktop horizontal alignment pixel-perfect (42px height - 8px overlap + 12px gap = 46px) */
     @media (min-width: 960px) and (min-aspect-ratio: 11/10), (min-width: 1080px) {
       #v2HomeSpeechMount {
-        height: 42px !important;
-        min-height: 42px !important;
-        max-height: 42px !important;
+        height: auto !important;
+        min-height: 44px !important;
+        max-height: 68px !important;
         padding-bottom: 0 !important;
         margin-bottom: -8px !important;
       }
@@ -8909,10 +8921,12 @@
       }
       #v2HomeSpeechMount {
         position: absolute !important;
-        top: 6px !important;
+        top: 2px !important;
         left: 0 !important;
         right: 0 !important;
-        height: 42px !important;
+        height: auto !important;
+        min-height: 42px !important;
+        max-height: 64px !important;
         margin-bottom: 0 !important;
       }
       .v2-crew-deck {
@@ -10141,7 +10155,7 @@
           <button class="sheet-btn" id="btnGachaEquip" style="display:none;" data-i18n="gachaEquip">Equip</button>
           <button class="sheet-btn primary" id="btnGachaPull" style="grid-column: 1 / -1;" data-i18n="gachaDrawBtn">Draw Kuji</button>
         </div>
-        <button class="sheet-btn" id="btnStealthKujiSteal" type="button" style="display:none;width:100%;margin-top:6px;border-color:#ff269a;color:#ff269a;font-weight:800;">🥷 Stealth Pilfer (1/wk · Bond -20%)</button>
+        <button class="sheet-btn" id="btnStealthKujiSteal" type="button" style="display:none;width:100%;margin-top:6px;border-color:#ff269a;color:#ff269a;font-weight:800;">🥷</button>
       </div>
 
 
@@ -10167,7 +10181,7 @@
               <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
-          <div class="gacha-result-tag" id="rareResultTag" data-i18n="rareGachaDesc">80% Tier 3 · 20% Tier 4 · No Duplicates</div>
+          <div class="gacha-result-tag" id="rareResultTag"></div>
         </div>
 
         <div class="sheet-actions-row" style="grid-template-columns:1fr 1.5fr;">
@@ -10920,18 +10934,18 @@
       const CUSTOM_ITEM_MIGRATIONS = {};
       const CUSTOM_ITEM_INTERACTIONS = {};
       const CUSTOM_TIER_RATES = {"1":50,"2":33,"3":15,"4":2};
-      const CUSTOM_EVENTS = [{"id":"ev_1","enabled":true,"names":{"en":"New Year Celebration","zh-Hant":"New Year Celebration","zh-Hans":"New Year Celebration","ja":"New Year Celebration","ko":"New Year Celebration","th":"New Year Celebration"},"startAt":"2026-12-01T00:00","endAt":"2027-01-31T23:59","bannerDataUrl":null,"bannerFileName":"","poolItems":[{"itemId":"item_8","origFileName":"[Holy]xmas-cloth_02.png","keyName":"xmas-cloth_02","tier":2,"weight":1},{"itemId":"item_156","origFileName":"ad_Captain Cap_04.png","keyName":"ad_Captain Cap_04","tier":4,"weight":1},{"itemId":"item_157","origFileName":"Arrow_03.png","keyName":"Arrow_03","tier":3,"weight":1},{"itemId":"item_158","origFileName":"Chinese Zombie Hat_04.png","keyName":"Chinese Zombie Hat_04","tier":4,"weight":1},{"itemId":"item_159","origFileName":"NOL_Miner Helment_02.png","keyName":"NOL_Miner Helment_02","tier":2,"weight":1},{"itemId":"item_160","origFileName":"Christmas Hat_02.png","keyName":"Christmas Hat_02","tier":2,"weight":1},{"itemId":"item_161","origFileName":"Knife_03.png","keyName":"Knife_03","tier":3,"weight":1},{"itemId":"item_162","origFileName":"[MonsterMask]Devil Horns_04.png","keyName":"Devil Horns_04","tier":4,"weight":1},{"itemId":"item_163","origFileName":"Zelda Hat_02.png","keyName":"Zelda Hat_02","tier":2,"weight":1},{"itemId":"item_164","origFileName":"Triangle Head Scraf_02.png","keyName":"Triangle Head Scraf_02","tier":2,"weight":1},{"itemId":"item_165","origFileName":"Plant_02.png","keyName":"Plant_02","tier":2,"weight":1},{"itemId":"item_166","origFileName":"Small Crown_04.png","keyName":"Small Crown_04","tier":4,"weight":1},{"itemId":"item_167","origFileName":"[Holy]NOL_Halo_04.png","keyName":"NOL_Halo_04","tier":4,"weight":1},{"itemId":"item_168","origFileName":"[Holy]First Aid Helmet_02.png","keyName":"First Aid Helmet_02","tier":2,"weight":1},{"itemId":"item_217","origFileName":"Bubble Gum_02.png","keyName":"Bubble Gum_02","tier":2,"weight":1},{"itemId":"item_246","origFileName":"[Holy]nose_b_02.png","keyName":"nose_b_02","tier":2,"weight":1},{"itemId":"item_247","origFileName":"[MonsterMask]nose_02.png","keyName":"nose_02","tier":2,"weight":1}],"useCustomRates":false,"tierRates":{"1":50,"2":33,"3":15,"4":2},"pityCount":10,"dailyCap":0,"totalCap":0,"currency":"gem","cost":10,"postEndAction":"keep_limited"}];
+      const CUSTOM_EVENTS = [{"id":"ev_1","enabled":true,"names":{"en":"New Year Celebration","zh-Hant":"新年慶典","zh-Hans":"新年庆典","ja":"ニューイヤー祝祭","ko":"신년 축제","th":"ฉลองปีใหม่"},"startAt":"2026-12-01T00:00","endAt":"2027-01-31T23:59","bannerDataUrl":null,"bannerFileName":"","poolItems":[{"itemId":"item_8","origFileName":"[Holy]xmas-cloth_02.png","keyName":"xmas-cloth_02","tier":2,"weight":1},{"itemId":"item_156","origFileName":"ad_Captain Cap_04.png","keyName":"ad_Captain Cap_04","tier":4,"weight":1},{"itemId":"item_157","origFileName":"Arrow_03.png","keyName":"Arrow_03","tier":3,"weight":1},{"itemId":"item_158","origFileName":"Chinese Zombie Hat_04.png","keyName":"Chinese Zombie Hat_04","tier":4,"weight":1},{"itemId":"item_159","origFileName":"NOL_Miner Helment_02.png","keyName":"NOL_Miner Helment_02","tier":2,"weight":1},{"itemId":"item_160","origFileName":"Christmas Hat_02.png","keyName":"Christmas Hat_02","tier":2,"weight":1},{"itemId":"item_161","origFileName":"Knife_03.png","keyName":"Knife_03","tier":3,"weight":1},{"itemId":"item_162","origFileName":"[MonsterMask]Devil Horns_04.png","keyName":"Devil Horns_04","tier":4,"weight":1},{"itemId":"item_163","origFileName":"Zelda Hat_02.png","keyName":"Zelda Hat_02","tier":2,"weight":1},{"itemId":"item_164","origFileName":"Triangle Head Scraf_02.png","keyName":"Triangle Head Scraf_02","tier":2,"weight":1},{"itemId":"item_165","origFileName":"Plant_02.png","keyName":"Plant_02","tier":2,"weight":1},{"itemId":"item_166","origFileName":"Small Crown_04.png","keyName":"Small Crown_04","tier":4,"weight":1},{"itemId":"item_167","origFileName":"[Holy]NOL_Halo_04.png","keyName":"NOL_Halo_04","tier":4,"weight":1},{"itemId":"item_168","origFileName":"[Holy]First Aid Helmet_02.png","keyName":"First Aid Helmet_02","tier":2,"weight":1},{"itemId":"item_217","origFileName":"Bubble Gum_02.png","keyName":"Bubble Gum_02","tier":2,"weight":1},{"itemId":"item_246","origFileName":"[Holy]nose_b_02.png","keyName":"nose_b_02","tier":2,"weight":1},{"itemId":"item_247","origFileName":"[MonsterMask]nose_02.png","keyName":"nose_02","tier":2,"weight":1}],"useCustomRates":false,"tierRates":{"1":50,"2":33,"3":15,"4":2},"pityCount":0,"dailyCap":0,"totalCap":0,"currency":"gem","cost":10,"postEndAction":"keep_limited"}];
       const CUSTOM_RARE_KUJI = {"enabled":true,"poolMode":"auto_t3_t4","customItems":[],"t3Pct":80,"t4Pct":20,"cost":20,"pityCount":5,"pityTargetTier":4,"pityResetMode":"reset","freeDrawsCountPity":true,"dailyCap":0,"totalCap":0,"reqLv":1,"reqMilestoneId":"","badgeText":"限定","tiedEventId":""};
-      const CUSTOM_PITY_CONFIG = {"normal":{"pityCount":5,"targetTier":4,"resetMode":"reset","freeCountsPity":true},"rare":{"pityCount":5,"targetTier":4,"resetMode":"reset","freeCountsPity":true},"event":{"pityCount":5,"targetTier":4,"resetMode":"reset","freeCountsPity":true}};
+      const CUSTOM_PITY_CONFIG = {"normal":{"pityCount":0,"targetTier":4,"resetMode":"reset","freeCountsPity":true},"rare":{"pityCount":5,"targetTier":4,"resetMode":"reset","freeCountsPity":true},"event":{"pityCount":0,"targetTier":4,"resetMode":"reset","freeCountsPity":true}};
       const CUSTOM_EXPEDITIONS = [{"id":"easy","nameKey":"expEasy","enabled":true,"icon":"🌲","difficulty":"easy","names":{"en":"Pixel Forest","zh-Hant":"像素森林","zh-Hans":"像素森林","ja":"ピクセルの森","ko":"픽셀 숲","th":"ป่าพิกเซล"},"descs":{"en":"Gentle 1-hour stroll for starter loot.","zh-Hant":"輕鬆 1 小時森林尋寶。","zh-Hans":"轻松 1 小时森林寻宝。","ja":"1時間の気楽な森の探索。","ko":"가벼운 1시간 숲 탐험.","th":"สำรวจป่า 1 ชม. สบายๆ"},"minRooms":3,"maxRooms":5,"hours":1,"gemMin":0,"gemMax":3,"dropMin":1,"dropMax":2,"poolFilter":"ALL","foodDrops":"Pixel Berry","variantRisk":0,"reqLv":1,"reqBondLv":1,"prereqId":"","dailyCap":0,"weeklyCap":0,"startDate":"","endDate":""},{"id":"normal","nameKey":"expNormal","enabled":true,"icon":"💎","difficulty":"normal","names":{"en":"Gem Cavern","zh-Hant":"寶石洞窟","zh-Hans":"宝石洞窟","ja":"宝石の洞窟","ko":"보석 동굴","th":"ถ้ำอัญมณี"},"descs":{"en":"3-hour cavern expedition with crystal risk.","zh-Hant":"3 小時洞窟探索，有機會觸發變體異變。","zh-Hans":"3 小时洞窟探索，有机会触发变体异变。","ja":"3時間の洞窟探検。変異リスクあり。","ko":"3시간 동굴 탐험. 변이 위험 있음.","th":"สำรวจถ้ำ 3 ชม. มีโอกาสกลายพันธุ์"},"minRooms":4,"maxRooms":6,"hours":3,"gemMin":2,"gemMax":6,"dropMin":2,"dropMax":6,"poolFilter":"ALL","foodDrops":"Crystal Candy","variantRisk":5,"reqLv":2,"reqBondLv":1,"prereqId":"easy","dailyCap":0,"weeklyCap":0,"startDate":"","endDate":""},{"id":"hard","nameKey":"expHard","enabled":true,"icon":"🐉","difficulty":"hard","names":{"en":"Dragon Peak","zh-Hant":"巨龍之巔","zh-Hans":"巨龙之巅","ja":"ドラゴンピーク","ko":"드래곤 피크","th":"ยอดเขามังกร"},"descs":{"en":"6-hour high-stakes summit for rich loot & Scholar notes.","zh-Hant":"6 小時極限遠征，高回報且學者裝可帶回線索。","zh-Hans":"6 小时极限远征，高回报且学者装可带回线索。","ja":"6時間の高難度遠征。学者セットでメモ獲得。","ko":"6시간 고난도 원정. 학자 세트로 힌트 획득.","th":"สำรวจระดับสูง 6 ชม. รางวัลใหญ่"},"minRooms":5,"maxRooms":10,"hours":6,"gemMin":5,"gemMax":15,"dropMin":6,"dropMax":12,"poolFilter":"ALL","foodDrops":"Golden Waffle","variantRisk":8,"reqLv":3,"reqBondLv":2,"prereqId":"normal","dailyCap":0,"weeklyCap":0,"startDate":"","endDate":""}];
-      const CUSTOM_EFFECTS = [{"id":"fx_holy_light","name":"淨化光 (Purification Light)","kind":"builtin","color":"#fde047","offsetX":0,"offsetY":-2,"scale":1,"opacity":0.95,"speed":1,"loop":false,"trigger":"purify","layer":"front","boundTags":["holy"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":8,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_overclock","name":"過載電弧 (Overclock Zap)","kind":"builtin","color":"#38bdf8","offsetX":0,"offsetY":-1,"scale":1,"opacity":0.95,"speed":1,"loop":true,"trigger":"overclock","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":10,"fps":12,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_steam","name":"蒸氣雲團 (Steam Puff)","kind":"builtin","color":"#e2e8f0","offsetX":2,"offsetY":-5,"scale":1,"opacity":1,"speed":0.9,"loop":true,"trigger":"walk","layer":"front","boundTags":["waterproof"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":6,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_blossom","name":"五瓣開花 (Blossom Petals)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":-3,"scale":1,"opacity":0.95,"speed":1,"loop":false,"trigger":"equip","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":8,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_warning","name":"危險警告 (Warning ⚠)","kind":"builtin","color":"#dc269a","offsetX":0,"offsetY":-1,"scale":1,"opacity":1,"speed":1.2,"loop":true,"trigger":"warning","layer":"behind","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":4,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_celebrate","name":"慶祝星雨 (Celebration)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":-4,"scale":1.1,"opacity":1,"speed":1.1,"loop":false,"trigger":"expedition_return","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_levelup","name":"升級星衝 (Level Up)","kind":"builtin","color":"#fde047","offsetX":0,"offsetY":0,"scale":1.2,"opacity":0.95,"speed":1,"loop":false,"trigger":"levelup","layer":"behind","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_kuji_glow","name":"抽獎衝擊波 (Kuji Shockwave)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":0,"scale":1.25,"opacity":0.95,"speed":1.2,"loop":false,"trigger":"kuji","layer":"behind","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":12,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_cursed_fog","name":"詛咒紫煙 (Cursed Smoke)","kind":"builtin","color":"#7e22ce","offsetX":0,"offsetY":-2,"scale":1,"opacity":1,"speed":0.8,"loop":true,"trigger":"idle","layer":"behind","boundTags":["cursed"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":6,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_flame_aura","name":"抗火烈焰 (Flame Aura)","kind":"builtin","color":"#f97316","offsetX":1,"offsetY":0,"scale":1.7,"opacity":0.9,"speed":1,"loop":true,"trigger":"idle","layer":"behind","boundTags":["fireproof"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2}];
+      const CUSTOM_EFFECTS = [{"id":"fx_holy_light","name":"淨化光 (Purification Light)","kind":"builtin","color":"#fde047","offsetX":0,"offsetY":-2,"scale":1,"opacity":0.95,"speed":1,"loop":false,"trigger":"purify","layer":"front","boundTags":["holy"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":8,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_overclock","name":"過載電弧 (Overclock Zap)","kind":"builtin","color":"#38bdf8","offsetX":0,"offsetY":-1,"scale":1,"opacity":0.95,"speed":1,"loop":true,"trigger":"overclock","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":10,"fps":12,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_steam","name":"蒸氣雲團 (Steam Puff)","kind":"builtin","color":"#e2e8f0","offsetX":2,"offsetY":-5,"scale":1,"opacity":1,"speed":0.9,"loop":true,"trigger":"walk","layer":"front","boundTags":["waterproof"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":6,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_blossom","name":"五瓣開花 (Blossom Petals)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":-3,"scale":1,"opacity":0.95,"speed":1,"loop":false,"trigger":"equip","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":8,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_warning","name":"危險警告 (Warning ⚠)","kind":"builtin","color":"#dc269a","offsetX":0,"offsetY":-1,"scale":1,"opacity":1,"speed":1.2,"loop":true,"trigger":"warning","layer":"behind","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":4,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_celebrate","name":"慶祝星雨 (Celebration)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":-4,"scale":1.1,"opacity":1,"speed":1.1,"loop":false,"trigger":"expedition_return","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_levelup","name":"升級星衝 (Level Up)","kind":"builtin","color":"#fde047","offsetX":0,"offsetY":0,"scale":1.2,"opacity":0.95,"speed":1,"loop":false,"trigger":"levelup","layer":"behind","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_kuji_glow","name":"抽獎衝擊波 (Kuji Shockwave)","kind":"builtin","color":"#ff269a","offsetX":0,"offsetY":0,"scale":1.25,"opacity":0.95,"speed":1.2,"loop":false,"trigger":"kuji","layer":"front","boundTags":[],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":12,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_cursed_fog","name":"詛咒紫煙 (Cursed Smoke)","kind":"builtin","color":"#7e22ce","offsetX":0,"offsetY":-2,"scale":1,"opacity":1,"speed":0.8,"loop":true,"trigger":"idle","layer":"behind","boundTags":["cursed"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":6,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2},{"id":"fx_flame_aura","name":"抗火烈焰 (Flame Aura)","kind":"builtin","color":"#f97316","offsetX":1,"offsetY":0,"scale":1.7,"opacity":0.9,"speed":1,"loop":true,"trigger":"idle","layer":"behind","boundTags":["fireproof"],"boundItems":[],"imgDataUrl":null,"imgFileName":"","imgW":22,"imgH":22,"frames":8,"fps":10,"enabled":true,"loopGapSec":0,"loopGapRandOn":false,"loopGapMin":0.5,"loopGapMax":2}];
       const CUSTOM_MILESTONES = [{"id":"ms_lv2","lv":2,"enabled":true,"hidden":false,"icon":"⛺","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":10,"rewardGem":20,"rewardItemKey":"","rewardTitle":"","unlockType":"none","unlockVal":0,"prereqId":"","rewardKey":"msReward2","names":{"en":"Stage 2 · Campfire","zh-Hant":"Lv.2 營地啟程","zh-Hans":"Lv.2 营地启程","ja":"Lv.2 キャンプ","ko":"Lv.2 캠프","th":"Lv.2 แคมป์"},"descs":{"en":"Unlock 10 items → +20 GEM","zh-Hant":"Unlock 10 items → +20 GEM","zh-Hans":"Unlock 10 items → +20 GEM","ja":"Unlock 10 items → +20 GEM","ko":"Unlock 10 items → +20 GEM","th":"Unlock 10 items → +20 GEM"}},{"id":"ms_lv3","lv":3,"enabled":true,"hidden":false,"icon":"🌲","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":30,"rewardGem":50,"rewardItemKey":"","rewardTitle":"","unlockType":"none","unlockVal":0,"prereqId":"ms_lv2","rewardKey":"msReward3","names":{"en":"Stage 3 · Forest","zh-Hant":"Lv.3 森林探險","zh-Hans":"Lv.3 森林探险","ja":"Lv.3 森の探検","ko":"Lv.3 숲 탐험","th":"Lv.3 สำรวจป่า"},"descs":{"en":"Unlock 30 items → +50 GEM","zh-Hant":"Unlock 30 items → +50 GEM","zh-Hans":"Unlock 30 items → +50 GEM","ja":"Unlock 30 items → +50 GEM","ko":"Unlock 30 items → +50 GEM","th":"Unlock 30 items → +50 GEM"}},{"id":"ms_lv4","lv":4,"enabled":true,"hidden":false,"icon":"💎","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":70,"rewardGem":0,"rewardItemKey":"","rewardTitle":"","unlockType":"canvas_hat","unlockVal":1,"prereqId":"ms_lv3","rewardKey":"msReward4","names":{"en":"Stage 4 · Crystal","zh-Hant":"Lv.4 寶石工藝","zh-Hans":"Lv.4 宝石工艺","ja":"Lv.4 クラフト","ko":"Lv.4 크래프트","th":"Lv.4 คริสตัล"},"descs":{"en":"Unlock 70 items → Canvas Hat","zh-Hant":"Unlock 70 items → Canvas Hat","zh-Hans":"Unlock 70 items → Canvas Hat","ja":"Unlock 70 items → Canvas Hat","ko":"Unlock 70 items → Canvas Hat","th":"Unlock 70 items → Canvas Hat"}},{"id":"ms_lv5","lv":5,"enabled":true,"hidden":false,"icon":"🗼","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":140,"rewardGem":0,"rewardItemKey":"","rewardTitle":"","unlockType":"crew_5","unlockVal":1,"prereqId":"ms_lv4","rewardKey":"msReward5","names":{"en":"Stage 5 · Tower","zh-Hant":"Lv.5 旅團擴編","zh-Hans":"Lv.5 旅团扩编","ja":"Lv.5 クルー拡張","ko":"Lv.5 크루 확장","th":"Lv.5 หอคอย"},"descs":{"en":"Unlock 140 items → Crew Slot 5","zh-Hant":"Unlock 140 items → Crew Slot 5","zh-Hans":"Unlock 140 items → Crew Slot 5","ja":"Unlock 140 items → Crew Slot 5","ko":"Unlock 140 items → Crew Slot 5","th":"Unlock 140 items → Crew Slot 5"}},{"id":"ms_lv6","lv":6,"enabled":true,"hidden":false,"icon":"🏰","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":220,"rewardGem":100,"rewardItemKey":"","rewardTitle":"","unlockType":"kuji_cap","unlockVal":5,"prereqId":"ms_lv5","rewardKey":"msReward6","names":{"en":"Stage 6 · Citadel","zh-Hant":"Lv.6 城堡大師","zh-Hans":"Lv.6 城堡大师","ja":"Lv.6 シタデル","ko":"Lv.6 성채","th":"Lv.6 ปราสาท"},"descs":{"en":"Unlock 220 items → +100 GEM & Kuji Cap +5","zh-Hant":"Unlock 220 items → +100 GEM & Kuji Cap +5","zh-Hans":"Unlock 220 items → +100 GEM & Kuji Cap +5","ja":"Unlock 220 items → +100 GEM & Kuji Cap +5","ko":"Unlock 220 items → +100 GEM & Kuji Cap +5","th":"Unlock 220 items → +100 GEM & Kuji Cap +5"}},{"id":"ms_lv7","lv":7,"enabled":true,"hidden":false,"icon":"👑","iconDataUrl":null,"iconFileName":"","condType":"owned_items","target":300,"rewardGem":0,"rewardItemKey":"","rewardTitle":"Pixel Sovereign","unlockType":"none","unlockVal":0,"prereqId":"ms_lv6","rewardKey":"msReward7","names":{"en":"Stage 7 · Crown","zh-Hant":"Lv.7 像素王者","zh-Hans":"Lv.7 像素王者","ja":"Lv.7 クラウン","ko":"Lv.7 크라운","th":"Lv.7 ราชาพิกเซล"},"descs":{"en":"Unlock 300 items → Sovereign Crown","zh-Hant":"Unlock 300 items → Sovereign Crown","zh-Hans":"Unlock 300 items → Sovereign Crown","ja":"Unlock 300 items → Sovereign Crown","ko":"Unlock 300 items → Sovereign Crown","th":"Unlock 300 items → Sovereign Crown"}}];
-      const CUSTOM_SHOP_ITEMS = [{"id":"slot4","enabled":true,"icon":"🏠","type":"crew_slot","price":20,"effectVal":4,"maxVal":4,"maxBuys":1,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 4","zh-Hant":"解鎖第 4 格 Crew","zh-Hans":"解锁第 4 格 Crew","ja":"クルー枠 4 解放","ko":"크루 슬롯 4 해제","th":"ปลดล็อกช่องลูกเรือ 4"},"descs":{"en":"Expand your Crew to 4 slots","zh-Hant":"Expand your Crew to 4 slots","zh-Hans":"Expand your Crew to 4 slots","ja":"Expand your Crew to 4 slots","ko":"Expand your Crew to 4 slots","th":"Expand your Crew to 4 slots"}},{"id":"slot6","enabled":true,"icon":"🏠","type":"crew_slot","price":30,"effectVal":6,"maxVal":6,"maxBuys":1,"reqLv":1,"prereqId":"slot4","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 6","zh-Hant":"解鎖第 6 格 Crew","zh-Hans":"解锁第 6 格 Crew","ja":"クルー枠 6 解放","ko":"크루 슬롯 6 해제","th":"ปลดล็อกช่องลูกเรือ 6"},"descs":{"en":"Expand your Crew to 6 slots","zh-Hant":"Expand your Crew to 6 slots","zh-Hans":"Expand your Crew to 6 slots","ja":"Expand your Crew to 6 slots","ko":"Expand your Crew to 6 slots","th":"Expand your Crew to 6 slots"}},{"id":"slot8","enabled":true,"icon":"🏠","type":"crew_slot","price":40,"effectVal":8,"maxVal":8,"maxBuys":1,"reqLv":2,"prereqId":"slot6","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 8","zh-Hant":"解鎖第 8 格 Crew","zh-Hans":"解锁第 8 格 Crew","ja":"クルー枠 8 解放","ko":"크루 슬롯 8 해제","th":"ปลดล็อกช่องลูกเรือ 8"},"descs":{"en":"Expand your Crew to 8 slots","zh-Hant":"Expand your Crew to 8 slots","zh-Hans":"Expand your Crew to 8 slots","ja":"Expand your Crew to 8 slots","ko":"Expand your Crew to 8 slots","th":"Expand your Crew to 8 slots"}},{"id":"slot10","enabled":true,"icon":"🏠","type":"crew_slot","price":50,"effectVal":10,"maxVal":10,"maxBuys":1,"reqLv":3,"prereqId":"slot8","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 10","zh-Hant":"解鎖第 10 格 Crew","zh-Hans":"解锁第 10 格 Crew","ja":"クルー枠 10 解放","ko":"크루 슬롯 10 해제","th":"ปลดล็อกช่องลูกเรือ 10"},"descs":{"en":"Expand your Crew to 10 slots","zh-Hant":"Expand your Crew to 10 slots","zh-Hans":"Expand your Crew to 10 slots","ja":"Expand your Crew to 10 slots","ko":"Expand your Crew to 10 slots","th":"Expand your Crew to 10 slots"}},{"id":"hair_draw","enabled":true,"icon":"🎨","type":"canvas_part","price":20,"effectVal":1,"maxVal":1,"maxBuys":1,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Unlock Canvas Hair","zh-Hant":"解鎖 Canvas 髮型繪製","zh-Hans":"解锁 Canvas 发型绘制","ja":"キャンバス髪型解放","ko":"캔버스 헤어 해제","th":"ปลดล็อกวาดทรงผม"},"descs":{"en":"Draw custom Hair in 22×22 Canvas","zh-Hant":"Draw custom Hair in 22×22 Canvas","zh-Hans":"Draw custom Hair in 22×22 Canvas","ja":"Draw custom Hair in 22×22 Canvas","ko":"Draw custom Hair in 22×22 Canvas","th":"Draw custom Hair in 22×22 Canvas"}},{"id":"kuji_cap","enabled":true,"icon":"🎟️","type":"kuji_cap","price":20,"effectVal":2,"maxVal":25,"maxBuys":5,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Kuji Draw Cap +2","zh-Hant":"一番賞抽獎上限 +2","zh-Hans":"一番赏抽奖上限 +2","ja":"くじ上限 +2","ko":"쿠지 상한 +2","th":"เพิ่มโควต้าสุ่ม +2"},"descs":{"en":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","zh-Hant":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","zh-Hans":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","ja":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","ko":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","th":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)"}},{"id":"gallery_cap","enabled":true,"icon":"🧰","type":"gallery_cap","price":20,"effectVal":3,"maxVal":99,"maxBuys":99,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Treasure Chest +3","zh-Hant":"自繪百寶箱容量 +3","zh-Hans":"自绘百宝箱容量 +3","ja":"宝箱スロット +3","ko":"보물상자 용량 +3","th":"ขยายกล่องสมบัติ +3"},"descs":{"en":"Store +3 more custom Canvas artworks","zh-Hant":"Store +3 more custom Canvas artworks","zh-Hans":"Store +3 more custom Canvas artworks","ja":"Store +3 more custom Canvas artworks","ko":"Store +3 more custom Canvas artworks","th":"Store +3 more custom Canvas artworks"}}];
+      const CUSTOM_SHOP_ITEMS = [{"id":"slot4","enabled":true,"icon":"🏠","type":"crew_slot","price":20,"effectVal":4,"maxVal":4,"maxBuys":1,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 4","zh-Hant":"解鎖第 4 格 Crew","zh-Hans":"解锁第 4 格 Crew","ja":"クルー枠 4 解放","ko":"크루 슬롯 4 해제","th":"ปลดล็อกช่องลูกเรือ 4"},"descs":{"en":"Expand your Crew to 4 slots","zh-Hant":"擴充 Crew 至 4 格","zh-Hans":"扩充 Crew 至 4 格","ja":"Crew を4枠に拡張","ko":"Crew를 4칸으로 확장","th":"ขยาย Crew เป็น 4 ช่อง"}},{"id":"slot6","enabled":true,"icon":"🏠","type":"crew_slot","price":30,"effectVal":6,"maxVal":6,"maxBuys":1,"reqLv":1,"prereqId":"slot4","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 6","zh-Hant":"解鎖第 6 格 Crew","zh-Hans":"解锁第 6 格 Crew","ja":"クルー枠 6 解放","ko":"크루 슬롯 6 해제","th":"ปลดล็อกช่องลูกเรือ 6"},"descs":{"en":"Expand your Crew to 6 slots","zh-Hant":"擴充 Crew 至 6 格","zh-Hans":"扩充 Crew 至 6 格","ja":"Crew を6枠に拡張","ko":"Crew를 6칸으로 확장","th":"ขยาย Crew เป็น 6 ช่อง"}},{"id":"slot8","enabled":true,"icon":"🏠","type":"crew_slot","price":40,"effectVal":8,"maxVal":8,"maxBuys":1,"reqLv":2,"prereqId":"slot6","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 8","zh-Hant":"解鎖第 8 格 Crew","zh-Hans":"解锁第 8 格 Crew","ja":"クルー枠 8 解放","ko":"크루 슬롯 8 해제","th":"ปลดล็อกช่องลูกเรือ 8"},"descs":{"en":"Expand your Crew to 8 slots","zh-Hant":"擴充 Crew 至 8 格","zh-Hans":"扩充 Crew 至 8 格","ja":"Crew を8枠に拡張","ko":"Crew를 8칸으로 확장","th":"ขยาย Crew เป็น 8 ช่อง"}},{"id":"slot10","enabled":true,"icon":"🏠","type":"crew_slot","price":50,"effectVal":10,"maxVal":10,"maxBuys":1,"reqLv":3,"prereqId":"slot8","startDate":"","endDate":"","names":{"en":"Unlock Crew Slot 10","zh-Hant":"解鎖第 10 格 Crew","zh-Hans":"解锁第 10 格 Crew","ja":"クルー枠 10 解放","ko":"크루 슬롯 10 해제","th":"ปลดล็อกช่องลูกเรือ 10"},"descs":{"en":"Expand your Crew to 10 slots","zh-Hant":"擴充 Crew 至 10 格","zh-Hans":"扩充 Crew 至 10 格","ja":"Crew を10枠に拡張","ko":"Crew를 10칸으로 확장","th":"ขยาย Crew เป็น 10 ช่อง"}},{"id":"hair_draw","enabled":true,"icon":"🎨","type":"canvas_part","price":20,"effectVal":1,"maxVal":1,"maxBuys":1,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Unlock Canvas Hair","zh-Hant":"解鎖 Canvas 髮型繪製","zh-Hans":"解锁 Canvas 发型绘制","ja":"キャンバス髪型解放","ko":"캔버스 헤어 해제","th":"ปลดล็อกวาดทรงผม"},"descs":{"en":"Draw custom Hair in 22×22 Canvas","zh-Hant":"喺 22×22 Canvas 自繪髮型","zh-Hans":"在 22×22 Canvas 自绘发型","ja":"22×22 Canvasで髪型を描く","ko":"22×22 Canvas에서 헤어 그리기","th":"วาดทรงผมใน Canvas 22×22"}},{"id":"kuji_cap","enabled":true,"icon":"🎟️","type":"kuji_cap","price":20,"effectVal":2,"maxVal":25,"maxBuys":5,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Kuji Draw Cap +2","zh-Hant":"一番賞抽獎上限 +2","zh-Hans":"一番赏抽奖上限 +2","ja":"くじ上限 +2","ko":"쿠지 상한 +2","th":"เพิ่มโควต้าสุ่ม +2"},"descs":{"en":"Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)","zh-Hant":"一番賞抽獎上限 +2（每次升級 +2，Lv.6 最高 25 次）","zh-Hans":"一番赏抽奖上限 +2（每次升级 +2，Lv.6 最高 25 次）","ja":"一番くじ上限+2（Lv.6で最大25回）","ko":"이치방쿠지 상한 +2 (Lv.6 최대 25회)","th":"เพิ่มโควตากาชา +2 (สูงสุด 25 ครั้งที่ Lv.6)"}},{"id":"gallery_cap","enabled":true,"icon":"🧰","type":"gallery_cap","price":20,"effectVal":3,"maxVal":99,"maxBuys":99,"reqLv":1,"prereqId":"","startDate":"","endDate":"","names":{"en":"Treasure Chest +3","zh-Hant":"自繪百寶箱容量 +3","zh-Hans":"自绘百宝箱容量 +3","ja":"宝箱スロット +3","ko":"보물상자 용량 +3","th":"ขยายกล่องสมบัติ +3"},"descs":{"en":"Store +3 more custom Canvas artworks","zh-Hant":"自繪百寶箱容量 +3","zh-Hans":"自绘百宝箱容量 +3","ja":"カスタム作品の保存枠+3","ko":"커스텀 작품 보관 +3","th":"เก็บผลงาน Canvas เพิ่ม +3 ชิ้น"}}];
       const CUSTOM_SPECIES_CONFIG = {"species":[{"id":"human","name":"Human","label":"人類","bondRate":1,"petMult":1,"feedMult":1,"strollMult":1,"adjDangerOn":true,"adjChance":15,"adjNote":"⚠ 鄰近喪屍每日有機會被感染 (15%)","allowedPersonalities":["tsundere","pessimist","adhd","chuuni","sweet"],"speech":[{"en":"Ready for an adventure!","zh-Hant":"今日去邊度冒險好呢？","zh-Hans":"今天去哪里冒险好呢？","ja":"冒険に出かけよう！","ko":"오늘 모험 가볼까?","th":"พร้อมผจญภัยแล้ว!"}]},{"id":"monkey","name":"Monkey","label":"猴子","bondRate":1.05,"petMult":1.1,"feedMult":1.2,"strollMult":1.1,"adjDangerOn":true,"adjChance":15,"adjNote":"⚠ 鄰近喪屍有機會感染；3 隻猴子同排每日掉落食物","allowedPersonalities":["adhd","sweet","tsundere","chuuni"],"speech":[{"en":"Ook! Got bananas?","zh-Hant":"吱吱！有香蕉食未呀？","zh-Hans":"吱吱！有香蕉吃了吗？","ja":"ウキッ！バナナある？","ko":"끼익! 바나나 있어?","th":"เจี๊ยก! มีกล้วยไหม?"}]},{"id":"alien","name":"Alien","label":"外星人","bondRate":1,"petMult":0.9,"feedMult":1,"strollMult":1.15,"adjDangerOn":true,"adjChance":12,"adjNote":"與機械人相鄰可觸發 Overclock；00:00-05:00 夜間飛碟訪客","allowedPersonalities":["chuuni","adhd","pessimist","tsundere"],"speech":[{"en":"Earthling fashion is fascinating.","zh-Hant":"地球人嘅穿搭真係有趣！","zh-Hans":"地球人的穿搭真有趣！","ja":"地球のファッションは面白い。","ko":"지구인 패션 흥미롭군.","th":"แฟชั่นชาวโลกน่าสนใจจัง"}]},{"id":"robot","name":"Robot","label":"機械人","bondRate":0.95,"petMult":1.2,"feedMult":0.9,"strollMult":1,"adjDangerOn":true,"adjChance":15,"adjNote":"⚠ 鄰近冰/水元素有機過載短路，摸頭可維修","allowedPersonalities":["tsundere","pessimist","chuuni"],"speech":[{"en":"Beep boop! Systems nominal.","zh-Hant":"嗶嗶！所有系統運作正常。","zh-Hans":"哔哔！所有系统运作正常。","ja":"ピポパ！システム正常。","ko":"삐빅! 시스템 정상.","th":"บี๊บๆ ระบบปกติ"}]},{"id":"zombie","name":"Zombie","label":"喪屍","bondRate":0.9,"petMult":1,"feedMult":1.1,"strollMult":0.9,"adjDangerOn":true,"adjChance":15,"adjNote":"⚠ 危險種族：每日有機傳染無防禦鄰居；鄰近 Holy 15% 淨化","allowedPersonalities":["pessimist","chuuni","tsundere"],"speech":[{"en":"Braaains... or snacks?","zh-Hant":"唔...有冇宵夜食呀？","zh-Hans":"唔...有没有宵夜吃呀？","ja":"うぅ…おやつ欲しい…","ko":"으으… 간식 좀…","th":"อืออ... มีขนมไหม?"}]},{"id":"bone","name":"Bone","label":"骷髏","bondRate":1,"petMult":1,"feedMult":0.8,"strollMult":1.1,"adjDangerOn":false,"adjChance":0,"adjNote":"無害種族，免疫喪屍感染","allowedPersonalities":["chuuni","tsundere","pessimist","adhd"],"speech":[{"en":"Rattle rattle!","zh-Hant":"咔啦咔啦！我最輕身！","zh-Hans":"咔啦咔啦！我最轻盈！","ja":"カタカタ！身軽だぜ！","ko":"달그락! 가볍다!","th":"กร๊อบแกร๊บ! ตัวเบาสุดๆ"}]},{"id":"element","name":"Element","label":"元素","bondRate":1.1,"petMult":1,"feedMult":1,"strollMult":1.1,"adjDangerOn":true,"adjChance":18,"adjNote":"⚠ 火×冰相鄰有機融化變體；水滴可收集 GEM","allowedPersonalities":["chuuni","sweet","adhd","tsundere"],"speech":[{"en":"Feel the elemental spark!","zh-Hant":"感受元素嘅共鳴啦！","zh-Hans":"感受元素的共鸣吧！","ja":"エレメントの共鳴を感じろ！","ko":"원소의 공명을 느껴봐!","th":"สัมผัสพลังแห่งธาตุสิ!"}]}],"personalities":[{"id":"tsundere","enabled":true,"weight":2,"bondBonusPct":0,"expBonusPct":5,"style":"Sharp-tongued","allowedSpecies":[],"excludedSpecies":[],"names":{"en":"Tsundere","zh-Hant":"毒舌傲嬌","zh-Hans":"毒舌傲娇","ja":"ツンデレ","ko":"츤데레","th":"ซึนเดเระ"},"desc":"嘴賤心軟，遠征效率微幅提升"},{"id":"pessimist","enabled":true,"weight":2,"bondBonusPct":5,"expBonusPct":0,"style":"Push-Pull","allowedSpecies":[],"excludedSpecies":[],"names":{"en":"Pessimist","zh-Hant":"悲觀逃避","zh-Hans":"悲观逃避","ja":"ネガティブ","ko":"비관적","th":"มองโลกแง่ร้าย"},"desc":"又愛又避，安撫摸頭獲得較高親密度"},{"id":"adhd","enabled":true,"weight":2,"bondBonusPct":0,"expBonusPct":8,"style":"Hyper Chaotic","allowedSpecies":[],"excludedSpecies":[],"names":{"en":"Chaotic ADHD","zh-Hant":"大上大落","zh-Hans":"大起大落","ja":"ハイテンション","ko":"과몰입","th":"ไฮเปอร์"},"desc":"精力爆棚，遠征獎勵機率略高"},{"id":"chuuni","enabled":true,"weight":2,"bondBonusPct":3,"expBonusPct":5,"style":"Dreamer","allowedSpecies":[],"excludedSpecies":[],"names":{"en":"Chuunibyou","zh-Hant":"中二病","zh-Hans":"中二病","ja":"中二病","ko":"중2병","th":"จูนิเบียว"},"desc":"愛幻想，對稀有變體特別感興趣"},{"id":"sweet","enabled":true,"weight":1,"bondBonusPct":10,"expBonusPct":0,"style":"Friendly","allowedSpecies":[],"excludedSpecies":[],"names":{"en":"Sweet","zh-Hant":"元氣可愛","zh-Hans":"元气可爱","ja":"素直で可愛い","ko":"다정다감","th":"น่ารักสดใส"},"desc":"親和力高，Bond 成長最快"}],"origDnaBaseOrder":["Alien","Bone","Elements","Human","Monkey","Robot","Zombie"]};
       const CUSTOM_BLINK_CONFIG = {"species":{"human":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"monkey":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot":{"mode":"off","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"element":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}},"variants":{"default_human_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color b_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color a_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color b_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color d_03":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color c_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color e_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"default_monkey color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color b_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color d_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"diamond rock_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"ice_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"lava rock_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rainbow_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rock_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"soul_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"shadow_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire monkey_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}}};
       const CUSTOM_FOODS = [{"id":"banana","reqBond":1,"coinCost":0,"bondXp":3,"buffType":"bond_2x","buffVal":2,"durMs":300000,"favDna":["monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M8,1h1v1h-1zM7,2h1v1h-1zM9,2h1v1h-1zM6,3h1v1h-1zM9,3h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM5,5h1v1h-1zM9,5h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM3,7h1v1h-1zM7,7h1v1h-1zM2,8h1v1h-1zM6,8h1v1h-1zM1,9h1v1h-1zM5,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1z'/><path fill='#8A5C41' d='M8,2h1v1h-1zM8,3h1v1h-1zM2,9h1v1h-1z'/><path fill='#FFD12A' d='M7,3h1v1h-1zM7,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1z'/><path fill='#FFF3B0' d='M8,4h1v1h-1zM8,5h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1zM5,8h1v1h-1z'/></svg>","px":[[7,1,"#300983"],[8,1,"#300983"],[9,1,"#300983"],[6,2,"#300983"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#8A5C41"],[10,2,"#300983"],[7,3,"#300983"],[8,3,"#8A5C41"],[9,3,"#300983"],[6,4,"#300983"],[7,4,"#FFF3B0"],[8,4,"#FFF3B0"],[9,4,"#FACC15"],[10,4,"#300983"],[6,5,"#300983"],[7,5,"#FFF3B0"],[8,5,"#FACC15"],[9,5,"#FACC15"],[10,5,"#300983"],[5,6,"#300983"],[6,6,"#FFF3B0"],[7,6,"#FACC15"],[8,6,"#FACC15"],[9,6,"#EBA000"],[10,6,"#300983"],[1,7,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[4,7,"#300983"],[5,7,"#FFF3B0"],[6,7,"#FACC15"],[7,7,"#FACC15"],[8,7,"#EBA000"],[9,7,"#EBA000"],[10,7,"#300983"],[0,8,"#300983"],[1,8,"#8A5C41"],[2,8,"#FFF3B0"],[3,8,"#FFF3B0"],[4,8,"#FFD12A"],[5,8,"#FACC15"],[6,8,"#FACC15"],[7,8,"#EBA000"],[8,8,"#EBA000"],[9,8,"#300983"],[1,9,"#300983"],[2,9,"#FFD12A"],[3,9,"#FFD12A"],[4,9,"#FFD12A"],[5,9,"#EBA000"],[6,9,"#EBA000"],[7,9,"#EBA000"],[8,9,"#300983"],[2,10,"#300983"],[3,10,"#300983"],[4,10,"#EBA000"],[5,10,"#EBA000"],[6,10,"#300983"],[7,10,"#300983"],[4,11,"#300983"],[5,11,"#300983"]],"crumbs":["#EBA000","#FACC15","#FFF3B0"],"name":{"en":"Pixel Banana","zh-Hant":"香甜香蕉","zh-Hans":"香甜香蕉","ja":"ドットバナナ","ko":"픽셀 바나나","th":"กล้วยพิกเซล"},"desc":{"en":"2× Bond XP (5m)","zh-Hant":"親密度 XP ×2 (5分鐘)","zh-Hans":"亲密度 XP ×2 (5分钟)","ja":"なかよしXP 2倍 (5分)","ko":"친밀도 XP 2배 (5분)","th":"XP ความสนิท 2 เท่า (5น.)"},"react":{"en":"Sweet banana! Full of energy!","zh-Hant":"好香甜嘅香蕉！食完充滿活力！","zh-Hans":"好香甜的香蕉！吃完充满活力！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":3,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"bond_mult","val":2,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAvUlEQVR4AZSQLQ7CQBCFH3UchgQcmoQToMAjUCgMCao3wHADUFwBgyGYIggJhgMABoVA0H6TbLNtuk3a5MvOdN57+xOp4Vdr6Lbjv8PlBg0IJ6ODHPSYgobLd9Xa7gdoxEpPEzSQmDw7WmzmOh/Xoq81MITffcqSU7kDaaQ78ef6KhoQ+ITEuCKEvAQi47RTOXk4i5VfmoJX0GMpI4vhCJCV8sX0dgdMvf5Y8E5u/DdhWczADBSYABFQAzOfFAAA//8yYfrAAAAABklEQVQDAKuJbY9vuF4+AAAAAElFTkSuQmCC"},{"id":"peach","reqBond":2,"coinCost":0,"bondXp":4,"buffType":"care_drop","buffVal":0.05,"durMs":300000,"favDna":["human","gold"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1z'/><path fill='#FF77BC' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#FFC2EB' d='M3,4h1v1h-1zM3,5h1v1h-1zM4,6h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#34D399"],[6,2,"#34D399"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FF77BC"],[4,3,"#FF77BC"],[5,3,"#FF77BC"],[6,3,"#CF3F87"],[7,3,"#FF77BC"],[8,3,"#FF77BC"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FF77BC"],[3,4,"#FFC2EB"],[4,4,"#FF77BC"],[5,4,"#FF77BC"],[6,4,"#FF77BC"],[7,4,"#CF3F87"],[8,4,"#FF77BC"],[9,4,"#CF3F87"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FF77BC"],[3,5,"#FFC2EB"],[4,5,"#FF77BC"],[5,5,"#FF77BC"],[6,5,"#FF77BC"],[7,5,"#FF77BC"],[8,5,"#FF77BC"],[9,5,"#CF3F87"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FF77BC"],[3,6,"#FF77BC"],[4,6,"#FFC2EB"],[5,6,"#FF77BC"],[6,6,"#FF77BC"],[7,6,"#FF77BC"],[8,6,"#CF3F87"],[9,6,"#CF3F87"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FF77BC"],[4,7,"#FF77BC"],[5,7,"#FF77BC"],[6,7,"#FF77BC"],[7,7,"#FF77BC"],[8,7,"#CF3F87"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FF77BC"],[5,8,"#FF77BC"],[6,8,"#FF77BC"],[7,8,"#CF3F87"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#CF3F87"],[6,9,"#CF3F87"],[7,9,"#300983"],[5,10,"#300983"],[6,10,"#300983"]],"crumbs":["#FF77BC","#CF3F87","#34D399"],"name":{"en":"Juicy Peach","zh-Hant":"多汁蜜桃","zh-Hans":"多汁蜜桃","ja":"ジューシー桃","ko":"달콤 복숭아","th":"พีชฉ่ำๆ"},"desc":{"en":"Interact Drop +5% (5m)","zh-Hant":"互動掉寶率 +5% (5分鐘)","zh-Hans":"互动掉宝率 +5% (5分钟)","ja":"お世話ドロップ +5% (5分)","ko":"교감 드롭 +5% (5분)","th":"โอกาสดรอป +5% (5น.)"},"react":{"en":"Juicy peach~ Feeling lucky!","zh-Hant":"好甜好多汁嘅蜜桃！尋寶運 UP！","zh-Hans":"好甜好多汁的蜜桃！寻宝运 UP！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":4,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":5,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAwElEQVR4AXSNsQ3CMBRED5SGBViAAQgFEczAFPSIDajYgJaChhWYAZQUhDUoaGkiQd5HtmyTRLr4/v179lA9Xz7af1C67gQoZuVYCB9CEcASUaTUFE+OSB6geN8uharzRMfNyzwzO0cZQMBCq6nLlS/mqm+VzaciEx0GAzBdAkrzGLg8FL5C2b2CRwbU791gdrgyS0A/5//rshEdAgMwBB4iaMXtYbmN5AEGB1FEaZlOBBAAUUR4slB/AEuKCJ/qCwAA//86eY7eAAAABklEQVQDACnkWRnKob17AAAAAElFTkSuQmCC"},{"id":"meat","reqBond":3,"coinCost":0,"bondXp":5,"buffType":"rare_kuji","buffVal":0.35,"durMs":300000,"favDna":["human","monkey"],"svg":"<svg viewBox='0 0 17 10' shape-rendering='crispEdges'><path fill='#300983' d='M2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM0,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM0,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM16,5h1v1h-1zM0,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM0,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM1,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1z'/><path fill='#C83737' d='M2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM1,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM11,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM10,6h1v1h-1zM1,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1zM2,8h1v1h-1zM10,8h1v1h-1z'/><path fill='#FFF5E1' d='M2,2h1v1h-1zM3,2h1v1h-1zM2,3h1v1h-1zM5,3h1v1h-1zM5,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM14,5h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1z'/><path fill='#F7B8B8' d='M4,2h1v1h-1zM5,2h1v1h-1zM3,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM6,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1z'/><path fill='#E2574C' d='M8,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1z'/><path fill='#E5D0B1' d='M12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1z'/><path fill='#962328' d='M8,7h1v1h-1zM9,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1z'/></svg>","px":[[2,0,"#300983"],[3,0,"#300983"],[4,0,"#300983"],[5,0,"#300983"],[6,0,"#300983"],[7,0,"#300983"],[8,0,"#300983"],[9,0,"#300983"],[10,0,"#300983"],[1,1,"#300983"],[2,1,"#C83737"],[3,1,"#C83737"],[4,1,"#C83737"],[5,1,"#C83737"],[6,1,"#C83737"],[7,1,"#C83737"],[8,1,"#C83737"],[9,1,"#C83737"],[10,1,"#C83737"],[11,1,"#300983"],[0,2,"#300983"],[1,2,"#C83737"],[2,2,"#FFF5E1"],[3,2,"#FFF5E1"],[4,2,"#F7B8B8"],[5,2,"#F7B8B8"],[6,2,"#C83737"],[7,2,"#C83737"],[8,2,"#E2574C"],[9,2,"#E2574C"],[10,2,"#E2574C"],[11,2,"#C83737"],[12,2,"#300983"],[0,3,"#300983"],[1,3,"#C83737"],[2,3,"#FFF5E1"],[3,3,"#F7B8B8"],[4,3,"#C83737"],[5,3,"#FFF5E1"],[6,3,"#F7B8B8"],[7,3,"#C83737"],[8,3,"#C83737"],[9,3,"#C83737"],[10,3,"#C83737"],[11,3,"#C83737"],[12,3,"#300983"],[14,3,"#300983"],[15,3,"#300983"],[0,4,"#300983"],[1,4,"#C83737"],[2,4,"#F7B8B8"],[3,4,"#C83737"],[4,4,"#C83737"],[5,4,"#FFF5E1"],[6,4,"#F7B8B8"],[7,4,"#C83737"],[8,4,"#C83737"],[9,4,"#C83737"],[10,4,"#C83737"],[11,4,"#C83737"],[12,4,"#300983"],[13,4,"#300983"],[14,4,"#FFF5E1"],[15,4,"#FFF5E1"],[16,4,"#300983"],[0,5,"#300983"],[1,5,"#C83737"],[2,5,"#FFF5E1"],[3,5,"#FFF5E1"],[4,5,"#F7B8B8"],[5,5,"#FFF5E1"],[6,5,"#F7B8B8"],[7,5,"#C83737"],[8,5,"#C83737"],[9,5,"#C83737"],[10,5,"#C83737"],[11,5,"#300983"],[12,5,"#E5D0B1"],[13,5,"#E5D0B1"],[14,5,"#FFF5E1"],[15,5,"#E5D0B1"],[16,5,"#300983"],[0,6,"#300983"],[1,6,"#C83737"],[2,6,"#FFF5E1"],[3,6,"#F7B8B8"],[4,6,"#F7B8B8"],[5,6,"#FFF5E1"],[6,6,"#F7B8B8"],[7,6,"#C83737"],[8,6,"#C83737"],[9,6,"#C83737"],[10,6,"#C83737"],[11,6,"#300983"],[12,6,"#E5D0B1"],[13,6,"#E5D0B1"],[14,6,"#E5D0B1"],[15,6,"#300983"],[16,6,"#300983"],[0,7,"#300983"],[1,7,"#C83737"],[2,7,"#F7B8B8"],[3,7,"#F7B8B8"],[4,7,"#FFF5E1"],[5,7,"#FFF5E1"],[6,7,"#F7B8B8"],[7,7,"#C83737"],[8,7,"#962328"],[9,7,"#962328"],[10,7,"#C83737"],[11,7,"#300983"],[12,7,"#300983"],[13,7,"#FFF5E1"],[14,7,"#FFF5E1"],[15,7,"#300983"],[1,8,"#300983"],[2,8,"#C83737"],[3,8,"#F7B8B8"],[4,8,"#F7B8B8"],[5,8,"#962328"],[6,8,"#962328"],[7,8,"#962328"],[8,8,"#962328"],[9,8,"#962328"],[10,8,"#C83737"],[11,8,"#300983"],[13,8,"#300983"],[14,8,"#300983"],[2,9,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"],[9,9,"#300983"],[10,9,"#300983"]],"crumbs":["#C83737","#F7B8B8","#FFF5E1","#E5D0B1"],"name":{"en":"Bone Meat","zh-Hant":"大口肉棒","zh-Hans":"大口肉棒","ja":"骨付き肉","ko":"뼈다귀 고기","th":"เนื้อติดกระดูก"},"desc":{"en":"Rare Kuji +35% (5m)","zh-Hant":"抽賞稀有度 UP (5分鐘)","zh-Hans":"抽赏稀有度 UP (5分钟)","ja":"レアくじ率 +35% (5分)","ko":"레어 쿠지 +35% (5분)","th":"โอกาสคุจิแรร์ +35% (5น.)"},"react":{"en":"Big meat on the bone! Power up!","zh-Hant":"大啖食肉棒！抽賞氣勢大增！","zh-Hans":"大口吃肉棒！抽赏气势大增！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":35,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"bone","reqBond":4,"coinCost":0,"bondXp":6,"buffType":"care_drop","buffVal":0.08,"durMs":300000,"favDna":["bone"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M2,2h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM10,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1z'/><path fill='#FFFFFF' d='M2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1z'/><path fill='#CBD5E1' d='M4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1z'/></svg>","px":[[2,2,"#300983"],[3,2,"#300983"],[8,2,"#300983"],[9,2,"#300983"],[1,3,"#300983"],[2,3,"#FFFFFF"],[3,3,"#FFFFFF"],[4,3,"#300983"],[5,3,"#300983"],[6,3,"#300983"],[7,3,"#300983"],[8,3,"#FFFFFF"],[9,3,"#FFFFFF"],[10,3,"#300983"],[0,4,"#300983"],[1,4,"#FFFFFF"],[2,4,"#FFFFFF"],[3,4,"#FFFFFF"],[4,4,"#FFFFFF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#FFFFFF"],[8,4,"#FFFFFF"],[9,4,"#FFFFFF"],[10,4,"#FFFFFF"],[11,4,"#300983"],[1,5,"#300983"],[2,5,"#FFFFFF"],[3,5,"#FFFFFF"],[4,5,"#CBD5E1"],[5,5,"#CBD5E1"],[6,5,"#CBD5E1"],[7,5,"#CBD5E1"],[8,5,"#FFFFFF"],[9,5,"#FFFFFF"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFFFFF"],[3,6,"#FFFFFF"],[4,6,"#300983"],[5,6,"#300983"],[6,6,"#300983"],[7,6,"#300983"],[8,6,"#FFFFFF"],[9,6,"#FFFFFF"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[8,7,"#300983"],[9,7,"#300983"]],"crumbs":["#FFFFFF","#CBD5E1"],"name":{"en":"Crisp Bone","zh-Hant":"鈣質大骨頭","zh-Hans":"钙质大骨头","ja":"カリカリ骨","ko":"바삭 뼈다귀","th":"กระดูกกรุบกรอบ"},"desc":{"en":"Interact Drop +8% (5m)","zh-Hant":"互動掉寶率 +8% (5分鐘)","zh-Hans":"互动掉宝率 +8% (5分钟)","ja":"お世話ドロップ +8% (5分)","ko":"교감 드롭 +8% (5분)","th":"โอกาสดรอป +8% (5น.)"},"react":{"en":"Clack clack! Calcium maxed out!","zh-Hant":"喀啦喀啦！補鈣成功，尋寶率 +8%！","zh-Hans":"喀啦喀啦！补钙成功，寻宝率 +8%！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":8,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"candy","reqBond":5,"coinCost":0,"bondXp":7,"buffType":"dup_gem","buffVal":1,"durMs":300000,"favDna":["ghost","soul"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M1,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM1,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1z'/><path fill='#00F0FF' d='M1,3h1v1h-1zM10,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1z'/><path fill='#FF269A' d='M4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1z'/><path fill='#FFC2EB' d='M5,4h1v1h-1z'/></svg>","px":[[1,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[10,2,"#300983"],[0,3,"#300983"],[1,3,"#00F0FF"],[2,3,"#300983"],[3,3,"#300983"],[4,3,"#FF269A"],[5,3,"#FF269A"],[6,3,"#FF269A"],[7,3,"#FF269A"],[8,3,"#300983"],[9,3,"#300983"],[10,3,"#00F0FF"],[11,3,"#300983"],[0,4,"#300983"],[1,4,"#00F0FF"],[2,4,"#00F0FF"],[3,4,"#FF269A"],[4,4,"#FF269A"],[5,4,"#FFC2EB"],[6,4,"#FF269A"],[7,4,"#FF269A"],[8,4,"#C7056C"],[9,4,"#00F0FF"],[10,4,"#00F0FF"],[11,4,"#300983"],[0,5,"#300983"],[1,5,"#00F0FF"],[2,5,"#009FC7"],[3,5,"#FF269A"],[4,5,"#FF269A"],[5,5,"#FF269A"],[6,5,"#FF269A"],[7,5,"#C7056C"],[8,5,"#C7056C"],[9,5,"#009FC7"],[10,5,"#009FC7"],[11,5,"#300983"],[0,6,"#300983"],[1,6,"#00F0FF"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#FF269A"],[6,6,"#C7056C"],[7,6,"#C7056C"],[8,6,"#300983"],[9,6,"#300983"],[10,6,"#009FC7"],[11,6,"#300983"],[1,7,"#300983"],[4,7,"#300983"],[5,7,"#300983"],[6,7,"#300983"],[7,7,"#300983"],[10,7,"#300983"]],"crumbs":["#FF269A","#00F0FF","#C7056C"],"name":{"en":"Soul Candy","zh-Hant":"彩虹糖果","zh-Hans":"彩虹糖果","ja":"ソウルキャンディ","ko":"소울 캔디","th":"ลูกอมวิญญาณ"},"desc":{"en":"Dup Kuji +1 GEM (5m)","zh-Hant":"重複抽賞額外 +1 GEM (5分鐘)","zh-Hans":"重复抽赏额外 +1 GEM (5分钟)","ja":"重複くじ +1 GEM (5分)","ko":"중복 쿠지 +1 GEM (5분)","th":"คุจิซ้ำรับ +1 GEM (5น.)"},"react":{"en":"Sweet candy! Extra GEMs on duplicates!","zh-Hant":"好甜嘅糖果！重複抽賞多送 1 GEM！","zh-Hans":"好甜的糖果！重复抽赏多送 1 GEM！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":7,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"dup_gem_bonus","val":1,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4AbSOsQ3CMBBFPxYNE0QU7GBGYQcamAEq2IGGHbIAA6QjYgEKCpQJaJAg7yxbV0KkRHm+73/3bQf9+Q0LxNnhky9Ce7yPDjTb505UuC4qefAgz5QnYTDIKTqvrLCc3p3ooaEEVDfsE+vaanO/WRU96HclELcXLR9db6U/D2+mleglVwrtaz+J86OoQAgYBDwgRLUbEPkEtMf7aAsgfmX8wBcAAP//+OZEowAAAAZJREFUAwAs51gZ5iLCUQAAAABJRU5ErkJggg=="},{"id":"rotten","reqBond":6,"coinCost":0,"bondXp":8,"buffType":"rare_kuji","buffVal":0.6,"durMs":300000,"favDna":["zombie"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#7CB342' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/><path fill='#8E5B88' d='M7,3h1v1h-1zM8,3h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1z'/><path fill='#9CCC65' d='M3,4h1v1h-1zM8,6h1v1h-1z'/></svg>","px":[[3,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7CB342"],[4,3,"#7CB342"],[5,3,"#7CB342"],[6,3,"#EE919F"],[7,3,"#EE919F"],[8,3,"#8E5B88"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7CB342"],[3,4,"#9CCC65"],[4,4,"#7CB342"],[5,4,"#7CB342"],[6,4,"#EE919F"],[7,4,"#8E5B88"],[8,4,"#8E5B88"],[9,4,"#135D2D"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7CB342"],[3,5,"#7CB342"],[4,5,"#7CB342"],[5,5,"#EE919F"],[6,5,"#8E5B88"],[7,5,"#8E5B88"],[8,5,"#135D2D"],[9,5,"#135D2D"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#7CB342"],[3,6,"#7CB342"],[4,6,"#EE919F"],[5,6,"#8E5B88"],[6,6,"#7CB342"],[7,6,"#135D2D"],[8,6,"#9CCC65"],[9,6,"#135D2D"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#7CB342"],[4,7,"#7CB342"],[5,7,"#7CB342"],[6,7,"#135D2D"],[7,7,"#135D2D"],[8,7,"#135D2D"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#300983"],[5,8,"#300983"],[6,8,"#300983"],[7,8,"#300983"],[8,8,"#300983"]],"crumbs":["#7CB342","#135D2D","#8E5B88"],"name":{"en":"Rotten Jerky","zh-Hant":"特級腐肉","zh-Hans":"特级腐肉","ja":"熟成ジャーキー","ko":"숙성 육포","th":"เนื้อตากแห้ง"},"desc":{"en":"Rare Kuji +60% (5m)","zh-Hant":"抽賞稀有度大 UP (5分鐘)","zh-Hans":"抽赏稀有度大 UP (5分钟)","ja":"レアくじ率 +60% (5分)","ko":"레어 쿠지 +60% (5분)","th":"โอกาสคุจิแรร์ +60% (5น.)"},"react":{"en":"Urrrgh~ Zombie delicacy! Rare luck UP!","zh-Hant":"唔... 殭屍最愛嘅腐肉！稀有度大 UP！","zh-Hans":"唔... 僵尸最爱的腐肉！稀有度大 UP！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":60,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAw0lEQVR4AaSOMQsBYRzGH1cGH0FR4gsYrXaTdFn4CspiMkmxKJNVyXIZTQZWmXwBUgZJWY3c86/nzdWlLlfP+7/3939+3XlI+PwnlDODd1y+f8J9gcVasIOyHeXAtOtpcCfJBAIWC9mSuM354W7z2gicZILR8LjcTuEJdM8tqDz0lsZ0RARClZ/NDVgedyrELiYcX/3U2q8anBQXYHkWPOzem+6RX/lgh8AEvhBQUlhSuGOHcQIvXMSFOyUiCP6aiYUPAAAA///xZcY3AAAABklEQVQDAOoyWBk+RoRQAAAAAElFTkSuQmCC"},{"id":"bark","reqBond":1,"coinCost":10,"bondXp":5,"buffType":"instant_draw","buffVal":1,"durMs":0,"favDna":["rock","diamond","monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM2,2h1v1h-1zM9,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM2,8h1v1h-1zM9,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1z'/><path fill='#34D399' d='M3,2h1v1h-1zM4,2h1v1h-1zM3,3h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#5C3A21' d='M4,3h1v1h-1zM5,4h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM5,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/></svg>","px":[[3,1,"#300983"],[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[8,1,"#300983"],[1,2,"#300983"],[2,2,"#300983"],[3,2,"#34D399"],[4,2,"#34D399"],[5,2,"#C9A669"],[6,2,"#8A5C41"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#300983"],[0,3,"#300983"],[1,3,"#C9A669"],[2,3,"#300983"],[3,3,"#34D399"],[4,3,"#5C3A21"],[5,3,"#C9A669"],[6,3,"#8A5C41"],[7,3,"#8A5C41"],[8,3,"#8A5C41"],[9,3,"#300983"],[0,4,"#300983"],[1,4,"#C9A669"],[2,4,"#8A5C41"],[3,4,"#C9A669"],[4,4,"#8A5C41"],[5,4,"#5C3A21"],[6,4,"#C9A669"],[7,4,"#8A5C41"],[8,4,"#603E29"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#8A5C41"],[3,5,"#C9A669"],[4,5,"#8A5C41"],[5,5,"#5C3A21"],[6,5,"#C9A669"],[7,5,"#8A5C41"],[8,5,"#5C3A21"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#C9A669"],[4,6,"#8A5C41"],[5,6,"#5C3A21"],[6,6,"#8A5C41"],[7,6,"#8A5C41"],[8,6,"#5C3A21"],[9,6,"#300983"],[2,7,"#300983"],[3,7,"#8A5C41"],[4,7,"#8A5C41"],[5,7,"#8A5C41"],[6,7,"#8A5C41"],[7,7,"#603E29"],[8,7,"#5C3A21"],[9,7,"#300983"],[2,8,"#300983"],[3,8,"#8A5C41"],[4,8,"#8A5C41"],[5,8,"#603E29"],[6,8,"#603E29"],[7,8,"#603E29"],[8,8,"#603E29"],[9,8,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"]],"crumbs":["#8A5C41","#C9A669","#5C3A21"],"name":{"en":"Crunchy Bark","zh-Hant":"脆脆樹皮","zh-Hans":"脆脆树皮","ja":"カリカリ樹皮","ko":"바삭 나무껍질","th":"เปลือกไม้กรอบ"},"desc":{"en":"+1 Kuji Draw now!","zh-Hant":"立即 +1 抽賞次數！","zh-Hans":"立即 +1 抽赏次数！","ja":"一番くじ回数 +1 即回復！","ko":"이치방쿠지 횟수 즉시 +1!","th":"รับสิทธิ์สุ่มคุจิทันที +1!"},"react":{"en":"Crunch! Wild forest flavor +1 Draw!","zh-Hant":"卡滋卡滋！天然樹皮即送 +1 抽賞！","zh-Hans":"咔嚓咔嚓！天然树皮即送 +1 抽赏！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAxklEQVR4AZSPoQoCQRCGx2WDvoDBJKZL4hsIRqvtquGewmSxq8FgtVnFJFi1LAhiNohvoOFA/Rf+xdHl4Bb+nZ1/5tudNVJyKaBTG79i+r7TA2yyh7pAi+VN0sEuCHVCBgkaaCTZhMdo9C+gghvnJyftVlOms610+wlsOV/vPnIz7jGqZMMG87+Y50/l+RcArdY9VdhvLipn4gEmbMJY8H7HgacAGBAaIZytrSIEBYBjYTR3TEXp808SAYABKCbUKAXQLIpvAAAA///MhmPDAAAABklEQVQDACbvWhm1uhEPAAAAAElFTkSuQmCC"},{"id":"charcoal","reqBond":1,"coinCost":20,"bondXp":6,"buffType":"care_drop","buffVal":0.1,"durMs":300000,"favDna":["fire","lava"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#334155' d='M4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/><path fill='#1E293B' d='M5,3h1v1h-1zM4,4h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1z'/><path fill='#FF6B35' d='M5,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1z'/><path fill='#FFD12A' d='M5,5h1v1h-1z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#FFD12A"],[5,2,"#FFD12A"],[6,2,"#FF6B35"],[7,2,"#FF6B35"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFD12A"],[4,3,"#FF6B35"],[5,3,"#1E293B"],[6,3,"#94A3B8"],[7,3,"#94A3B8"],[8,3,"#FF6B35"],[9,3,"#300983"],[2,4,"#300983"],[3,4,"#FF6B35"],[4,4,"#1E293B"],[5,4,"#94A3B8"],[6,4,"#334155"],[7,4,"#334155"],[8,4,"#94A3B8"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#FF6B35"],[3,5,"#334155"],[4,5,"#334155"],[5,5,"#FFD12A"],[6,5,"#FF6B35"],[7,5,"#334155"],[8,5,"#334155"],[9,5,"#334155"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#94A3B8"],[3,6,"#334155"],[4,6,"#1E293B"],[5,6,"#FF6B35"],[6,6,"#FF6B35"],[7,6,"#334155"],[8,6,"#1E293B"],[9,6,"#334155"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#334155"],[4,7,"#334155"],[5,7,"#334155"],[6,7,"#334155"],[7,7,"#1E293B"],[8,7,"#334155"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#334155"],[5,8,"#334155"],[6,8,"#334155"],[7,8,"#334155"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#334155","#FF6B35","#1E293B"],"name":{"en":"Hot Charcoal","zh-Hant":"熾熱木炭","zh-Hans":"炽热木炭","ja":"アツアツ炭火","ko":"뜨끈 숯불","th":"ถ่านร้อนฉ่า"},"desc":{"en":"Interact Drop +10% (5m)","zh-Hant":"互動掉寶率 +10% (5分鐘)","zh-Hans":"互动掉宝率 +10% (5分钟)","ja":"お世話ドロップ +10% (5分)","ko":"교감 드롭 +10% (5분)","th":"โอกาสดรอป +10% (5น.)"},"react":{"en":"Toasty charcoal! Drop rate +10%!","zh-Hant":"熱辣辣木炭！互動掉寶率 +10%！","zh-Hans":"热辣辣木炭！互动掉宝率 +10%！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":10,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA1UlEQVR4AZSOrQoCURCFRwVBTAZBLJoNi8Gwj2I2WGwGg7Bpn8Ei/kS7D2BeUFgxmE0i+AAm0f2GvcvduxYXzjJz5nwztyx/fgWgXws/ttx9OYBgHO1ENdpLnAjPhjKAAUFZ1qUzbMjCD1UulAG6hfChKrN5INvNWgWos/SngG5Pzg+uXWm22jLxpnLq3TQCWPEvQgZDAQqz6fm4C8/CQ9pTpFLg/ApKq/FRLS5wCRGmf0eekCGgAAUGA2ojN4yfATQGAjTCY2aUAzAJ2MKzVQDs4a/6CwAA//86VTMdAAAABklEQVQDACm8Zhnw0OhPAAAAAElFTkSuQmCC"},{"id":"icecube","reqBond":1,"coinCost":30,"bondXp":8,"buffType":"rare_kuji","buffVal":0.85,"durMs":300000,"favDna":["ice","diamond","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M5,1h1v1h-1zM6,1h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#00F0FF' d='M5,2h1v1h-1zM6,2h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM7,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1z'/><path fill='#99F6FF' d='M5,3h1v1h-1zM4,4h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1z'/><path fill='#FFFFFF' d='M4,5h1v1h-1z'/></svg>","px":[[5,1,"#300983"],[6,1,"#300983"],[4,2,"#300983"],[5,2,"#00F0FF"],[6,2,"#00F0FF"],[7,2,"#300983"],[3,3,"#300983"],[4,3,"#00F0FF"],[5,3,"#99F6FF"],[6,3,"#99F6FF"],[7,3,"#00F0FF"],[8,3,"#300983"],[2,4,"#300983"],[3,4,"#00F0FF"],[4,4,"#99F6FF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#99F6FF"],[8,4,"#00F0FF"],[9,4,"#300983"],[2,5,"#300983"],[3,5,"#00F0FF"],[4,5,"#FFFFFF"],[5,5,"#FFFFFF"],[6,5,"#FFFFFF"],[7,5,"#FFFFFF"],[8,5,"#99F6FF"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#99F6FF"],[4,6,"#00C3D1"],[5,6,"#FFFFFF"],[6,6,"#FFFFFF"],[7,6,"#99F6FF"],[8,6,"#00C3D1"],[9,6,"#300983"],[3,7,"#300983"],[4,7,"#00F0FF"],[5,7,"#00C3D1"],[6,7,"#99F6FF"],[7,7,"#00C3D1"],[8,7,"#300983"],[4,8,"#300983"],[5,8,"#00F0FF"],[6,8,"#00C3D1"],[7,8,"#300983"],[5,9,"#300983"],[6,9,"#300983"]],"crumbs":["#00F0FF","#99F6FF","#FFFFFF"],"name":{"en":"Frost Crystal","zh-Hant":"極地冰晶","zh-Hans":"极地冰晶","ja":"氷の結晶","ko":"서리 결정","th":"ผลึกน้ำแข็ง"},"desc":{"en":"Rare Kuji +85% (5m)","zh-Hant":"稀有度極速 UP (5分鐘)","zh-Hans":"稀有度极速 UP (5分钟)","ja":"レアくじ率 +85% (5分)","ko":"레어 쿠지 +85% (5분)","th":"โอกาสคุจิแรร์ +85% (5น.)"},"react":{"en":"Chilly crystal! Rare items incoming!","zh-Hant":"冰涼透心！超稀有物品就快到手！","zh-Hans":"冰凉透心！超稀有物品快到手了！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":85,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApElEQVR4AZSMwQ2CQBBFPx5MOHuyCM1WYSnahJ60B6NlUANXEkITlMAR8iCz7C57geSHmT/v7UE7v6zgyvdIcm9tBMC2f4owp1IkAAD+jhJhpgslL3AAALyXEmGm42aSF6wADGck2/lHAsei7ujn/Afp0aw7pRfa4VV8Tx/pchWSwe5WiRsw8QILB3deJF5OYZhIoDApB3PfCJRIhDlNVkihcJ8AAAD//yidSlYAAAAGSURBVAMAdYRGGc73yN8AAAAASUVORK5CYII="},{"id":"goldapple","reqBond":1,"coinCost":40,"bondXp":12,"buffType":"golden_combo","buffVal":1,"durMs":300000,"favDna":["gold","diamond","soul","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1z'/><path fill='#FFD12A' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1z'/><path fill='#FFF3B0' d='M3,4h1v1h-1zM3,5h1v1h-1z'/><path fill='#F59E0B' d='M8,4h1v1h-1zM9,4h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#8A5C41"],[6,2,"#34D399"],[7,2,"#25AD7B"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFE070"],[4,3,"#FFE070"],[5,3,"#F59E0B"],[6,3,"#F59E0B"],[7,3,"#FFD12A"],[8,3,"#FFD12A"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FFE070"],[3,4,"#FFF9D6"],[4,4,"#FFE070"],[5,4,"#FFE070"],[6,4,"#FFD12A"],[7,4,"#FFD12A"],[8,4,"#FFD12A"],[9,4,"#F59E0B"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FFE070"],[3,5,"#FFF9D6"],[4,5,"#FFE070"],[5,5,"#FFE070"],[6,5,"#FFD12A"],[7,5,"#FFD12A"],[8,5,"#F59E0B"],[9,5,"#F59E0B"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFE070"],[3,6,"#FFE070"],[4,6,"#FFE070"],[5,6,"#FFD12A"],[6,6,"#FFD12A"],[7,6,"#FFD12A"],[8,6,"#F59E0B"],[9,6,"#F59E0B"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FFE070"],[4,7,"#FFD12A"],[5,7,"#FFD12A"],[6,7,"#FFD12A"],[7,7,"#F59E0B"],[8,7,"#F59E0B"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FFD12A"],[5,8,"#FFD12A"],[6,8,"#F59E0B"],[7,8,"#F59E0B"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#FFD12A","#FFE070","#F59E0B"],"name":{"en":"Golden Apple","zh-Hant":"星塵金蘋果","zh-Hans":"星尘金苹果","ja":"黄金リンゴ","ko":"황금 사과","th":"แอปเปิลทองคำ"},"desc":{"en":"+1 Draw & Rare +100% (5m)","zh-Hant":"+1 抽賞 & 稀有度極大 UP (5分鐘)","zh-Hans":"+1 抽赏 & 稀有度极大 UP (5分钟)","ja":"+1回＆レア率 +100% (5分)","ko":"+1회 & 레어 +100% (5분)","th":"+1 สิทธิ์ & แรร์ +100% (5น.)"},"react":{"en":"Legendary Golden Apple! Max luck!","zh-Hant":"傳說級金蘋果！+1 抽賞兼稀有度爆燈！","zh-Hans":"传说级金苹果！+1 抽赏兼稀有度爆棚！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":12,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":100,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA00lEQVR4AXSMIQsCQRCFR7F4VRBMFovNwyLY7i+YtGu5ZrKYLP4Bi3/AaDcIBkFO5GzCNS0mwxWNem+WXWa9vYU3O/ve+7ZMBadTXXyh/9gJoFiJ6gRhl5AFIIRGgz130uTBtxwGQDG+vQgKg4gO5yklrS3Fpw0h0xADMFCkxoR9LxiT123yjnFcLQ3EAMwivS93K7KB51qF6U7djsnA9TMv+e2aikVZ/94PZ4QOCgxggWGgzHCVM5sMgAdDvSH5mfArBA+ZlgXAREEKnlQOkKFr/wEAAP//TKZ7AAAAAAZJREFUAwCNaVQZVOvFtwAAAABJRU5ErkJggg=="},{"id":"forbidden","reqBond":1,"coinCost":25,"bondXp":15,"buffType":"golden_combo","buffVal":1.2,"durMs":300000,"favDna":["ghost","soul","zombie","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h6v1h1v5h-1v1h-6v-1h-1v-5h1z'/><path fill='#7C3AED' d='M3,3h6v5h-6z'/><path fill='#FF269A' d='M4,4h4v3h-4z'/><path fill='#FFD12A' d='M5,5h2v1h-2z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#C4A8FF"],[5,2,"#7C3AED"],[6,2,"#7C3AED"],[7,2,"#4A18B4"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7C3AED"],[4,3,"#7C3AED"],[5,3,"#4A18B4"],[6,3,"#4A18B4"],[7,3,"#9476D6"],[8,3,"#4A18B4"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7C3AED"],[3,4,"#C4A8FF"],[4,4,"#4A18B4"],[5,4,"#9476D6"],[6,4,"#4A18B4"],[7,4,"#4A18B4"],[8,4,"#4A18B4"],[9,4,"#4A18B4"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7C3AED"],[3,5,"#4A18B4"],[4,5,"#4A18B4"],[5,5,"#4A18B4"],[6,5,"#4A18B4"],[7,5,"#4A18B4"],[8,5,"#9476D6"],[9,5,"#4A18B4"],[10,5,"#300983"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#C10B6C"],[6,6,"#C10B6C"],[7,6,"#C10B6C"],[8,6,"#300983"],[9,6,"#300983"],[4,7,"#300983"],[5,7,"#FF269A"],[6,7,"#FF269A"],[7,7,"#300983"],[4,8,"#300983"],[5,8,"#FFE066"],[6,8,"#FACC15"],[7,8,"#300983"],[3,9,"#300983"],[4,9,"#FFE066"],[5,9,"#FACC15"],[6,9,"#300983"],[4,10,"#300983"],[5,10,"#300983"]],"crumbs":["#4A18B4","#7C3AED","#9476D6"],"name":{"en":"Forbidden Dish","zh-Hant":"禁忌料理","zh-Hans":"禁忌料理","ja":"禁断の料理","ko":"금기의 요리","th":"อาหารต้องห้าม"},"desc":{"en":"+15 Bond & +1 Draw & Rare +120% (5m)","zh-Hant":"親密+15 & +1 抽賞 & 稀有度 +120%","zh-Hans":"亲密+15 & +1 抽赏 & 稀有度 +120%","ja":"なかよし+15＆+1回＆レア+120%","ko":"친밀+15 & +1회 & 레어+120%","th":"สนิท+15 & +1 สิทธิ์ & แรร์+120%"},"react":{"en":"Whoa!! Forbidden flavor overload!!","zh-Hant":"嘩！！禁忌料理嘅威力爆發啦！！","zh-Hans":"哇！！禁忌料理的威力爆发啦！！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":15,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":120,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA5klEQVR4AZSPMQsBYRjHHzYLZVFksVnkFhuz5DP4AAZsBkzKB0AmpQw2WZwuX8AiZ7PdcnWlpGQwXOH+T93b+x4GV7/3fZ7n/r/nujD9+XwI+Uj/JRPcpwgIjmddqmp1JhnTCDNZEgJeIGgMr3SwdkyllqGgxIIfLjfiIoitm7mFS5FY4Kl3DFq6dxL5QTT4Cm4fFo6PXmhtTsi5maRHHWrfDcF0tOQ5MpBYQIEB0OwzlVI5pvlMEGYAGSAENILtntxFR7RyoQj4efNkk3tZUaHYIHmzLykCAlo2/TMMSREwgARQf+MNAAD//z7pxukAAAAGSURBVAMACwFmGTdt4rkAAAAASUVORK5CYII="}];
       const CUSTOM_FOOD_CONFIG = {"feedsPerWindow":3,"windowMins":30,"buffMainOnly":true};
-      const CUSTOM_ANNOUNCEMENTS = [{"id":"v183-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-16","startDate":"","endDate":"","titles":{"en":"RPG Phase 3 & Custom Studio Live!","zh-Hant":"RPG Phase 3 與全新特效系統上線！","zh-Hans":"RPG Phase 3 与全新特效系统上线！","ja":"RPG Phase 3＆新エフェクト公開！","ko":"RPG Phase 3 및 신규 이펙트 오픈!","th":"อัปเดต RPG Phase 3 และเอฟเฟกต์ใหม่!"},"bodies":{"en":"Try Stealth Kuji heist, awaken Canvas Relics on expeditions, and discover Triple Formations!","zh-Hant":"裝備 Stealth 到一番賞每週偷取普通物品、帶自繪作品遠征覺醒聖遺物、探索三連陣形與深夜飛碟！","zh-Hans":"装备 Stealth 到一番赏每周偷取普通物品、带自绘作品远征觉醒圣遗物、探索三连阵形与深夜飞碟！","ja":"Stealth装備で一番くじ盗み、自作装備の遠征覚醒、トリプル陣形を体験しよう！","ko":"Stealth 훔치기, 캔버스 유물 각성, 트리플 진형을 체험해보세요!","th":"ลองสวมชุด Stealth ขโมยไอเทม ปลุกพลังเรลิกแคนวาส และจัดขบวนทัพสามประสาน!"}},{"id":"v183-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-16","startDate":"","endDate":"","titles":{"en":"New Year Limited Kuji Pool","zh-Hant":"新年限定活動一番賞開放中","zh-Hans":"新年限定活动一番赏开放中","ja":"ニューイヤー限定くじ開催中","ko":"새해 한정 이벤트 쿠지 오픈","th":"ตู้สุ่มพิเศษฉลองปีใหม่เปิดแล้ว"},"bodies":{"en":"Collect seasonal outfits before the event ends!","zh-Hant":"把握期間限定時間抽取季節限定服飾與頭飾！","zh-Hans":"把握期间限定时间抽取季节限定服饰与头饰！","ja":"期間限定の季節アイテムをゲットしよう！","ko":"기간 한정 시즌 의상을 수집하세요!","th":"สะสมชุดพิเศษก่อนหมดเวลากิจกรรม!"}}];
+      const CUSTOM_ANNOUNCEMENTS = [{"id":"v197-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"v193 Update: New Effects & RPG Features!","zh-Hant":"v193 更新：全新特效與 RPG 玩法上線！","zh-Hans":"v193 更新：全新特效与 RPG 玩法上线！","ja":"v193アップデート：新エフェクト＆RPG要素登場！","ko":"v193 업데이트: 새 이펙트 & RPG 기능!","th":"อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!"},"bodies":{"en":"Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!","zh-Hant":"蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！","zh-Hans":"蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！","ja":"蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！","ko":"스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!","th":"อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!"}},{"id":"v197-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"New Year Limited Event Kuji Now Open","zh-Hant":"新年限定特典賞開放中","zh-Hans":"新年限定特典赏开放中","ja":"新年限定イベントくじ開催中","ko":"신년 한정 이벤트 쿠지 오픈","th":"กาชาอีเวนต์ปีใหม่เปิดแล้ว"},"bodies":{"en":"Limited items are here for a short time — don't miss your chance to draw!","zh-Hant":"限定物品登場，活動期間限定，記得把握時間抽啦！","zh-Hans":"限定物品登场，活动期间限定，记得把握时间抽啦！","ja":"限定アイテム登場。期間限定なのでお見逃しなく！","ko":"한정 아이템 등장! 기간 한정이니 놓치지 마세요!","th":"ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!"}}];
       const CUSTOM_ONBOARDING = {"steps":[{"en":"Tap an empty Crew slot to summon your first pixel companion!","zh-Hant":"點擊空置 Crew 格子，召喚你嘅第一位像素夥伴！","zh-Hans":"点击空置 Crew 格子，召唤你的第一位像素伙伴！","ja":"空いているCrew枠をタップして最初の仲間を召喚しよう！","ko":"빈 크루 슬롯을 눌러 첫 픽셀 동료를 소환하세요!","th":"แตะช่องลูกเรือที่ว่างเพื่อเรียกเพื่อนพิกเซลคนแรก!"},{"en":"Switch to Outfit to dress up your character with unlocked gear.","zh-Hant":"切換到 Outfit 換裝頁，幫角色配搭已解鎖服飾與配件。","zh-Hans":"切换到 Outfit 换装页，帮角色搭配已解锁服饰与配件。","ja":"Outfitタブで手に入れたアイテムを着せ替えよう。","ko":"Outfit 탭에서 획득한 아이템으로 캐릭터를 꾸며보세요.","th":"สลับไปที่หน้าแต่งตัวเพื่อสวมใส่ไอเทมที่ปลดล็อกแล้ว"},{"en":"Draw free items in Ichiban Kuji and send your Crew on Expeditions!","zh-Hant":"去一番賞免費抽新裝，再派 Crew 出發遠征賺取 GEM 與寶箱！","zh-Hans":"去一番赏免费抽新装，再派 Crew 出发远征赚取 GEM 与宝箱！","ja":"一番くじで無料ガチャを引いて、遠征でGEMと宝箱を集めよう！","ko":"이치방쿠지에서 무료 뽑기를 하고 원정으로 GEM을 모으세요!","th":"สุ่มของฟรีที่ตู้คุจิแล้วส่งลูกเรือออกสำรวจเพื่อรับ GEM!"}],"starterQuests":{"kujiLabel":{"en":"Draw 1× in Kuji","zh-Hant":"Draw 1× in Kuji","zh-Hans":"Draw 1× in Kuji","ja":"Draw 1× in Kuji","ko":"Draw 1× in Kuji","th":"Draw 1× in Kuji"},"outfitLabel":{"en":"Equip an Outfit","zh-Hant":"Equip an Outfit","zh-Hans":"Equip an Outfit","ja":"Equip an Outfit","ko":"Equip an Outfit","th":"Equip an Outfit"},"questLabel":{"en":"Start 1 Expedition","zh-Hant":"Start 1 Expedition","zh-Hans":"Start 1 Expedition","ja":"Start 1 Expedition","ko":"Start 1 Expedition","th":"Start 1 Expedition"},"rewardGem":15}};
       const CUSTOM_RPG_PHASE3 = {"stealthWeeklyCap":1,"stealthBondPenaltyPct":20,"relicExpeditionsReq":5,"relicEnchantPool":["+15% GEM","+20% Bond","-15% Quest Time","+10% Rare Drop"],"tripleMonkeyFoodBonus":1,"tripleGoldGemBonusPct":25,"alienAbductionChancePct":35,"alienStartHour":0,"alienEndHour":5,"alienRewardGem":8,"forbiddenEnabled":true,"forbiddenRecipe":"banana+rotten+charcoal","forbiddenMutateChancePct":25};
 
@@ -13334,7 +13348,7 @@
           shopUpgradesTab: 'Upgrades',
           upgSlot4Title: 'Unlock Crew 4',
           upgSlot4Sub: 'Permanent 4th Crew Slot',
-          upgHairDrawTitle: 'Unlock Hair Drawing',
+          upgHairDrawTitle: 'Unlock Hair Drawing', shopUnlockHair: 'Unlock Hair Drawing',
           upgHairDrawSub: 'Draw custom Hair pixels',
           upgGachaCapTitle: 'Kuji Cap +2',
           upgGachaCapSub: (cur, maxC) => `Current cap: ${cur} (GEM max ${maxC})`,
@@ -13367,7 +13381,7 @@
           galleryTitle: 'Treasure Chest',
           shareRedeemTitle: 'Share & Redeem',
           gachaTitle: 'Ichiban Kuji & Shop',
-          tabNormalGacha: 'Kuji', tabRareGacha: 'Rare Kuji', rareGachaTitle: '✨ Rare Kuji', rareGachaDesc: 'No duplicates · Guaranteed Tier 4 every 5 draws', rareGachaBtn: 'Draw (20 GEM)', rarePityLabel: (c, m) => `Grand Pity ${c}/${m || 5}`, rareDupRefund: (g) => `ALL OWNED · +${g} 🪙`, rarePoolEmpty: 'No Rare/Grand items available', gachaInfoTitle: 'Draw Rules & Odds', rName1: 'Common', rName2: 'Precious', rName3: 'Rare', rName4: 'Grand',
+          tabNormalGacha: 'Kuji', tabRareGacha: 'Rare Kuji', rareGachaTitle: '✨ Rare Kuji', rareGachaDesc: 'No duplicates · Guaranteed Tier 4 every 5 draws', rareGachaBtn: 'Draw (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `Grand Pity ${c}/${m}` : ''), rareDupRefund: (g) => `ALL OWNED · +${g} 🪙`, rarePoolEmpty: 'No Rare/Grand items available', gachaInfoTitle: 'Draw Rules & Odds', rName1: 'Common', rName2: 'Precious', rName3: 'Rare', rName4: 'Grand',
           tabEventGacha: 'Special',
           tabCoinShop: 'GEM Shop',
           eventGachaCost: '🪙 10 GEM per draw · Weighted odds',
@@ -13607,7 +13621,7 @@
           shopUpgradesTab: '功能解鎖',
           upgSlot4Title: '解鎖 Crew 4',
           upgSlot4Sub: '永久開啟第 4 個 Crew 格仔',
-          upgHairDrawTitle: '解鎖繪畫 Hair',
+          upgHairDrawTitle: '解鎖繪畫 Hair', shopUnlockHair: '解鎖髮型繪畫',
           upgHairDrawSub: '開啟 Hair 自繪像素功能',
           upgGachaCapTitle: '一番賞次數上限 +2',
           upgGachaCapSub: (cur, maxC) => `目前上限：${cur}（GEM 最高 ${maxC}）`,
@@ -13640,7 +13654,7 @@
           galleryTitle: '個人物品寶箱',
           shareRedeemTitle: '分享與兌換',
           gachaTitle: '一番賞與商店',
-          tabNormalGacha: '一番賞', tabRareGacha: '稀有一番賞', rareGachaTitle: '✨ 稀有一番賞', rareGachaDesc: '絕不重複 · 每 5 抽必中絕賞 (Tier 4)', rareGachaBtn: '抽取稀有一番賞 (20 GEM)', rarePityLabel: (c, m) => `絕賞保底 ${c}/${m || 5}`, rareDupRefund: (g) => `已全齊 · 退還 +${g} 🪙`, rarePoolEmpty: '暫無稀有／絕賞物品', gachaInfoTitle: '抽賞細則與機率', rName1: '一般', rName2: '珍貴', rName3: '稀有', rName4: '絕賞',
+          tabNormalGacha: '一番賞', tabRareGacha: '稀有一番賞', rareGachaTitle: '✨ 稀有一番賞', rareGachaDesc: '絕不重複 · 每 5 抽必中絕賞 (Tier 4)', rareGachaBtn: '抽取稀有一番賞 (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `絕賞保底 ${c}/${m}` : ''), rareDupRefund: (g) => `已全齊 · 退還 +${g} 🪙`, rarePoolEmpty: '暫無稀有／絕賞物品', gachaInfoTitle: '抽賞細則與機率', rName1: '一般', rName2: '珍貴', rName3: '稀有', rName4: '絕賞',
           tabEventGacha: '特典賞',
           tabCoinShop: 'GEM 商店',
           eventGachaCost: '每次抽取需 🪙 10 GEM · 依權重機率抽取',
@@ -13878,7 +13892,7 @@
           shopUpgradesTab: '功能解锁',
           upgSlot4Title: '解锁 Crew 4',
           upgSlot4Sub: '永久开启第 4 个 Crew 格子',
-          upgHairDrawTitle: '解锁绘画 Hair',
+          upgHairDrawTitle: '解锁绘画 Hair', shopUnlockHair: '解锁发型绘画',
           upgHairDrawSub: '开启 Hair 自绘像素功能',
           upgGachaCapTitle: '一番赏次数上限 +2',
           upgGachaCapSub: (cur, maxC) => `当前上限：${cur}（GEM 最高 ${maxC}）`,
@@ -13911,7 +13925,7 @@
           galleryTitle: '个人物品宝箱',
           shareRedeemTitle: '分享与兑换',
           gachaTitle: '一番赏与商店',
-          tabNormalGacha: '一番赏', tabRareGacha: '稀有一番赏', rareGachaTitle: '✨ 稀有一番赏', rareGachaDesc: '绝不重复 · 每 5 抽必中绝赏 (Tier 4)', rareGachaBtn: '抽取稀有一番赏 (20 GEM)', rarePityLabel: (c, m) => `绝赏保底 ${c}/${m || 5}`, rareDupRefund: (g) => `已全齐 · 退还 +${g} 🪙`, rarePoolEmpty: '暂无稀有／绝赏物品', gachaInfoTitle: '抽赏细则与概率', rName1: '一般', rName2: '珍贵', rName3: '稀有', rName4: '绝赏',
+          tabNormalGacha: '一番赏', tabRareGacha: '稀有一番赏', rareGachaTitle: '✨ 稀有一番赏', rareGachaDesc: '绝不重复 · 每 5 抽必中绝赏 (Tier 4)', rareGachaBtn: '抽取稀有一番赏 (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `绝赏保底 ${c}/${m}` : ''), rareDupRefund: (g) => `已全齐 · 退还 +${g} 🪙`, rarePoolEmpty: '暂无稀有／绝赏物品', gachaInfoTitle: '抽赏细则与概率', rName1: '一般', rName2: '珍贵', rName3: '稀有', rName4: '绝赏',
           tabEventGacha: '特典赏',
           tabCoinShop: 'GEM 商店',
           eventGachaCost: '每次抽取需 🪙 10 GEM · 按权重概率抽取',
@@ -14147,7 +14161,7 @@
           shopUpgradesTab: '機能解放',
           upgSlot4Title: 'Crew 4 を解放',
           upgSlot4Sub: '4つ目のアバター保存枠を解放',
-          upgHairDrawTitle: 'Hair 描画を解放',
+          upgHairDrawTitle: 'Hair 描画を解放', shopUnlockHair: '髪型の描画を解放',
           upgHairDrawSub: 'Hair の自作ドット絵を解放',
           upgGachaCapTitle: '一番くじ上限 +2',
           upgGachaCapSub: (cur, maxC) => `現在上限: ${cur}（GEM上限 ${maxC}）`,
@@ -14180,7 +14194,7 @@
           galleryTitle: 'アイテム宝箱',
           shareRedeemTitle: '共有と読込',
           gachaTitle: '一番くじ＆ショップ',
-          tabNormalGacha: '一番くじ', tabRareGacha: 'レアくじ', rareGachaTitle: '✨ レア一番くじ', rareGachaDesc: '重複なし・5回ごとに Tier 4 確定', rareGachaBtn: 'レアくじを引く (20 GEM)', rarePityLabel: (c, m) => `絶賞天井 ${c}/${m || 5}`, rareDupRefund: (g) => `コンプ済 · +${g} 🪙`, rarePoolEmpty: 'レア／絶賞アイテムがありません', gachaInfoTitle: 'くじ詳細と確率', rName1: '一般', rName2: '珍貴', rName3: 'レア', rName4: '絶賞',
+          tabNormalGacha: '一番くじ', tabRareGacha: 'レアくじ', rareGachaTitle: '✨ レア一番くじ', rareGachaDesc: '重複なし・5回ごとに Tier 4 確定', rareGachaBtn: 'レアくじを引く (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `絶賞天井 ${c}/${m}` : ''), rareDupRefund: (g) => `コンプ済 · +${g} 🪙`, rarePoolEmpty: 'レア／絶賞アイテムがありません', gachaInfoTitle: 'くじ詳細と確率', rName1: '一般', rName2: '珍貴', rName3: 'レア', rName4: '絶賞',
           tabEventGacha: '特典賞',
           tabCoinShop: 'GEMショップ',
           eventGachaCost: '1回 🪙 10 GEM · 確率ウェイト制',
@@ -14416,7 +14430,7 @@
           shopUpgradesTab: '업그레이드',
           upgSlot4Title: 'Crew 4 잠금 해제',
           upgSlot4Sub: '4번째 아바타 임시 저장 슬롯 개방',
-          upgHairDrawTitle: 'Hair 그리기 잠금 해제',
+          upgHairDrawTitle: 'Hair 그리기 잠금 해제', shopUnlockHair: '헤어 그리기 잠금 해제',
           upgHairDrawSub: 'Hair 커스텀 픽셀 그리기 개방',
           upgGachaCapTitle: '쿠지 한도 +2',
           upgGachaCapSub: (cur, maxC) => `현재 한도: ${cur} (GEM 최대 ${maxC})`,
@@ -14449,7 +14463,7 @@
           galleryTitle: '아이템 보물상자',
           shareRedeemTitle: '공유 및 불러오기',
           gachaTitle: '이치방쿠지 & 상점',
-          tabNormalGacha: '쿠지', tabRareGacha: '레어 쿠지', rareGachaTitle: '✨ 레어 쿠지', rareGachaDesc: '중복 없음 · 5회마다 Tier 4 확정', rareGachaBtn: '레어 뽑기 (20 GEM)', rarePityLabel: (c, m) => `절상 천장 ${c}/${m || 5}`, rareDupRefund: (g) => `전체 보유 · +${g} 🪙`, rarePoolEmpty: '레어/절상 아이템이 없습니다', gachaInfoTitle: '뽑기 안내 및 확률', rName1: '일반', rName2: '진귀', rName3: '레어', rName4: '절상',
+          tabNormalGacha: '쿠지', tabRareGacha: '레어 쿠지', rareGachaTitle: '✨ 레어 쿠지', rareGachaDesc: '중복 없음 · 5회마다 Tier 4 확정', rareGachaBtn: '레어 뽑기 (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `절상 천장 ${c}/${m}` : ''), rareDupRefund: (g) => `전체 보유 · +${g} 🪙`, rarePoolEmpty: '레어/절상 아이템이 없습니다', gachaInfoTitle: '뽑기 안내 및 확률', rName1: '일반', rName2: '진귀', rName3: '레어', rName4: '절상',
           tabEventGacha: '특전상',
           tabCoinShop: 'GEM 상점',
           eventGachaCost: '1회 🪙 10 GEM · 가중치 확률',
@@ -14685,7 +14699,7 @@
           shopUpgradesTab: 'อัปเกรด',
           upgSlot4Title: 'ปลดล็อก Crew 4',
           upgSlot4Sub: 'เปิดใช้งานช่องบันทึกอวาตาร์ช่องที่ 4',
-          upgHairDrawTitle: 'ปลดล็อกการวาด Hair',
+          upgHairDrawTitle: 'ปลดล็อกการวาด Hair', shopUnlockHair: 'ปลดล็อกการวาดทรงผม',
           upgHairDrawSub: 'เปิดใช้งานการวาดพิกเซลทรงผม',
           upgGachaCapTitle: 'เพิ่มขีดจำกัดคูจิ +2',
           upgGachaCapSub: (cur, maxC) => `ขีดจำกัดปัจจุบัน: ${cur} (สูงสุดจาก GEM ${maxC})`,
@@ -14718,7 +14732,7 @@
           galleryTitle: 'หีบสมบัติส่วนตัว',
           shareRedeemTitle: 'แชร์และรับไอเทม',
           gachaTitle: 'อิจิบังคุจิ & ร้านค้า',
-          tabNormalGacha: 'คุจิ', tabRareGacha: 'แรร์คุจิ', rareGachaTitle: '✨ แรร์คุจิ', rareGachaDesc: 'ไม่ซ้ำแน่นอน · การันตี Tier 4 ทุก 5 ครั้ง', rareGachaBtn: 'สุ่มแรร์ (20 GEM)', rarePityLabel: (c, m) => `การันตีรางวัลใหญ่ ${c}/${m || 5}`, rareDupRefund: (g) => `ครบแล้ว · คืน +${g} 🪙`, rarePoolEmpty: 'ไม่มีไอเทมหายาก', gachaInfoTitle: 'กติกาและอัตราออก', rName1: 'ทั่วไป', rName2: 'ล้ำค่า', rName3: 'หายาก', rName4: 'รางวัลใหญ่',
+          tabNormalGacha: 'คุจิ', tabRareGacha: 'แรร์คุจิ', rareGachaTitle: '✨ แรร์คุจิ', rareGachaDesc: 'ไม่ซ้ำแน่นอน · การันตี Tier 4 ทุก 5 ครั้ง', rareGachaBtn: 'สุ่มแรร์ (20 GEM)', rarePityLabel: (c, m) => (Number(m) > 0 ? `การันตีรางวัลใหญ่ ${c}/${m}` : ''), rareDupRefund: (g) => `ครบแล้ว · คืน +${g} 🪙`, rarePoolEmpty: 'ไม่มีไอเทมหายาก', gachaInfoTitle: 'กติกาและอัตราออก', rName1: 'ทั่วไป', rName2: 'ล้ำค่า', rName3: 'หายาก', rName4: 'รางวัลใหญ่',
           tabEventGacha: 'รางวัลพิเศษ',
           tabCoinShop: 'ร้าน GEM',
           eventGachaCost: '🪙 10 GEM ต่อครั้ง · สุ่มตามน้ำหนักโอกาส',
@@ -14970,7 +14984,7 @@
           celebPurify: '✨ Holy light purified {name} back into Human! Earned title Reborn (half Bond & past memories kept).',
           speechHolyPurify: '✨ Holy light is soothing {name} beside {species}...',
           speechHolyGhost: '👻 {name} feels uneasy near Holy aura (-20% Bond)...',
-          speechMonsterMaskSafe: '🎭 MonsterMask fools {species}! {name} is safe from infection!',
+          speechMonsterMaskSafe: '🎭 MonsterMask works! {name} is safe.',
           speechElementProofSafe: '🛡️ ElementProof shields {name} from {species}!',
           expModCursed: '☠️ Cursed (+50% loot, 10% risk)',
           expModScholar: '📖 Scholar Set (Recipe hint chance)',
@@ -15055,7 +15069,7 @@
           celebPurify: '✨ 聖光淨化咗 {name}，成功復活返做人類！獲得「重生者」稱號（保留一半 Bond 與前世徽章）。',
           speechHolyPurify: '✨ {species} 嘅 Holy 聖光正喺度溫柔淨化 {name}……',
           speechHolyGhost: '👻 {name} 喺 Holy 聖光隔籬有啲唔自在（Bond -20%）……',
-          speechMonsterMaskSafe: '🎭 MonsterMask 成功偽裝同類！{name} 免疫 {species} 感染！',
+          speechMonsterMaskSafe: '🎭 MonsterMask 成功偽裝！{name} 安全喇。',
           speechElementProofSafe: '🛡️ Fireproof / Waterproof 裝備幫 {name} 免疫 {species} 元素反應！',
           expModCursed: '☠️ Cursed（獎勵+50%，風險10%）',
           expModScholar: '📖 Scholar 套裝（遠征有機會獲得配方提示）',
@@ -15140,7 +15154,7 @@
           celebPurify: '✨ 圣光净化了 {name}，成功复活变回人类！获得「重生者」称号（保留一半 Bond 与前世徽章）。',
           speechHolyPurify: '✨ {species} 的 Holy 圣光正在温柔净化 {name}……',
           speechHolyGhost: '👻 {name} 在 Holy 圣光旁边有点不自在（Bond -20%）……',
-          speechMonsterMaskSafe: '🎭 MonsterMask 成功伪装同类！{name} 免疫 {species} 感染！',
+          speechMonsterMaskSafe: '🎭 MonsterMask 伪装成功！{name} 安全啦。',
           speechElementProofSafe: '🛡️ Fireproof / Waterproof 装备帮 {name} 免疫 {species} 元素反应！',
           expModCursed: '☠️ Cursed（奖励+50%，风险10%）',
           expModScholar: '📖 Scholar 套装（远征有机会获得配方提示）',
@@ -15225,7 +15239,7 @@
           celebPurify: '✨ Holy の光が {name} を浄化し人間へ復活！称号「転生者」を獲得（絆半分と前世バッジを継承）。',
           speechHolyPurify: '✨ {species} の Holy オーラが {name} を癒やしている…',
           speechHolyGhost: '👻 {name} は Holy の光がちょっと苦手（Bond -20%）…',
-          speechMonsterMaskSafe: '🎭 MonsterMask で仲間に偽装！{name} は {species} の感染を完全無効！',
+          speechMonsterMaskSafe: '🎭 MonsterMask 成功！{name} は安全だよ。',
           speechElementProofSafe: '🛡️ Fireproof / Waterproof が {name} を {species} の反応から守っている！',
           expModCursed: '☠️ Cursed（報酬+50%、リスク10%）',
           expModScholar: '📖 Scholar セット（遠征でレシピヒント獲得）',
@@ -15310,7 +15324,7 @@
           celebPurify: '✨ Holy 성광이 {name}을(를) 인간으로 정화했습니다! 「환생자」 칭호 획득 (Bond 절반·전생 배지 보존).',
           speechHolyPurify: '✨ {species}의 Holy 빛이 {name}을(를) 정화하고 있어요…',
           speechHolyGhost: '👻 {name}이(가) Holy 성광 옆에서 불편해해요 (Bond -20%)…',
-          speechMonsterMaskSafe: '🎭 MonsterMask 위장 성공! {name}은(는) {species} 감염 면역!',
+          speechMonsterMaskSafe: '🎭 MonsterMask 성공! {name}은(는) 안전해요.',
           speechElementProofSafe: '🛡️ Fireproof / Waterproof 장비가 {name}을(를) {species} 반응에서 보호합니다!',
           expModCursed: '☠️ Cursed (보상+50%, 위험10%)',
           expModScholar: '📖 Scholar 세트 (원정 레시피 힌트)',
@@ -15395,7 +15409,7 @@
           celebPurify: '✨ แสง Holy ชำระล้าง {name} กลับเป็นมนุษย์แล้ว! ได้ฉายา ผู้เกิดใหม่ (เก็บ Bond ครึ่งหนึ่งและตราชาติก่อน)',
           speechHolyPurify: '✨ แสง Holy จาก {species} กำลังชำระล้าง {name}...',
           speechHolyGhost: '👻 {name} ไม่ค่อยสบายตัวใกล้ออร่า Holy (Bond -20%)...',
-          speechMonsterMaskSafe: '🎭 MonsterMask พลางตัวสำเร็จ! {name} ป้องกันการติดเชื้อจาก {species}!',
+          speechMonsterMaskSafe: '🎭 MonsterMask สำเร็จ! {name} ปลอดภัยแล้ว',
           speechElementProofSafe: '🛡️ Fireproof / Waterproof ปกป้อง {name} จากปฏิกิริยาธาตุของ {species}!',
           expModCursed: '☠️ Cursed (รางวัล+50%, เสี่ยง10%)',
           expModScholar: '📖 ชุด Scholar (โอกาสรับคำใบ้สูตร)',
@@ -15652,7 +15666,20 @@
         const days = Math.floor(hrs / 24);
         const remH = hrs % 24;
         const mins = Math.floor((diff % 3600000) / 60000);
-        if (days > 0) return days + 'd ' + remH + 'h';
+        const lang = (typeof currentLang === 'string') ? currentLang : 'en';
+        if (days > 0) {
+          if (lang === 'zh-Hant') return days + '日' + remH + '小時';
+          if (lang === 'zh-Hans') return days + '天' + remH + '小时';
+          if (lang === 'ja') return days + '日' + remH + '時間';
+          if (lang === 'ko') return days + '일 ' + remH + '시간';
+          if (lang === 'th') return days + 'วัน ' + remH + 'ชม.';
+          return days + 'd ' + remH + 'h';
+        }
+        if (lang === 'zh-Hant') return remH + '小時' + mins + '分';
+        if (lang === 'zh-Hans') return remH + '小时' + mins + '分';
+        if (lang === 'ja') return remH + '時間' + mins + '分';
+        if (lang === 'ko') return remH + '시간 ' + mins + '분';
+        if (lang === 'th') return remH + 'ชม. ' + mins + 'น.';
         return remH + 'h ' + mins + 'm';
       }
 
@@ -15744,6 +15771,8 @@
         claimedMilestones: [], // array of claimed milestone levels, e.g. [2, 3]
         expedition: null,      // { active: { diff, startAt, endAt, upDna, upTier, downDna, downTier } | null, routes: {...} }
         rarePityCount: 0,      // 0..4; 5th pull guarantees Tier 4
+        normalPityCount: 0,
+        eventPityMap: {},
         codexUnlocked: [],
         dangerInteractions: true,
         lastAdjacencyCheckDate: '',
@@ -16613,17 +16642,7 @@
 
       let speechHideTimer = null;
       function shortenSpeechForMobile(str) {
-        const s = String(str || '').trim();
-        if (!s) return s;
-        // Take first concise clause if too long for a single mobile line
-        const isCjk = /[぀-ヿ㐀-鿿가-힯]/.test(s);
-        const maxLen = isCjk ? 17 : 34;
-        if (s.length <= maxLen) return s;
-        const parts = s.split(/[。！？!?…~～]/).map((p) => p.trim()).filter(Boolean);
-        if (parts.length && parts[0].length <= maxLen && parts[0].length >= 4) {
-          return parts[0] + (isCjk ? '！' : '!');
-        }
-        return s.slice(0, maxLen - 1) + '…';
+        return String(str || '').trim();
       }
 
       function showPetSpeech(line) {
@@ -17983,7 +18002,7 @@
         return rates;
       }
 
-      function rollPoolByTier(pool) {
+      function rollPoolByTier(pool, forcedTier) {
         const buckets = { 1: [], 2: [], 3: [], 4: [] };
         pool.forEach((item, idx) => {
           const tier = (item.variant && item.variant.tier) || item.tier || parseItemTier(item.variant && item.variant.name, item.variant);
@@ -17994,14 +18013,21 @@
         const activeTiers = [1, 2, 3, 4].filter((tr) => buckets[tr].length > 0);
         if (!activeTiers.length) return null;
 
-        let totalRate = 0;
-        activeTiers.forEach((tr) => { totalRate += effRates[tr]; });
-        let roll = Math.random() * totalRate;
         let chosenTier = activeTiers[activeTiers.length - 1];
-        for (let i = 0; i < activeTiers.length; i++) {
-          const tr = activeTiers[i];
-          roll -= effRates[tr];
-          if (roll <= 0) { chosenTier = tr; break; }
+        if (forcedTier && buckets[forcedTier] && buckets[forcedTier].length > 0) {
+          chosenTier = forcedTier;
+        } else if (forcedTier) {
+          const ge = activeTiers.filter((tr) => tr >= forcedTier);
+          chosenTier = ge.length ? ge[0] : activeTiers[activeTiers.length - 1];
+        } else {
+          let totalRate = 0;
+          activeTiers.forEach((tr) => { totalRate += effRates[tr]; });
+          let roll = Math.random() * totalRate;
+          for (let i = 0; i < activeTiers.length; i++) {
+            const tr = activeTiers[i];
+            roll -= effRates[tr];
+            if (roll <= 0) { chosenTier = tr; break; }
+          }
         }
         const bucket = buckets[chosenTier];
         let sumW = 0;
@@ -18070,7 +18096,7 @@
           sel.spName = String(fb.base || '');
           if (notifyRemap !== false && hadRemoved && !sel._remappedNotified) {
             sel._remappedNotified = true;
-            if (typeof showToast === 'function') showToast('⚠️ 原種族已移除，已自動切換為預設種族');
+            if (typeof showToast === 'function') showToast(({ en: '⚠️ Original species removed; switched to default species.', 'zh-Hant': '⚠️ 原種族已移除，已自動切換為預設種族', 'zh-Hans': '⚠️ 原种族已移除，已自动切换为默认种族', ja: '⚠️ 元の種族が削除されたためデフォルト種族に切り替えました', ko: '⚠️ 원래 종족이 삭제되어 기본 종족으로 전환되었습니다', th: '⚠️ เผ่าพันธุ์เดิมถูกลบแล้ว เปลี่ยนเป็นเผ่าพันธุ์เริ่มต้นอัตโนมัติ' })[currentLang] || '⚠️ Original species removed; switched to default species.');
           }
         }
         return fb || null;
@@ -18472,6 +18498,159 @@
         return !!vObj.noOutline || /^nol_/i.test(String(vObj.name || '').trim());
       }
 
+      function fillInteriorHolesNearest(ctxTarget, size) {
+        const imgData = ctxTarget.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        const N = size * size;
+        const opaque = new Uint8Array(N);
+        let hasTransparent = false;
+        let hasOpaque = false;
+        for (let idx = 0; idx < N; idx++) {
+          const a = d[idx * 4 + 3];
+          if (a >= 128) {
+            opaque[idx] = 1;
+            d[idx * 4 + 3] = 255;
+            hasOpaque = true;
+          } else {
+            d[idx * 4 + 3] = 0;
+            hasTransparent = true;
+          }
+        }
+        if (!hasTransparent || !hasOpaque) {
+          ctxTarget.putImageData(imgData, 0, 0);
+          return 0;
+        }
+        const ext = new Uint8Array(N);
+        const q = new Int32Array(N);
+        let qh = 0, qt = 0;
+        const pushExt = (x, y) => {
+          const idx = y * size + x;
+          if (!opaque[idx] && !ext[idx]) {
+            ext[idx] = 1;
+            q[qt++] = idx;
+          }
+        };
+        for (let x = 0; x < size; x++) { pushExt(x, 0); pushExt(x, size - 1); }
+        for (let y = 1; y < size - 1; y++) { pushExt(0, y); pushExt(size - 1, y); }
+        while (qh < qt) {
+          const cur = q[qh++];
+          const cx = cur % size, cy = (cur - cx) / size;
+          if (cx > 0) pushExt(cx - 1, cy);
+          if (cx + 1 < size) pushExt(cx + 1, cy);
+          if (cy > 0) pushExt(cx, cy - 1);
+          if (cy + 1 < size) pushExt(cx, cy + 1);
+        }
+        let holeCount = 0;
+        for (let idx = 0; idx < N; idx++) {
+          if (!opaque[idx] && !ext[idx]) holeCount++;
+        }
+        if (holeCount === 0) {
+          ctxTarget.putImageData(imgData, 0, 0);
+          return 0;
+        }
+        const srcIdx = new Int32Array(N);
+        srcIdx.fill(-1);
+        qh = 0; qt = 0;
+        for (let idx = 0; idx < N; idx++) {
+          if (opaque[idx]) {
+            srcIdx[idx] = idx;
+            q[qt++] = idx;
+          }
+        }
+        const dx4 = [0, -1, 1, 0];
+        const dy4 = [-1, 0, 0, 1];
+        while (qh < qt) {
+          const cur = q[qh++];
+          const cx = cur % size, cy = (cur - cx) / size;
+          const s = srcIdx[cur];
+          for (let k = 0; k < 4; k++) {
+            const nx = cx + dx4[k], ny = cy + dy4[k];
+            if (nx < 0 || nx >= size || ny < 0 || ny >= size) continue;
+            const ni = ny * size + nx;
+            if (!ext[ni] && srcIdx[ni] === -1) {
+              srcIdx[ni] = s;
+              q[qt++] = ni;
+            }
+          }
+        }
+        for (let idx = 0; idx < N; idx++) {
+          if (!opaque[idx] && !ext[idx]) {
+            const s = srcIdx[idx];
+            if (s >= 0) {
+              d[idx * 4]     = d[s * 4];
+              d[idx * 4 + 1] = d[s * 4 + 1];
+              d[idx * 4 + 2] = d[s * 4 + 2];
+              d[idx * 4 + 3] = 255;
+            }
+          }
+        }
+        ctxTarget.putImageData(imgData, 0, 0);
+        return holeCount;
+      }
+
+      function fillInteriorHolesWithMask(ctxTarget, opaqueMask, size) {
+        if (!opaqueMask) return 0;
+        const N = size * size;
+        let hasTransparent = false, hasOpaque = false;
+        for (let idx = 0; idx < N; idx++) {
+          if (opaqueMask[idx]) hasOpaque = true;
+          else hasTransparent = true;
+        }
+        if (!hasTransparent || !hasOpaque) return 0;
+        const ext = new Uint8Array(N);
+        const q = new Int32Array(N);
+        let qh = 0, qt = 0;
+        const pushExt = (x, y) => {
+          const idx = y * size + x;
+          if (!opaqueMask[idx] && !ext[idx]) { ext[idx] = 1; q[qt++] = idx; }
+        };
+        for (let x = 0; x < size; x++) { pushExt(x, 0); pushExt(x, size - 1); }
+        for (let y = 1; y < size - 1; y++) { pushExt(0, y); pushExt(size - 1, y); }
+        while (qh < qt) {
+          const cur = q[qh++];
+          const cx = cur % size, cy = (cur - cx) / size;
+          if (cx > 0) pushExt(cx - 1, cy);
+          if (cx + 1 < size) pushExt(cx + 1, cy);
+          if (cy > 0) pushExt(cx, cy - 1);
+          if (cy + 1 < size) pushExt(cx, cy + 1);
+        }
+        let holeCount = 0;
+        for (let idx = 0; idx < N; idx++) if (!opaqueMask[idx] && !ext[idx]) holeCount++;
+        if (holeCount === 0) return 0;
+        const imgData = ctxTarget.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        const srcIdx = new Int32Array(N);
+        srcIdx.fill(-1);
+        qh = 0; qt = 0;
+        for (let idx = 0; idx < N; idx++) {
+          if (opaqueMask[idx]) { srcIdx[idx] = idx; q[qt++] = idx; }
+        }
+        const dx4 = [0, -1, 1, 0], dy4 = [-1, 0, 0, 1];
+        while (qh < qt) {
+          const cur = q[qh++];
+          const cx = cur % size, cy = (cur - cx) / size;
+          const s = srcIdx[cur];
+          for (let k = 0; k < 4; k++) {
+            const nx = cx + dx4[k], ny = cy + dy4[k];
+            if (nx < 0 || nx >= size || ny < 0 || ny >= size) continue;
+            const ni = ny * size + nx;
+            if (!ext[ni] && srcIdx[ni] === -1) { srcIdx[ni] = s; q[qt++] = ni; }
+          }
+        }
+        for (let idx = 0; idx < N; idx++) {
+          if (!opaqueMask[idx] && !ext[idx] && srcIdx[idx] >= 0) {
+            const s = srcIdx[idx];
+            d[idx * 4]     = d[s * 4];
+            d[idx * 4 + 1] = d[s * 4 + 1];
+            d[idx * 4 + 2] = d[s * 4 + 2];
+            d[idx * 4 + 3] = 255;
+            opaqueMask[idx] = 1;
+          }
+        }
+        ctxTarget.putImageData(imgData, 0, 0);
+        return holeCount;
+      }
+
       function isOutlineRgb(r, g, b) {
         return Math.abs(r - 48) <= 6 && Math.abs(g - 9) <= 6 && Math.abs(b - 131) <= 6;
       }
@@ -18527,7 +18706,9 @@
           targetCtx.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
         }
 
+        fillInteriorHolesNearest(_flCtx, GRID_SIZE);
         if (hasOutlineable) {
+          fillInteriorHolesNearest(_olCtx, GRID_SIZE);
           const olData = _olCtx.getImageData(0, 0, GRID_SIZE, GRID_SIZE).data;
           const flData = _flCtx.getImageData(0, 0, GRID_SIZE, GRID_SIZE).data;
           targetCtx.fillStyle = OUTLINE_COLOR;
@@ -18542,7 +18723,7 @@
                 const ny = y + dirs[d][1];
                 if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
                 const ni = (ny * GRID_SIZE + nx) * 4;
-                if (olData[ni + 3] >= 128 && !isOutlineRgb(olData[ni], olData[ni + 1], olData[ni + 2])) {
+                if (olData[ni + 3] >= 128) {
                   touch = true;
                   break;
                 }
@@ -19807,6 +19988,16 @@
             }
             ctxTarget.fillStyle = item.col;
             ctxTarget.fillRect(x0, y0, w, 2);
+            const nextRow = rowMap.get(y + 1);
+            if (nextRow) {
+              const downItem = nextRow.get(x);
+              if (downItem) {
+                const downX0 = x * 2 + downItem.offX;
+                const gap = downX0 - x0;
+                if (gap > 2) ctxTarget.fillRect(x0 + 2, y0 + 1, gap - 2, 2);
+                else if (gap < -2) ctxTarget.fillRect(downX0 + 2, y0 + 1, -gap - 2, 2);
+              }
+            }
           });
         });
       }
@@ -20544,6 +20735,11 @@
         return null;
       }
 
+      if (Array.isArray(CUSTOM_EFFECTS)) {
+        CUSTOM_EFFECTS.forEach((f) => {
+          if (f && f.id === 'fx_kuji_glow' && f.layer === 'behind' && !f.fxModified) f.layer = 'front';
+        });
+      }
       function renderActiveCustomEffectsLayer(targetCtx, selMap, layerPos, tickNum) {
         if (!Array.isArray(CUSTOM_EFFECTS) || !CUSTOM_EFFECTS.length) return;
         const now = performance.now();
@@ -20786,28 +20982,44 @@
           targetCtx.fillRect(0, 0, MOTION_SIZE, MOTION_SIZE);
         }
 
+        fillInteriorHolesNearest(_mFlCtx, MOTION_SIZE);
+        const _hasEat = !!(p.eatFood && p.eatFood.px && p.eatFrame > 0);
+        const _eatMask = _hasEat ? new Uint8Array(MOTION_SIZE * MOTION_SIZE) : null;
         if (hasOutlineable) {
+          fillInteriorHolesNearest(_mOlCtx, MOTION_SIZE);
           const olData = _mOlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
           const flData = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
           targetCtx.fillStyle = OUTLINE_COLOR;
           const dirs = [[2, 0], [-2, 0], [0, 2], [0, -2], [1, 0], [-1, 0], [0, 1], [0, -1]];
           for (let y = 0; y < MOTION_SIZE; y++) {
             for (let x = 0; x < MOTION_SIZE; x++) {
-              const i = (y * MOTION_SIZE + x) * 4;
-              if (flData[i + 3] >= 128) continue;
+              const idx = y * MOTION_SIZE + x;
+              const i = idx * 4;
+              if (flData[i + 3] >= 128) {
+                if (_eatMask) _eatMask[idx] = 1;
+                continue;
+              }
               let touch = false;
               for (let d = 0; d < dirs.length; d++) {
                 const nx = x + dirs[d][0];
                 const ny = y + dirs[d][1];
                 if (nx < 0 || nx >= MOTION_SIZE || ny < 0 || ny >= MOTION_SIZE) continue;
                 const ni = (ny * MOTION_SIZE + nx) * 4;
-                if (olData[ni + 3] >= 128 && !isOutlineRgb(olData[ni], olData[ni + 1], olData[ni + 2])) {
+                if (olData[ni + 3] >= 128) {
                   touch = true;
                   break;
                 }
               }
-              if (touch) targetCtx.fillRect(x, y, 1, 1);
+              if (touch) {
+                targetCtx.fillRect(x, y, 1, 1);
+                if (_eatMask) _eatMask[idx] = 1;
+              }
             }
+          }
+        } else if (_eatMask) {
+          const flData = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
+          for (let idx = 0; idx < MOTION_SIZE * MOTION_SIZE; idx++) {
+            if (flData[idx * 4 + 3] >= 128) _eatMask[idx] = 1;
           }
         }
 
@@ -20815,8 +21027,8 @@
         targetCtx.drawImage(_mFlCanvas, 0, 0, MOTION_SIZE, MOTION_SIZE);
         renderActiveCustomEffectsLayer(targetCtx, selMap, 'front', p.smokeTick || 0);
 
-        // Crisp 100% Pixel-Art Eating Motion using the EXACT fed food (Zero Anti-Aliasing) (v101)
-        if (p.eatFood && p.eatFood.px && p.eatFrame > 0) {
+        // Crisp 100% Pixel-Art Eating Motion using the EXACT fed food (Zero Anti-Aliasing) (v101 + v195 hole-free)
+        if (_hasEat) {
           const ef = p.eatFrame;
           const food = p.eatFood;
           // Slide food smoothly from right-bottom toward mouth (integer-snapped)
@@ -20847,6 +21059,7 @@
               if (dx >= 0 && dx < MOTION_SIZE && dy >= 0 && dy < MOTION_SIZE) {
                 targetCtx.fillStyle = pxArr[i][2];
                 targetCtx.fillRect(dx, dy, 1, 1);
+                _eatMask[dy * MOTION_SIZE + dx] = 1;
               }
             }
           }
@@ -20863,9 +21076,13 @@
               if (cx >= 0 && cx < MOTION_SIZE && cy >= 0 && cy < MOTION_SIZE) {
                 targetCtx.fillStyle = cols[ci % cols.length];
                 targetCtx.fillRect(cx, cy, 1, 1);
+                _eatMask[cy * MOTION_SIZE + cx] = 1;
               }
             }
           }
+
+          // Second nearest-opaque interior hole fill (mask-aware for both opaque & transparent stage bg)
+          fillInteriorHolesWithMask(targetCtx, _eatMask, MOTION_SIZE);
         }
 
         if (useGameboy) applyGameboyFilterToCtx(targetCtx, MOTION_SIZE, MOTION_SIZE);
@@ -25497,6 +25714,8 @@
               pet: ensurePetState(),
               expedition: gachaState.expedition || null,
               rarePityCount: gachaState.rarePityCount || 0,
+              normalPityCount: gachaState.normalPityCount || 0,
+              eventPityMap: (gachaState.eventPityMap && typeof gachaState.eventPityMap === 'object') ? gachaState.eventPityMap : {},
               codexUnlocked: Array.isArray(gachaState.codexUnlocked) ? gachaState.codexUnlocked : [],
               dangerInteractions: gachaState.dangerInteractions !== false,
               lastAdjacencyCheckDate: gachaState.lastAdjacencyCheckDate || '',
@@ -25549,6 +25768,8 @@
             pet: ensurePetState(),
             expedition: gachaState.expedition || null,
             rarePityCount: gachaState.rarePityCount || 0,
+              normalPityCount: gachaState.normalPityCount || 0,
+              eventPityMap: (gachaState.eventPityMap && typeof gachaState.eventPityMap === 'object') ? gachaState.eventPityMap : {},
               codexUnlocked: Array.isArray(gachaState.codexUnlocked) ? gachaState.codexUnlocked : [],
               dangerInteractions: gachaState.dangerInteractions !== false,
               lastAdjacencyCheckDate: gachaState.lastAdjacencyCheckDate || '',
@@ -25716,6 +25937,8 @@
           }
           if (saved.gacha.expedition && typeof saved.gacha.expedition === 'object') gachaState.expedition = saved.gacha.expedition;
           if (typeof saved.gacha.rarePityCount === 'number') gachaState.rarePityCount = Math.max(0, Math.min(Math.max(1, getRarePityMax() - 1), Math.floor(saved.gacha.rarePityCount)));
+          if (typeof saved.gacha.normalPityCount === 'number') gachaState.normalPityCount = Math.max(0, Math.floor(saved.gacha.normalPityCount));
+          if (saved.gacha.eventPityMap && typeof saved.gacha.eventPityMap === 'object') gachaState.eventPityMap = Object.assign({}, saved.gacha.eventPityMap);
           ensurePetState();
           ensureDefaultUnlocked();
           syncGachaWindow();
@@ -25933,7 +26156,7 @@
         const searchParams = new URLSearchParams(search);
         const oauthErr = hashParams.get('error_description') || searchParams.get('error_description') || hashParams.get('error') || searchParams.get('error');
         if (oauthErr) {
-          setTimeout(() => showToast('Login error: ' + oauthErr), 400);
+          setTimeout(() => showToast(({ en: 'Login error: ' + oauthErr, 'zh-Hant': '登入失敗：' + oauthErr, 'zh-Hans': '登录失败：' + oauthErr, ja: 'ログインエラー：' + oauthErr, ko: '로그인 오류: ' + oauthErr, th: 'เข้าสู่ระบบไม่สำเร็จ: ' + oauthErr })[currentLang] || ('Login error: ' + oauthErr)), 400);
           return false;
         }
         const accessToken = hashParams.get('access_token') || searchParams.get('access_token');
@@ -26210,9 +26433,15 @@
 
       function confirmGemSpend(cost, desc, onOk) {
         if (gachaState.tokens < cost) { showNeedGemToast(cost); return; }
-        const msg = (currentLang === 'zh-Hant' ? '確定花費 ' + cost + ' GEM ' + desc + '？'
-          : (currentLang === 'zh-Hans' ? '确定花费 ' + cost + ' GEM ' + desc + '？'
-          : 'Spend ' + cost + ' GEM to ' + desc + '?'));
+        const _cgMsgs = {
+          en: 'Spend ' + cost + ' GEM to ' + desc + '?',
+          'zh-Hant': '確定花費 ' + cost + ' GEM ' + desc + '？',
+          'zh-Hans': '确定花费 ' + cost + ' GEM ' + desc + '？',
+          ja: cost + ' GEM を使って「' + desc + '」を実行しますか？',
+          ko: cost + ' GEM을 사용하여 ' + desc + '을(를) 진행할까요?',
+          th: 'ใช้ ' + cost + ' GEM เพื่อ' + desc + 'หรือไม่?'
+        };
+        const msg = _cgMsgs[currentLang] || _cgMsgs.en;
         if (typeof openRoomConfirmModal === 'function') {
           openRoomConfirmModal(msg, onOk, t('confirmTitleSpend'));
         } else if (window.confirm(msg)) {
@@ -26668,7 +26897,8 @@
         recordPetStat('kuji', 1);
         const counts = getPoolCounts(poolObj);
         gachaCatBadge.innerHTML = poolObj.icon + '<span>' + t(poolObj.nameKey) + '</span>';
-        gachaCatProgress.textContent = counts.owned + ' / ' + counts.total;
+        const _npMax = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.normal) ? Math.max(0, Math.floor(Number(CUSTOM_PITY_CONFIG.normal.pityCount) || 0)) : 0;
+        gachaCatProgress.textContent = counts.owned + ' / ' + counts.total + (_npMax > 0 ? (' · ' + t('rarePityLabel', gachaState.normalPityCount || 0, _npMax)) : '');
         updateGachaQuotaUI();
       }
 
@@ -26717,12 +26947,24 @@
           });
         });
         if (!pool.length) { gachaPullBusy = false; updateGachaQuotaUI(); return; }
-        const rolled = rollPoolByTier(pool);
+        const _normPityCfg = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.normal) || { pityCount: 0, targetTier: 4, resetMode: 'reset', freeCountsPity: true };
+        const _normPityMax = Math.max(0, Math.floor(Number(_normPityCfg.pityCount) || 0));
+        const _normTargetTier = Number(_normPityCfg.targetTier) || 4;
+        const _normCurPity = gachaState.normalPityCount || 0;
+        const _normForced = (_normPityMax > 0 && _normCurPity >= _normPityMax - 1) ? _normTargetTier : 0;
+        const rolled = rollPoolByTier(pool, _normForced);
         if (!rolled) { gachaPullBusy = false; updateGachaQuotaUI(); return; }
         const picked = rolled.picked;
         const pickedIdx = rolled.pickedIdx;
         eventPreviewIdx = pickedIdx;
 
+        if (_normPityMax > 0 && _normPityCfg.freeCountsPity !== false) {
+          if (rolled.tier >= _normTargetTier) {
+            gachaState.normalPityCount = (_normPityCfg.resetMode === 'carry') ? Math.max(0, _normCurPity + 1 - _normPityMax) : 0;
+          } else {
+            gachaState.normalPityCount = _normCurPity + 1;
+          }
+        }
         gachaState.pullsLeft = Math.max(0, (gachaState.pullsLeft || 0) - 1);
         const key = makeItemKey(picked.catKey, picked.variant.name);
         const isDup = gachaState.unlocked.has(key);
@@ -27102,15 +27344,31 @@
 
           const _actEv = getActiveCustomEventObj();
           if (eventNameTitle) {
-            const evLocName = (_actEv && _actEv.names) ? (_actEv.names[currentLang] || _actEv.names.en || '') : '';
-            eventNameTitle.textContent = evLocName || ((activeVar && activeVar.eventName) ? activeVar.eventName : t('tabEventGacha'));
+            const _EV_KNOWN_LOC = {
+              'new year celebration': { en: 'New Year Celebration', 'zh-Hant': '新年慶典', 'zh-Hans': '新年庆典', ja: 'ニューイヤー祝祭', ko: '신년 축제', th: 'ฉลองปีใหม่' },
+              'new seasonal event': { en: 'New Seasonal Event', 'zh-Hant': '全新季節活動', 'zh-Hans': '全新季节活动', ja: '新シーズンイベント', ko: '신규 시즌 이벤트', th: 'กิจกรรมฤดูกาลใหม่' }
+            };
+            let evLocName = (_actEv && _actEv.names) ? (_actEv.names[currentLang] || _actEv.names.en || '') : '';
+            if (_actEv && _actEv.names) {
+              const enN = String(_actEv.names.en || '').trim();
+              const kMap = _EV_KNOWN_LOC[enN.toLowerCase()];
+              if (kMap) {
+                const curVal = String(_actEv.names[currentLang] || '').trim();
+                const isUntranslated = !curVal || (currentLang !== 'en' && curVal === enN) || (currentLang === 'zh-Hans' && curVal === kMap['zh-Hant'] && curVal !== kMap['zh-Hans']);
+                if (isUntranslated) evLocName = kMap[currentLang] || kMap.en;
+              }
+            }
+            const fallbackEvN = (activeVar && activeVar.eventName) ? (_EV_KNOWN_LOC[String(activeVar.eventName).trim().toLowerCase()] ? _EV_KNOWN_LOC[String(activeVar.eventName).trim().toLowerCase()][currentLang] : activeVar.eventName) : '';
+            eventNameTitle.textContent = evLocName || fallbackEvN || t('tabEventGacha');
           }
           if (eventDateBadge) {
             if (_actEv && _actEv.endAt) {
               const remStr = formatEventRemainingStr(_actEv.endAt);
-              const pityMax = Number(_actEv.pityCount) || 0;
+              const _evObjPity = (_actEv && Number(_actEv.pityCount) > 0) ? Math.floor(Number(_actEv.pityCount)) : 0;
+              const _evCfgPity = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.event && Number(CUSTOM_PITY_CONFIG.event.pityCount) > 0) ? Math.floor(Number(CUSTOM_PITY_CONFIG.event.pityCount)) : 0;
+              const pityMax = Math.max(_evObjPity, _evCfgPity);
               const pityCur = (gachaState.eventPityMap && gachaState.eventPityMap[_actEv.id]) || 0;
-              eventDateBadge.innerHTML = '<span>⏳ ' + (remStr || '--') + '</span>' + (pityMax > 0 ? ('<span>Pity ' + pityCur + '/' + pityMax + '</span>') : '');
+              eventDateBadge.innerHTML = '<span>⏳ ' + (remStr || '--') + '</span>' + (pityMax > 0 ? ('<span>· ' + t('rarePityLabel', pityCur, pityMax) + '</span>') : '');
             } else {
               eventDateBadge.innerHTML = formatEventScheduleBadgeHtml(activeVar, minStart, maxEnd);
             }
@@ -27146,9 +27404,26 @@
           renderEventGachaUI();
           return;
         }
-        const rolled = rollPoolByTier(pool);
+        const _actEvPull = getActiveCustomEventObj();
+        const _evPityCfg = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.event) || { pityCount: 0, targetTier: 4, resetMode: 'reset' };
+        const _evObjPityPull = (_actEvPull && Number(_actEvPull.pityCount) > 0) ? Math.floor(Number(_actEvPull.pityCount)) : 0;
+        const _evCfgPityPull = (Number(_evPityCfg.pityCount) > 0) ? Math.floor(Number(_evPityCfg.pityCount)) : 0;
+        const _evPityMax = Math.max(_evObjPityPull, _evCfgPityPull);
+        const _evTargetTier = Number(_evPityCfg.targetTier) || 4;
+        const _evId = (_actEvPull && _actEvPull.id) || 'default_ev';
+        if (!gachaState.eventPityMap || typeof gachaState.eventPityMap !== 'object') gachaState.eventPityMap = {};
+        const _evCurPity = gachaState.eventPityMap[_evId] || 0;
+        const _evForced = (_evPityMax > 0 && _evCurPity >= _evPityMax - 1) ? _evTargetTier : 0;
+        const rolled = rollPoolByTier(pool, _evForced);
         if (!rolled) { gachaPullBusy = false; renderEventGachaUI(); return; }
 
+        if (_evPityMax > 0) {
+          if (rolled.tier >= _evTargetTier) {
+            gachaState.eventPityMap[_evId] = (_evPityCfg.resetMode === 'carry') ? Math.max(0, _evCurPity + 1 - _evPityMax) : 0;
+          } else {
+            gachaState.eventPityMap[_evId] = _evCurPity + 1;
+          }
+        }
         gachaState.tokens -= EVENT_GACHA_COST;
         recordPetStat('kuji', 2);
         addDiaryMemory('diaryFirstEvent');
@@ -27298,16 +27573,31 @@
           }
         ];
 
+        const _SHOP_LOC_DESCS = {
+          slot4: { en: 'Expand your Crew to 4 slots', 'zh-Hant': '擴充 Crew 至 4 格', 'zh-Hans': '扩充 Crew 至 4 格', ja: 'Crew を4枠に拡張', ko: 'Crew를 4칸으로 확장', th: 'ขยาย Crew เป็น 4 ช่อง' },
+          slot6: { en: 'Expand your Crew to 6 slots', 'zh-Hant': '擴充 Crew 至 6 格', 'zh-Hans': '扩充 Crew 至 6 格', ja: 'Crew を6枠に拡張', ko: 'Crew를 6칸으로 확장', th: 'ขยาย Crew เป็น 6 ช่อง' },
+          slot8: { en: 'Expand your Crew to 8 slots', 'zh-Hant': '擴充 Crew 至 8 格', 'zh-Hans': '扩充 Crew 至 8 格', ja: 'Crew を8枠に拡張', ko: 'Crew를 8칸으로 확장', th: 'ขยาย Crew เป็น 8 ช่อง' },
+          slot10: { en: 'Expand your Crew to 10 slots', 'zh-Hant': '擴充 Crew 至 10 格', 'zh-Hans': '扩充 Crew 至 10 格', ja: 'Crew を10枠に拡張', ko: 'Crew를 10칸으로 확장', th: 'ขยาย Crew เป็น 10 ช่อง' },
+          hair_draw: { en: 'Draw custom Hair in 22×22 Canvas', 'zh-Hant': '喺 22×22 Canvas 自繪髮型', 'zh-Hans': '在 22×22 Canvas 自绘发型', ja: '22×22 Canvasで髪型を描く', ko: '22×22 Canvas에서 헤어 그리기', th: 'วาดทรงผมใน Canvas 22×22' },
+          kuji_cap: { en: 'Increase Kuji draw cap (+2 per upgrade, max 25 with Lv.6)', 'zh-Hant': '一番賞抽獎上限 +2（每次升級 +2，Lv.6 最高 25 次）', 'zh-Hans': '一番赏抽奖上限 +2（每次升级 +2，Lv.6 最高 25 次）', ja: '一番くじ上限+2（Lv.6で最大25回）', ko: '이치방쿠지 상한 +2 (Lv.6 최대 25회)', th: 'เพิ่มโควตากาชา +2 (สูงสุด 25 ครั้งที่ Lv.6)' },
+          gallery_cap: { en: 'Store +3 more custom Canvas artworks', 'zh-Hant': '自繪百寶箱容量 +3', 'zh-Hans': '自绘百宝箱容量 +3', ja: 'カスタム作品の保存枠+3', ko: '커스텀 작품 보관 +3', th: 'เก็บผลงาน Canvas เพิ่ม +3 ชิ้น' }
+        };
         if (Array.isArray(CUSTOM_SHOP_ITEMS) && CUSTOM_SHOP_ITEMS.length) {
           const byId = {};
           CUSTOM_SHOP_ITEMS.forEach((ci) => { if (ci && ci.id) byId[ci.id] = ci; });
           const idOrder = ['slot4', 'slot6', 'slot8', 'slot10', 'hair_draw', 'kuji_cap', 'gallery_cap'];
           upgList.forEach((u, idx) => {
-            const ov = byId[idOrder[idx]];
+            const sid = idOrder[idx];
+            const ov = byId[sid];
             if (!ov) return;
             if (typeof ov.price === 'number' && ov.price >= 0) u.price = ov.price;
             if (ov.names && (ov.names[currentLang] || ov.names.en)) u.title = ov.names[currentLang] || ov.names.en;
-            if (ov.descs && (ov.descs[currentLang] || ov.descs.en)) u.sub = ov.descs[currentLang] || ov.descs.en;
+            if (ov.descs) {
+              const locD = ov.descs[currentLang] || ov.descs.en || '';
+              const isAllEnSeed = _SHOP_LOC_DESCS[sid] && ['en','zh-Hant','zh-Hans','ja','ko','th'].every((lc) => (ov.descs[lc] || '') === _SHOP_LOC_DESCS[sid].en);
+              if (isAllEnSeed) u.sub = _SHOP_LOC_DESCS[sid][currentLang] || _SHOP_LOC_DESCS[sid].en;
+              else if (locD) u.sub = locD;
+            }
             if (ov.enabled === false && !u.done) u._hidden = true;
           });
         }
@@ -27315,10 +27605,11 @@
           const card = document.createElement('div');
           card.className = 'shop-upgrade-card';
           const keySvg = '<svg class="shop-upgrade-key-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>';
+          const showSub = u.sub && String(u.sub).trim() && String(u.sub).trim() !== String(u.title || '').trim();
           card.innerHTML = `
             <div class="shop-upgrade-info">
               <div class="shop-upgrade-title">${keySvg}<span>${u.title}</span></div>
-              <div class="shop-upgrade-sub">${u.sub}</div>
+              ${showSub ? `<div class="shop-upgrade-sub">${u.sub}</div>` : ''}
             </div>
           `;
           const btn = document.createElement('button');
@@ -27399,12 +27690,10 @@
           thumb.className = 'shop-card-thumb';
           renderItemPreviewCanvas(thumb, it.catKey, it.variant, baseSrc);
 
-          const nameEl = document.createElement('div');
-          nameEl.className = 'shop-card-name';
           const rawNm = (it.variant && (it.variant.displayName || it.variant.name)) || (it.group && it.group.base) || getCatLabel(it.catKey);
-          const cleanNm = String(rawNm).replace(/^NOL_/i, '').replace(/_+GEM\d+/gi, '').replace(/_+0\d\b/g, '').replace(/_/g, ' ').trim();
-          nameEl.textContent = cleanNm || getCatLabel(it.catKey);
-          nameEl.title = nameEl.textContent;
+          const cleanNm = String(rawNm).replace(/^NOL_/i, '').replace(/_+GEM\d+/gi, '').replace(/_+0\d\b/g, '').replace(/_/g, ' ').trim() || getCatLabel(it.catKey);
+          card.title = cleanNm;
+          card.setAttribute('aria-label', cleanNm);
 
           const btn = document.createElement('button');
           btn.className = 'shop-buy-btn' + (owned ? ' owned' : '');
@@ -27451,7 +27740,6 @@
           });
 
           card.appendChild(thumb);
-          card.appendChild(nameEl);
           card.appendChild(btn);
           shopGrid.appendChild(card);
         });
@@ -27476,11 +27764,11 @@
       let lastRarePulled = null;
 
       function getRarePityMax() {
-        if (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.rare && Number(CUSTOM_PITY_CONFIG.rare.pityCount) > 0) {
-          return Math.max(1, Math.floor(Number(CUSTOM_PITY_CONFIG.rare.pityCount)));
+        if (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.rare && typeof CUSTOM_PITY_CONFIG.rare.pityCount === 'number' && !isNaN(CUSTOM_PITY_CONFIG.rare.pityCount)) {
+          return Math.max(0, Math.floor(CUSTOM_PITY_CONFIG.rare.pityCount));
         }
-        if (CUSTOM_RARE_KUJI && Number(CUSTOM_RARE_KUJI.pityCount) > 0) {
-          return Math.max(1, Math.floor(Number(CUSTOM_RARE_KUJI.pityCount)));
+        if (CUSTOM_RARE_KUJI && typeof CUSTOM_RARE_KUJI.pityCount === 'number' && !isNaN(CUSTOM_RARE_KUJI.pityCount)) {
+          return Math.max(0, Math.floor(CUSTOM_RARE_KUJI.pityCount));
         }
         return 5;
       }
@@ -27549,6 +27837,24 @@
         renderItemPreviewCanvas(rarePreviewFrame, item.catKey, item.variant, DUMMY_DNA_SRC);
       }
 
+      function getRareGachaDescText(pityMax) {
+        const n = Math.max(0, Math.floor(Number(pityMax) || 0));
+        if (n <= 0) {
+          const noPity = { en: 'No duplicates', 'zh-Hant': '絕不重複', 'zh-Hans': '绝不重复', ja: '重複なし', ko: '중복 없음', th: 'ไม่ซ้ำแน่นอน' };
+          return noPity[currentLang] || noPity.en;
+        }
+        if (n === 5) return t('rareGachaDesc');
+        const dynPity = {
+          en: 'No duplicates · Guaranteed Tier 4 every ' + n + ' draws',
+          'zh-Hant': '絕不重複 · 每 ' + n + ' 抽必中絕賞 (Tier 4)',
+          'zh-Hans': '绝不重复 · 每 ' + n + ' 抽必中绝赏 (Tier 4)',
+          ja: '重複なし・' + n + '回ごとに Tier 4 確定',
+          ko: '중복 없음 · ' + n + '회마다 Tier 4 확정',
+          th: 'ไม่ซ้ำแน่นอน · การันตี Tier 4 ทุก ' + n + ' ครั้ง'
+        };
+        return dynPity[currentLang] || dynPity.en;
+      }
+
       function renderRareGachaUI() {
         const pool = getRareGachaPool();
         if (gachaTokenCount) gachaTokenCount.textContent = String(gachaState.tokens);
@@ -27556,7 +27862,17 @@
         pool.forEach((p) => { if (isVariantUnlocked(p.catKey, p.variant)) owned++; });
         if (rarePoolProgress) rarePoolProgress.textContent = owned + ' / ' + pool.length;
         const _rkMax = getRarePityMax();
-        if (rarePityBadge) rarePityBadge.textContent = ((CUSTOM_RARE_KUJI && CUSTOM_RARE_KUJI.badgeText) ? (CUSTOM_RARE_KUJI.badgeText + ' · ') : '') + t('rarePityLabel', gachaState.rarePityCount || 0, _rkMax);
+        if (rarePityBadge) {
+          if (_rkMax > 0) {
+            rarePityBadge.style.display = '';
+            rarePityBadge.textContent = ((CUSTOM_RARE_KUJI && CUSTOM_RARE_KUJI.badgeText) ? (CUSTOM_RARE_KUJI.badgeText + ' · ') : '') + t('rarePityLabel', gachaState.rarePityCount || 0, _rkMax);
+          } else if (CUSTOM_RARE_KUJI && CUSTOM_RARE_KUJI.badgeText) {
+            rarePityBadge.style.display = '';
+            rarePityBadge.textContent = CUSTOM_RARE_KUJI.badgeText;
+          } else {
+            rarePityBadge.style.display = 'none';
+          }
+        }
 
         if (!pool.length) {
           renderRarePreviewItem([]);
@@ -27573,7 +27889,7 @@
           const item = pool[rarePreviewIdx];
           if (rareResultTag) {
             rareResultTag.className = 'gacha-result-tag';
-            rareResultTag.textContent = t('rName' + item.tier) + ' · ' + (rarePreviewIdx + 1) + ' / ' + pool.length + ' · ' + t('rareGachaDesc');
+            rareResultTag.textContent = t('rName' + item.tier) + ' · ' + (rarePreviewIdx + 1) + ' / ' + pool.length + ' · ' + getRareGachaDescText(_rkMax);
           }
         }
       }
@@ -27609,13 +27925,13 @@
         if (gachaState.rareDailyDate !== _todayRk) { gachaState.rareDailyDate = _todayRk; gachaState.rareDailyCount = 0; }
         if (CUSTOM_RARE_KUJI && Number(CUSTOM_RARE_KUJI.dailyCap) > 0 && (gachaState.rareDailyCount || 0) >= Number(CUSTOM_RARE_KUJI.dailyCap)) {
           gachaPullBusy = false;
-          showToast('Daily Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.dailyCap + ')');
+          showToast(({ en: 'Daily Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.dailyCap + ')', 'zh-Hant': '今日稀有一番賞抽數已達上限（' + CUSTOM_RARE_KUJI.dailyCap + '）', 'zh-Hans': '今日稀有一番赏抽数已达上限（' + CUSTOM_RARE_KUJI.dailyCap + '）', ja: '本日のレアくじ上限に達しました（' + CUSTOM_RARE_KUJI.dailyCap + '）', ko: '오늘의 레어 쿠지 한도에 도달했습니다 (' + CUSTOM_RARE_KUJI.dailyCap + ')', th: 'ครบโควตาสุ่มแรร์วันนี้แล้ว (' + CUSTOM_RARE_KUJI.dailyCap + ')' })[currentLang] || ('Daily Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.dailyCap + ')'));
           renderRareGachaUI();
           return;
         }
         if (CUSTOM_RARE_KUJI && Number(CUSTOM_RARE_KUJI.totalCap) > 0 && (gachaState.rareTotalCount || 0) >= Number(CUSTOM_RARE_KUJI.totalCap)) {
           gachaPullBusy = false;
-          showToast('Total Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.totalCap + ')');
+          showToast(({ en: 'Total Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.totalCap + ')', 'zh-Hant': '稀有一番賞總抽數已達上限（' + CUSTOM_RARE_KUJI.totalCap + '）', 'zh-Hans': '稀有一番赏总抽数已达上限（' + CUSTOM_RARE_KUJI.totalCap + '）', ja: 'レアくじの累計上限に達しました（' + CUSTOM_RARE_KUJI.totalCap + '）', ko: '레어 쿠지 누적 한도에 도달했습니다 (' + CUSTOM_RARE_KUJI.totalCap + ')', th: 'ครบโควตาสุ่มแรร์ทั้งหมดแล้ว (' + CUSTOM_RARE_KUJI.totalCap + ')' })[currentLang] || ('Total Rare Kuji limit reached (' + CUSTOM_RARE_KUJI.totalCap + ')'));
           renderRareGachaUI();
           return;
         }
@@ -27644,12 +27960,10 @@
           }
         });
 
-        const rarePityMax = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.rare && Number(CUSTOM_PITY_CONFIG.rare.pityCount) > 0)
-          ? Number(CUSTOM_PITY_CONFIG.rare.pityCount)
-          : ((CUSTOM_RARE_KUJI && Number(CUSTOM_RARE_KUJI.pityCount) > 0) ? Number(CUSTOM_RARE_KUJI.pityCount) : 5);
+        const rarePityMax = getRarePityMax();
         const rareT4Prob = (CUSTOM_RARE_KUJI && typeof CUSTOM_RARE_KUJI.t4Pct === 'number') ? (CUSTOM_RARE_KUJI.t4Pct / 100) : 0.20;
         const curPity = gachaState.rarePityCount || 0;
-        const forceTier4 = (curPity >= Math.max(1, rarePityMax - 1));
+        const forceTier4 = (rarePityMax > 0 && curPity >= Math.max(1, rarePityMax - 1));
         let chosenTier = forceTier4 ? 4 : (Math.random() < rareT4Prob ? 4 : 3);
 
         // Hard No-Duplicate: prioritize unowned in chosenTier -> fallback to other Tier unowned -> only duplicate if 100% owned
@@ -27672,7 +27986,9 @@
         gachaState.tokens -= RARE_GACHA_COST;
         const activeRoomForPity = (typeof getActiveRoomSlot === 'function') ? getActiveRoomSlot() : null;
         const pityCurseBoost = (activeRoomForPity && typeof getSlotOutfitTags === 'function' && getSlotOutfitTags(activeRoomForPity).has('cursed')) ? 2 : 1;
-        gachaState.rarePityCount = (picked.tier === 4) ? 0 : Math.min(Math.max(1, rarePityMax - 1), curPity + pityCurseBoost);
+        if (rarePityMax > 0) {
+          gachaState.rarePityCount = (picked.tier === 4) ? 0 : Math.min(Math.max(1, rarePityMax - 1), curPity + pityCurseBoost);
+        }
         recordPetStat('kuji', 2);
 
         const key = makeItemKey(picked.catKey, picked.variant.name);
@@ -27771,10 +28087,12 @@
                 '<tr><td>' + t('rName4') + '</td><td><b>20%</b></td></tr>' +
               '</tbody>' +
             '</table>' +
-            '<div style="font-size:11.5px; color:var(--accent); font-weight:700;">' +
-              '• ' + t('rareGachaDesc') + '<br>' +
-              '• ' + t('rarePityLabel', gachaState.rarePityCount || 0, getRarePityMax()) +
-            '</div>';
+            (function(){
+              const _rkInfoMax = getRarePityMax();
+              const _rkDescLine = '• ' + getRareGachaDescText(_rkInfoMax);
+              const _rkPityLine = _rkInfoMax > 0 ? ('<br>• ' + t('rarePityLabel', gachaState.rarePityCount || 0, _rkInfoMax)) : '';
+              return '<div style="font-size:11.5px; color:var(--accent); font-weight:700;">' + _rkDescLine + _rkPityLine + '</div>';
+            })();
         }
         if (gachaInfoBackdrop) {
           gachaInfoBackdrop.classList.add('open');
@@ -27844,7 +28162,17 @@
         if (cap <= 0) { btnStealthKujiSteal.style.display = 'none'; return; }
         btnStealthKujiSteal.style.display = 'block';
         btnStealthKujiSteal.disabled = used >= cap;
-        btnStealthKujiSteal.textContent = '🥷 Stealth Pilfer (' + Math.max(0, cap - used) + '/' + cap + ' wk' + (rules.stealthBondPenaltyPct > 0 ? (' · Bond -' + rules.stealthBondPenaltyPct + '%') : '') + ')';
+        const _remSteal = Math.max(0, cap - used);
+        const _pen = rules.stealthBondPenaltyPct || 0;
+        const _stLabels = {
+          en: '🥷 Stealth Pilfer (' + _remSteal + '/' + cap + '/wk' + (_pen > 0 ? (' · Bond -' + _pen + '%') : '') + ')',
+          'zh-Hant': '🥷 潛行偷取（本週 ' + _remSteal + '/' + cap + (_pen > 0 ? (' · 親密 -' + _pen + '%') : '') + '）',
+          'zh-Hans': '🥷 潜行偷取（本周 ' + _remSteal + '/' + cap + (_pen > 0 ? (' · 亲密 -' + _pen + '%') : '') + '）',
+          ja: '🥷 ステルス窃盗（週 ' + _remSteal + '/' + cap + (_pen > 0 ? (' · なかよし -' + _pen + '%') : '') + '）',
+          ko: '🥷 스텔스 훔치기 (주 ' + _remSteal + '/' + cap + (_pen > 0 ? (' · 친밀도 -' + _pen + '%') : '') + ')',
+          th: '🥷 ลอบขโมย (' + _remSteal + '/' + cap + '/สัปดาห์' + (_pen > 0 ? (' · สนิท -' + _pen + '%') : '') + ')'
+        };
+        btnStealthKujiSteal.textContent = _stLabels[currentLang] || _stLabels.en;
       }
       if (btnStealthKujiSteal) {
         btnStealthKujiSteal.addEventListener('click', () => {
@@ -28503,7 +28831,15 @@
           let _fDescTxt = (food.desc && (food.desc[currentLang] || food.desc.en)) || '';
           if (food.id === 'forbidden' && typeof getPhase3Rules === 'function') {
             const _fr = getPhase3Rules();
-            if (_fr.forbiddenRecipe) _fDescTxt += ' · 🧪 ' + _fr.forbiddenRecipe;
+            if (_fr.forbiddenRecipe) {
+              const _locRecipe = String(_fr.forbiddenRecipe).split(/[+,，]/).map((rid) => {
+                const k = rid.trim().toLowerCase();
+                if (!k) return '';
+                const fObj = (Array.isArray(FEED_FOODS) ? FEED_FOODS : []).find((x) => x && String(x.id || '').toLowerCase() === k);
+                return (fObj && fObj.name && (fObj.name[currentLang] || fObj.name['zh-Hant'] || fObj.name.en)) || rid.trim();
+              }).filter(Boolean).join(' + ');
+              if (_locRecipe) _fDescTxt += ' · 🧪 ' + _locRecipe;
+            }
           }
           bf.textContent = _fDescTxt;
           card.appendChild(bf);
@@ -28585,9 +28921,24 @@
                   gachaState.pullsLeft = beforePulls + n;
                   if (typeof syncGachaFullDot === 'function') syncGachaFullDot();
                   if (typeof updateGachaQuotaUI === 'function') updateGachaQuotaUI();
-                  showToast(beforePulls >= GACHA_MAX_PULLS
-                    ? ('🎟️ +' + n + ' Kuji Draw (已保留溢出：' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + ')')
-                    : ('🎟️ +' + n + ' Kuji Draw! (' + beforePulls + '→' + gachaState.pullsLeft + ')'));
+                  const _idMsg = beforePulls >= GACHA_MAX_PULLS
+                    ? {
+                        en: '🎟️ +' + n + ' Kuji Draw (Overflow saved: ' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + ')',
+                        'zh-Hant': '🎟️ 抽賞次數 +' + n + '（已保留溢出：' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + '）',
+                        'zh-Hans': '🎟️ 抽赏次数 +' + n + '（已保留溢出：' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + '）',
+                        ja: '🎟️ くじ回数 +' + n + '（上限超過分を保持：' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + '）',
+                        ko: '🎟️ 뽑기 횟수 +' + n + ' (초과분 보관: ' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + ')',
+                        th: '🎟️ สิทธิ์สุ่ม +' + n + ' (เก็บส่วนเกินแล้ว: ' + gachaState.pullsLeft + '/' + GACHA_MAX_PULLS + ')'
+                      }
+                    : {
+                        en: '🎟️ +' + n + ' Kuji Draw! (' + beforePulls + '→' + gachaState.pullsLeft + ')',
+                        'zh-Hant': '🎟️ 抽賞次數 +' + n + '！（' + beforePulls + '→' + gachaState.pullsLeft + '）',
+                        'zh-Hans': '🎟️ 抽赏次数 +' + n + '！（' + beforePulls + '→' + gachaState.pullsLeft + '）',
+                        ja: '🎟️ くじ回数 +' + n + '！（' + beforePulls + '→' + gachaState.pullsLeft + '）',
+                        ko: '🎟️ 뽑기 횟수 +' + n + '! (' + beforePulls + '→' + gachaState.pullsLeft + ')',
+                        th: '🎟️ สิทธิ์สุ่ม +' + n + '! (' + beforePulls + '→' + gachaState.pullsLeft + ')'
+                      };
+                  showToast(_idMsg[currentLang] || _idMsg.en);
                 } else if (m.kind === 'add_gem') {
                   const n = Math.max(1, Math.round(Number(m.val) || 1));
                   gachaState.tokens = (gachaState.tokens || 0) + n;
@@ -28595,19 +28946,27 @@
                 } else if (m.kind === 'refill_feed') {
                   const n = Math.max(1, Math.round(Number(m.val) || 1));
                   gachaState.feedsLeft = (gachaState.feedsLeft || 0) + n;
-                  showToast('🍽️ +' + n + ' Feed Quota!');
+                  showToast(({ en: '🍽️ +' + n + ' Feed Quota!', 'zh-Hant': '🍽️ 餵食次數 +' + n + '！', 'zh-Hans': '🍽️ 喂食次数 +' + n + '！', ja: '🍽️ エサ回数 +' + n + '！', ko: '🍽️ 먹이 횟수 +' + n + '!', th: '🍽️ โควตาอาหาร +' + n + '!' })[currentLang] || ('🍽️ +' + n + ' Feed Quota!'));
                 } else if (m.kind === 'pity_add') {
                   const n = Math.max(1, Math.round(Number(m.val) || 1));
                   gachaState.rarePityCount = (gachaState.rarePityCount || 0) + n;
-                  showToast('✨ Rare Pity +' + n + '!');
+                  const _pityAddMsg = {
+                    en: '✨ Rare Pity +' + n + '!',
+                    'zh-Hant': '✨ 稀有保底 +' + n + '！',
+                    'zh-Hans': '✨ 稀有保底 +' + n + '！',
+                    ja: '✨ レア天井 +' + n + '！',
+                    ko: '✨ 레어 천장 +' + n + '!',
+                    th: '✨ การันตีแรร์ +' + n + '!'
+                  };
+                  showToast(_pityAddMsg[currentLang] || _pityAddMsg.en);
                 } else if (m.kind === 'cleanse_exposure' && room) {
                   const p = ensureSlotPet(room);
                   p.exposure = Math.max(0, (p.exposure || 0) - Math.round(Number(m.val) || 50));
-                  showToast('🧼 Exposure Cleansed!');
+                  showToast(({ en: '🧼 Exposure Cleansed!', 'zh-Hant': '🧼 感染風險已淨化！', 'zh-Hans': '🧼 感染风险已净化！', ja: '🧼 感染リスクを浄化しました！', ko: '🧼 감염 위험이 정화되었습니다!', th: '🧼 ชำระล้างความเสี่ยงติดเชื้อแล้ว!' })[currentLang] || '🧼 Exposure Cleansed!');
                 } else if (m.kind === 'repair_overclock' && room) {
                   const p = ensureSlotPet(room);
                   p.overclocked = false; p.needsRepair = false;
-                  showToast('🔧 Robot Overclock Repaired!');
+                  showToast(({ en: '🔧 Robot Overclock Repaired!', 'zh-Hant': '🔧 機械人過載已修復！', 'zh-Hans': '🔧 机器人过载已修复！', ja: '🔧 ロボットの過負荷を修理しました！', ko: '🔧 로봇 과부하가 수리되었습니다!', th: '🔧 ซ่อมแซมหุ่นยนต์โอเวอร์คล็อกแล้ว!' })[currentLang] || '🔧 Robot Overclock Repaired!');
                 } else if ((Number(m.durMin) || 0) > 0 && room) {
                   const durMs = Math.round((Number(m.durMin) || 5) * 60 * 1000);
                   const targets = (m.target === 'crew') ? state.slots.filter(Boolean) : [room];
@@ -28657,7 +29016,20 @@
                   const _ingCount = _fRules.forbiddenRecipe ? _fRules.forbiddenRecipe.split(/[+,，]/).filter(Boolean).length : 1;
                   const _bonusXp = Math.max(5, _ingCount * 4);
                   _fPet.bondXp = (_fPet.bondXp || 0) + _bonusXp;
-                  showToast('🧪 Forbidden Mutation (' + (_fRules.forbiddenRecipe || 'Secret') + ')! +' + _bonusXp + ' Bond XP!');
+                  const _mutRecipeLoc = _fRules.forbiddenRecipe ? String(_fRules.forbiddenRecipe).split(/[+,，]/).map((rid) => {
+                    const k = rid.trim().toLowerCase();
+                    const fObj = (Array.isArray(FEED_FOODS) ? FEED_FOODS : []).find((x) => x && String(x.id || '').toLowerCase() === k);
+                    return (fObj && fObj.name && (fObj.name[currentLang] || fObj.name['zh-Hant'] || fObj.name.en)) || rid.trim();
+                  }).filter(Boolean).join(' + ') : '';
+                  const _mutMsgs = {
+                    en: '🧪 Forbidden Mutation' + (_mutRecipeLoc ? ' (' + _mutRecipeLoc + ')' : '') + '! +' + _bonusXp + ' Bond XP!',
+                    'zh-Hant': '🧪 禁忌突變' + (_mutRecipeLoc ? '（' + _mutRecipeLoc + '）' : '') + '！親密度 +' + _bonusXp + '！',
+                    'zh-Hans': '🧪 禁忌突变' + (_mutRecipeLoc ? '（' + _mutRecipeLoc + '）' : '') + '！亲密度 +' + _bonusXp + '！',
+                    ja: '🧪 禁忌変異' + (_mutRecipeLoc ? '（' + _mutRecipeLoc + '）' : '') + '！なかよし +' + _bonusXp + '！',
+                    ko: '🧪 금기 변이' + (_mutRecipeLoc ? ' (' + _mutRecipeLoc + ')' : '') + '! 친밀도 +' + _bonusXp + '!',
+                    th: '🧪 กลายพันธุ์ต้องห้าม' + (_mutRecipeLoc ? ' (' + _mutRecipeLoc + ')' : '') + '! ความสนิท +' + _bonusXp + '!'
+                  };
+                  showToast(_mutMsgs[currentLang] || _mutMsgs.en);
                 }
               }
 
@@ -29139,7 +29511,7 @@
             if (!Array.isArray(gachaState.unlockedFoods)) gachaState.unlockedFoods = [];
             if (!gachaState.unlockedFoods.includes(df.id)) gachaState.unlockedFoods.push(df.id);
             gachaState.feedsLeft = (gachaState.feedsLeft || 0) + 1;
-            showToast('🍔 Expedition found food: ' + ((df.name && (df.name[currentLang] || df.name.en)) || df.id) + '!');
+            const _efNm = (df.name && (df.name[currentLang] || df.name.en)) || ''; showToast(({ en: '🍔 Expedition found food: ' + _efNm + '!', 'zh-Hant': '🍔 遠征發現食物：' + _efNm + '！', 'zh-Hans': '🍔 远征发现食物：' + _efNm + '！', ja: '🍔 遠征で食べ物を発見：' + _efNm + '！', ko: '🍔 원정에서 음식 발견: ' + _efNm + '!', th: '🍔 พบอาหารจากการสำรวจ: ' + _efNm + '!' })[currentLang] || ('🍔 Expedition found food: ' + _efNm + '!'));
           }
         }
 
@@ -29742,30 +30114,68 @@
          ANNOUNCEMENTS / NOTICE BOARD (Direct HTML Update)
          ========================================================= */
       const NOTICE_READ_KEY = 'pi22x22el_notice_seen_v41';
+      const _V195_FALLBACK_ANN = [
+        { id: 'v197-update', tag: 'UPDATE', promo: false, date: '2026-12-17', titles: { en: 'v193 Update: New Effects & RPG Features!', 'zh-Hant': 'v193 更新：全新特效與 RPG 玩法上線！', 'zh-Hans': 'v193 更新：全新特效与 RPG 玩法上线！', ja: 'v193アップデート：新エフェクト＆RPG要素登場！', ko: 'v193 업데이트: 새 이펙트 & RPG 기능!', th: 'อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!' }, bodies: { en: 'Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!', 'zh-Hant': '蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！', 'zh-Hans': '蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！', ja: '蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！', ko: '스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!', th: 'อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!' } },
+        { id: 'v197-event',  tag: 'PROMO',  promo: true,  date: '2026-12-17', titles: { en: 'New Year Limited Event Kuji Now Open', 'zh-Hant': '新年限定特典賞開放中', 'zh-Hans': '新年限定特典赏开放中', ja: '新年限定イベントくじ開催中', ko: '신년 한정 이벤트 쿠지 오픈', th: 'กาชาอีเวนต์ปีใหม่เปิดแล้ว' }, bodies: { en: "Limited items are here for a short time — don't miss your chance to draw!", 'zh-Hant': '限定物品登場，活動期間限定，記得把握時間抽啦！', 'zh-Hans': '限定物品登场，活动期间限定，记得把握时间抽啦！', ja: '限定アイテム登場。期間限定なのでお見逃しなく！', ko: '한정 아이템 등장! 기간 한정이니 놓치지 마세요!', th: 'ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!' } }
+      ];
+      function _isOldSeedAnn(a) {
+        if (!a || typeof a !== 'object') return true;
+        const id = String(a.id || '').trim().toLowerCase();
+        if (/^v(42|18d|19[0-3])-(update|event|gacha|level)$/.test(id)) return true;
+        const enT = String((a.titles && a.titles.en) || a.title || '').trim();
+        if (enT === 'RPG Phase 3 & Custom Studio Live!' || enT === 'New Year Limited Kuji Pool') return true;
+        return false;
+      }
       let ANNOUNCEMENTS = (Array.isArray(CUSTOM_ANNOUNCEMENTS) && CUSTOM_ANNOUNCEMENTS.length)
-        ? CUSTOM_ANNOUNCEMENTS.filter((a) => a && a.enabled !== false).map((a) => ({
-            id: a.id || ('ann_' + Date.now()),
-            tag: a.tag || 'UPDATE',
-            promo: !!a.promo,
-            date: a.date || '2026-12-16',
-            titleKey: a.titles || a.titleKey || 'notice1Title',
-            bodyKey: a.bodies || a.bodyKey || 'notice1Body'
-          }))
-        : [
-            { id: 'v42-gacha', tag: 'UPDATE', promo: false, date: '2026-12-13', titleKey: 'notice1Title', bodyKey: 'notice1Body' },
-            { id: 'v42-level', tag: 'PROMO',  promo: true,  date: '2026-12-13', titleKey: 'notice2Title', bodyKey: 'notice2Body' }
-          ];
+        ? CUSTOM_ANNOUNCEMENTS.filter((a) => a && a.enabled !== false).map((a, idx) => {
+            const fb = _V195_FALLBACK_ANN[(a.promo || idx % 2 === 1) ? 1 : 0];
+            if (_isOldSeedAnn(a)) {
+              return { id: fb.id, tag: fb.tag, promo: fb.promo, date: fb.date, titles: fb.titles, bodies: fb.bodies, title: fb.titles, body: fb.bodies, titleKey: 'notice1Title', bodyKey: 'notice1Body' };
+            }
+            return {
+              id: a.id || ('ann_' + Date.now() + '_' + idx),
+              tag: a.tag || fb.tag,
+              promo: !!a.promo,
+              date: a.date || '2026-12-17',
+              titles: (a.titles && typeof a.titles === 'object') ? a.titles : null,
+              bodies: (a.bodies && typeof a.bodies === 'object') ? a.bodies : null,
+              title: (typeof a.title === 'string' && a.title.trim()) ? a.title : (a.titles || null),
+              body: (typeof a.body === 'string' && a.body.trim()) ? a.body : (a.bodies || null),
+              titleKey: (typeof a.titleKey === 'string') ? a.titleKey : (a.promo ? 'notice2Title' : 'notice1Title'),
+              bodyKey: (typeof a.bodyKey === 'string') ? a.bodyKey : (a.promo ? 'notice2Body' : 'notice1Body'),
+              _fbObj: fb
+            };
+          })
+        : _V195_FALLBACK_ANN.map((fb) => ({ id: fb.id, tag: fb.tag, promo: fb.promo, date: fb.date, titles: fb.titles, bodies: fb.bodies, title: fb.titles, body: fb.bodies, titleKey: fb.promo ? 'notice2Title' : 'notice1Title', bodyKey: fb.promo ? 'notice2Body' : 'notice1Body', _fbObj: fb }));
 
       const noticeBackdrop = document.getElementById('noticeBackdrop');
       const noticeList = document.getElementById('noticeList');
       const noticeDot = document.getElementById('noticeDot');
 
-      function resolveLocalizedField(val, fallbackKey) {
+      function resolveLocalizedField(val, fallbackKey, fallbackObj) {
+        const pickObj = (o) => {
+          if (!o || typeof o !== 'object') return '';
+          const v = o[currentLang] || o['zh-Hant'] || o['en'] || Object.values(o).find((x) => typeof x === 'string' && x.trim()) || '';
+          return typeof v === 'string' ? v.trim() : '';
+        };
         if (val && typeof val === 'object') {
-          return val[currentLang] || val['en'] || Object.values(val)[0] || '';
+          const r = pickObj(val);
+          if (r) return r;
         }
-        if (typeof val === 'string' && val.trim()) return val;
-        return fallbackKey ? t(fallbackKey) : '';
+        if (typeof val === 'string' && val.trim()) return val.trim();
+        if (fallbackKey && typeof fallbackKey === 'object') {
+          const r2 = pickObj(fallbackKey);
+          if (r2) return r2;
+        }
+        if (fallbackObj && typeof fallbackObj === 'object') {
+          const r3 = pickObj(fallbackObj);
+          if (r3) return r3;
+        }
+        if (typeof fallbackKey === 'string' && fallbackKey.trim()) {
+          const r4 = t(fallbackKey);
+          if (r4 && typeof r4 === 'string' && r4.trim()) return r4.trim();
+        }
+        return '';
       }
 
       function checkUnreadNotice() {
@@ -29796,11 +30206,12 @@
 
           const titleEl = document.createElement('div');
           titleEl.className = 'notice-title';
-          titleEl.textContent = resolveLocalizedField(n.title, n.titleKey);
+          const _fbA = n._fbObj || _V195_FALLBACK_ANN[n.promo ? 1 : 0];
+          titleEl.textContent = resolveLocalizedField(n.titles || n.title, n.titleKey, _fbA && _fbA.titles);
 
           const bodyEl = document.createElement('div');
           bodyEl.className = 'notice-body';
-          bodyEl.textContent = resolveLocalizedField(n.body, n.bodyKey);
+          bodyEl.textContent = resolveLocalizedField(n.bodies || n.body, n.bodyKey, _fbA && _fbA.bodies);
 
           card.appendChild(head);
           card.appendChild(titleEl);
@@ -30605,7 +31016,7 @@
           btn.addEventListener('click', () => {
             if (!unlocked) {
               if (catKey === 'Hair') {
-                confirmGemSpend(HAIR_UNLOCK_COST, t('shopUnlockHair') || 'Unlock Hair', () => {
+                confirmGemSpend(HAIR_UNLOCK_COST, t('shopUnlockHair'), () => {
                   gachaState.tokens -= HAIR_UNLOCK_COST;
                   gachaState.hairDrawUnlocked = true;
                   saveLocalSnapshot();
@@ -31785,7 +32196,7 @@
             gachaState.lastMonkeyFoodId = _p3Daily.tripleMonkeyFoodId;
             const _mf = (typeof getActiveFoodsList === 'function') ? getActiveFoodsList().find((x) => x.id === _p3Daily.tripleMonkeyFoodId) : null;
             const _mName = (_mf && _mf.name && (_mf.name[currentLang] || _mf.name.en)) || _p3Daily.tripleMonkeyFoodId;
-            if (typeof showToast === 'function') showToast('🐒 3-Monkey Bonus: ' + _mName + '!');
+            if (typeof showToast === 'function') showToast(({ en: '🐒 3-Monkey Bonus: ' + _mName + '!', 'zh-Hant': '🐒 三猴連線獎勵：' + _mName + '！', 'zh-Hans': '🐒 三猴连线奖励：' + _mName + '！', ja: '🐒 三猿コンボ報酬：' + _mName + '！', ko: '🐒 삼원숭이 보너스: ' + _mName + '!', th: '🐒 โบนัสลิง 3 ตัว: ' + _mName + '!' })[currentLang] || ('🐒 3-Monkey Bonus: ' + _mName + '!'));
           }
           unlockCodexVariant('triple_formation');
           changed = true;
@@ -31794,7 +32205,7 @@
           const dailyGoldGem = Math.max(1, Math.ceil(4 * (_p3Daily.tripleGoldGemBonusPct / 100)));
           gachaState.tokens += dailyGoldGem;
           unlockCodexVariant('triple_formation');
-          showToast('👑 3Gold Daily Resonance: +' + dailyGoldGem + ' GEM!');
+          showToast(({ en: '👑 3Gold Daily Resonance: +' + dailyGoldGem + ' GEM!', 'zh-Hant': '👑 三金每日共鳴：+' + dailyGoldGem + ' GEM！', 'zh-Hans': '👑 三金每日共鸣：+' + dailyGoldGem + ' GEM！', ja: '👑 3ゴールド毎日共鳴：+' + dailyGoldGem + ' GEM！', ko: '👑 3골드 일일 공명: +' + dailyGoldGem + ' GEM!', th: '👑 โบนัส 3 ทองประจำวัน: +' + dailyGoldGem + ' GEM!' })[currentLang] || ('👑 3Gold Daily Resonance: +' + dailyGoldGem + ' GEM!'));
           changed = true;
         }
         checkAlienNightAbduction();
@@ -31873,13 +32284,14 @@
 
       function performStealthKujiSteal() {
         const rules = getPhase3Rules();
+        const _stL = (m) => m[currentLang] || m.en;
         if (rules.stealthWeeklyCap <= 0) {
-          showToast('Stealth pilfer is disabled.');
+          showToast(_stL({ en: 'Stealth pilfer is disabled.', 'zh-Hant': '潛行偷取目前已停用。', 'zh-Hans': '潜行偷取目前已停用。', ja: 'ステルス窃盗は現在無効です。', ko: '스텔스 훔치기가 비활성화되어 있습니다.', th: 'ปิดใช้งานการลอบขโมยอยู่' }));
           return false;
         }
         const room = getActiveRoomSlot();
         if (!room || !getSlotOutfitTags(room).has('stealth')) {
-          showToast('Need Stealth tag equipped!');
+          showToast(_stL({ en: 'Need Stealth tag equipped!', 'zh-Hant': '需要裝備潛行 (Stealth) 物品！', 'zh-Hans': '需要装备潜行 (Stealth) 物品！', ja: 'ステルス装備が必要です！', ko: '스텔스 장비가 필요합니다!', th: 'ต้องสวมใส่อุปกรณ์ลอบเร้น!' }));
           return false;
         }
         const wk = getCurrentIsoWeekKey();
@@ -31888,7 +32300,7 @@
           gachaState.stealthStealCount = 0;
         }
         if ((gachaState.stealthStealCount || 0) >= rules.stealthWeeklyCap) {
-          showToast('Stealth weekly limit reached!');
+          showToast(_stL({ en: 'Stealth weekly limit reached!', 'zh-Hant': '本週潛行偷取次數已達上限！', 'zh-Hans': '本周潜行偷取次数已达上限！', ja: '今週のステルス窃盗上限に達しました！', ko: '이번 주 스텔스 훔치기 한도에 도달했습니다!', th: 'ครบจำนวนลอบขโมยประจำสัปดาห์แล้ว!' }));
           return false;
         }
         const candidates = [];
@@ -31904,7 +32316,7 @@
           });
         });
         if (!candidates.length) {
-          showToast('All normal items already collected!');
+          showToast(_stL({ en: 'All normal items already collected!', 'zh-Hant': '所有一般物品已全部收集！', 'zh-Hans': '所有一般物品已全部收集！', ja: '通常アイテムはすべて収集済みです！', ko: '일반 아이템을 모두 수집했습니다!', th: 'สะสมไอเทมทั่วไปครบทั้งหมดแล้ว!' }));
           return false;
         }
         const pick = candidates[Math.floor(Math.random() * candidates.length)];
@@ -31921,7 +32333,31 @@
         saveGachaState();
         saveLocalSnapshot();
         renderAll();
-        showToast('🥷 Stealth pilfered: ' + (pick.variant.displayName || pick.variant.name) + (pen > 0 ? (' (Bond -' + pen + '%)') : ''));
+        let _stLocNm = '';
+        if (pick.variant && pick.variant.names && typeof pick.variant.names === 'object') {
+          const _vn = pick.variant.names[currentLang];
+          if (typeof _vn === 'string' && _vn.trim()) _stLocNm = _vn.trim();
+        }
+        if (!_stLocNm && pick.catKey === 'DNA' && CUSTOM_SPECIES_CONFIG && Array.isArray(CUSTOM_SPECIES_CONFIG.species)) {
+          const _vRaw = String((pick.variant && (pick.variant.displayName || pick.variant.name)) || '').toLowerCase();
+          const _spHit = CUSTOM_SPECIES_CONFIG.species.find((s) => s && s.name && _vRaw.includes(String(s.name).toLowerCase()));
+          if (_spHit && _spHit.names && typeof _spHit.names[currentLang] === 'string' && _spHit.names[currentLang].trim()) {
+            _stLocNm = _spHit.names[currentLang].trim();
+          }
+        }
+        if (!_stLocNm && currentLang === 'en' && pick.variant && pick.variant.displayName) {
+          const _dn = String(pick.variant.displayName).trim();
+          if (_dn && !/^[a-z0-9]+[-_][a-z0-9_-]+$/i.test(_dn)) _stLocNm = _dn;
+        }
+        const _stItemLbl = _stLocNm || getCatLabel(pick.catKey);
+        showToast(_stL({
+          en: '🥷 Stealth pilfered: ' + _stItemLbl + (pen > 0 ? (' (Bond -' + pen + '%)') : ''),
+          'zh-Hant': '🥷 潛行偷取成功：' + _stItemLbl + (pen > 0 ? ('（親密 -' + pen + '%）') : ''),
+          'zh-Hans': '🥷 潜行偷取成功：' + _stItemLbl + (pen > 0 ? ('（亲密 -' + pen + '%）') : ''),
+          ja: '🥷 ステルス窃盗成功：' + _stItemLbl + (pen > 0 ? ('（なかよし -' + pen + '%）') : ''),
+          ko: '🥷 스텔스 훔치기 성공: ' + _stItemLbl + (pen > 0 ? (' (친밀도 -' + pen + '%)') : ''),
+          th: '🥷 ลอบขโมยสำเร็จ: ' + _stItemLbl + (pen > 0 ? (' (สนิท -' + pen + '%)') : '')
+        }));
         return true;
       }
 
@@ -31979,7 +32415,7 @@
             if (rew > 0) gachaState.tokens += rew;
             unlockCodexVariant('alien_ufo');
             saveGachaState();
-            showToast('🛸 Morning UFO Gift: +' + rew + ' GEM & Alien Codex stamp!');
+            showToast(({ en: '🛸 Morning UFO Gift: +' + rew + ' GEM & Alien Codex stamp!', 'zh-Hant': '🛸 清晨 UFO 禮物：+' + rew + ' GEM 及外星圖鑑印章！', 'zh-Hans': '🛸 清晨 UFO 礼物：+' + rew + ' GEM 及外星图鉴印章！', ja: '🛸 朝のUFOギフト：+' + rew + ' GEM＆エイリアン図鑑スタンプ！', ko: '🛸 아침 UFO 선물: +' + rew + ' GEM & 외계인 도감 스탬프!', th: '🛸 ของขวัญ UFO ยามเช้า: +' + rew + ' GEM และตราสมุดภาพเอเลี่ยน!' })[currentLang] || ('🛸 Morning UFO Gift: +' + rew + ' GEM & Alien Codex stamp!'));
           }
         }
       }
@@ -32001,7 +32437,7 @@
               cItem.relicEnchant = enchants[Math.floor(Math.random() * enchants.length)];
               cItem.relicAuthor = (authState && authState.user && authState.user.name) || 'Creator';
               unlockCodexVariant('canvas_relic');
-              showToast('✨ Canvas Relic Awakened: ' + cItem.relicEnchant);
+              showToast(({ en: '✨ Canvas Relic Awakened: ' + cItem.relicEnchant, 'zh-Hant': '✨ 自繪遺物覺醒：' + cItem.relicEnchant, 'zh-Hans': '✨ 自绘遗物觉醒：' + cItem.relicEnchant, ja: '✨ キャンバス遺物覚醒：' + cItem.relicEnchant, ko: '✨ 캔버스 유물 각성: ' + cItem.relicEnchant, th: '✨ ปลุกพลังเรลิกวาดเอง: ' + cItem.relicEnchant })[currentLang] || ('✨ Canvas Relic Awakened: ' + cItem.relicEnchant));
             }
           });
         });
