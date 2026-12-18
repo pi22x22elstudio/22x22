@@ -697,9 +697,25 @@
       box-shadow: 0 6px 18px rgba(48, 9, 131, 0.14);
     }
 
-    .item-card.disabled {
-      opacity: 0.34;
+    .item-card.disabled,
+    .item-card.worn-by {
+      opacity: 0.42;
       cursor: not-allowed;
+    }
+    .item-worn-badge {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: rgba(48, 9, 131, 0.88);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(48, 9, 131, 0.25);
     }
 
     .item-card.disabled:hover {
@@ -5405,9 +5421,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(48, 9, 131, 0.20);
-      background:
-        repeating-linear-gradient(45deg, rgba(48, 9, 131, 0.02) 0px, rgba(48, 9, 131, 0.02) 2px, transparent 2px, transparent 8px),
-        #ffffff;
+      background: #ffffff;
       box-shadow: 0 8px 20px rgba(48, 9, 131, 0.10);
     }
     .passport-banner {
@@ -5460,23 +5474,11 @@
       image-rendering: pixelated;
             border-radius: 6px;
     }
-    .passport-seal {
-      position: absolute;
-      right: -5px;
-      bottom: -5px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(255, 38, 154, 0.72);
-      background: rgba(255, 38, 154, 0.12);
-      color: #d81b7e;
-      font-size: 7.5px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(-14deg);
-      pointer-events: none;
+    .passport-photo-col .pet-cert-tag {
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .passport-fields {
       flex: 1 1 auto;
@@ -5632,15 +5634,17 @@
     .passport-bottom-row {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 8px;
     }
     .passport-bottom-row .passport-field {
-      border-bottom: none;
-      padding-bottom: 0;
+      border-bottom: 1px dashed rgba(48, 9, 131, 0.18);
+      padding-bottom: 4px;
     }
-    .passport-bottom-row .passport-field:last-child {
-      text-align: right;
+    .passport-bond-row {
+      grid-column: 1 / -1;
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
     }
 
   
@@ -9759,6 +9763,10 @@
           <input type="range" id="drawSliderL" min="-50" max="50" step="1" value="0" aria-label="Lightness" title="Lightness" />
           <span class="hsl-val" id="drawValL">0</span>
         </div>
+        <div class="draw-hsl-actions" style="display:flex;gap:6px;margin-top:4px;justify-content:flex-end;">
+          <button type="button" class="sheet-btn" id="btnHslReset" style="height:28px;font-size:11px;padding:0 10px;width:auto;" disabled data-i18n="hslReset">↺ Reset</button>
+          <button type="button" class="sheet-btn primary" id="btnHslApply" style="height:28px;font-size:11px;padding:0 12px;width:auto;" disabled data-i18n="hslApply">✓ Apply</button>
+        </div>
       </div>
 
       <!-- Actions -->
@@ -10291,7 +10299,7 @@
       <div class="audio-track-card">
         <div class="audio-track-info">
           <span class="audio-track-sub" data-i18n="audioNowPlaying">Now Playing</span>
-          <span class="audio-track-name" id="audioTrackName">1 / 10 · Warm Tea</span>
+          <span class="audio-track-name" id="audioTrackName">– / 24</span>
         </div>
         <button class="audio-next-btn" id="btnNextBgm" type="button">
           <span data-i18n="audioNextBgm">Next</span>
@@ -10446,8 +10454,7 @@
             <div class="passport-photo-frame">
               <img id="certBirthThumb" alt="" />
             </div>
-            <div class="passport-seal">22×22</div>
-            <span class="pet-cert-tag" style="text-align:center; font-size:8.5px;" data-i18n="certFirstLook">First Arrival</span>
+            <span class="pet-cert-tag" style="text-align:center; font-size:8.5px; white-space:nowrap; max-width:100%;" data-i18n="certFirstLook">Rookie Snap</span>
           </div>
           <div class="passport-fields">
             <div class="passport-field">
@@ -10468,13 +10475,13 @@
                 <span class="passport-val" id="certDays">Day 1</span>
               </div>
               <div class="passport-field">
-                <span class="passport-lbl" data-i18n="certBond">Bond</span>
-                <span class="passport-val pink" id="certBondXp">0 XP</span>
-              </div>
-              <div class="passport-field">
                 <span class="passport-lbl" data-i18n="certExpCount">Expeditions</span>
                 <span class="passport-val accent" id="certExpCount">0</span>
               </div>
+            </div>
+            <div class="passport-field full passport-bond-row">
+              <span class="passport-lbl" data-i18n="certBond">Bond</span>
+              <span class="passport-val pink" id="certBondXp">Lv.1 · 0/30 XP</span>
             </div>
           </div>
         </div>
@@ -10945,9 +10952,10 @@
       const CUSTOM_BLINK_CONFIG = {"species":{"human":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"monkey":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot":{"mode":"off","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"element":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}},"variants":{"default_human_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color b_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color a_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color b_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color d_03":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color c_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color e_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"default_monkey color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color b_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color d_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"diamond rock_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"ice_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"lava rock_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rainbow_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rock_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"soul_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"shadow_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire monkey_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}}};
       const CUSTOM_FOODS = [{"id":"banana","reqBond":1,"coinCost":0,"bondXp":3,"buffType":"bond_2x","buffVal":2,"durMs":300000,"favDna":["monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M8,1h1v1h-1zM7,2h1v1h-1zM9,2h1v1h-1zM6,3h1v1h-1zM9,3h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM5,5h1v1h-1zM9,5h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM3,7h1v1h-1zM7,7h1v1h-1zM2,8h1v1h-1zM6,8h1v1h-1zM1,9h1v1h-1zM5,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1z'/><path fill='#8A5C41' d='M8,2h1v1h-1zM8,3h1v1h-1zM2,9h1v1h-1z'/><path fill='#FFD12A' d='M7,3h1v1h-1zM7,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1z'/><path fill='#FFF3B0' d='M8,4h1v1h-1zM8,5h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1zM5,8h1v1h-1z'/></svg>","px":[[7,1,"#300983"],[8,1,"#300983"],[9,1,"#300983"],[6,2,"#300983"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#8A5C41"],[10,2,"#300983"],[7,3,"#300983"],[8,3,"#8A5C41"],[9,3,"#300983"],[6,4,"#300983"],[7,4,"#FFF3B0"],[8,4,"#FFF3B0"],[9,4,"#FACC15"],[10,4,"#300983"],[6,5,"#300983"],[7,5,"#FFF3B0"],[8,5,"#FACC15"],[9,5,"#FACC15"],[10,5,"#300983"],[5,6,"#300983"],[6,6,"#FFF3B0"],[7,6,"#FACC15"],[8,6,"#FACC15"],[9,6,"#EBA000"],[10,6,"#300983"],[1,7,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[4,7,"#300983"],[5,7,"#FFF3B0"],[6,7,"#FACC15"],[7,7,"#FACC15"],[8,7,"#EBA000"],[9,7,"#EBA000"],[10,7,"#300983"],[0,8,"#300983"],[1,8,"#8A5C41"],[2,8,"#FFF3B0"],[3,8,"#FFF3B0"],[4,8,"#FFD12A"],[5,8,"#FACC15"],[6,8,"#FACC15"],[7,8,"#EBA000"],[8,8,"#EBA000"],[9,8,"#300983"],[1,9,"#300983"],[2,9,"#FFD12A"],[3,9,"#FFD12A"],[4,9,"#FFD12A"],[5,9,"#EBA000"],[6,9,"#EBA000"],[7,9,"#EBA000"],[8,9,"#300983"],[2,10,"#300983"],[3,10,"#300983"],[4,10,"#EBA000"],[5,10,"#EBA000"],[6,10,"#300983"],[7,10,"#300983"],[4,11,"#300983"],[5,11,"#300983"]],"crumbs":["#EBA000","#FACC15","#FFF3B0"],"name":{"en":"Pixel Banana","zh-Hant":"香甜香蕉","zh-Hans":"香甜香蕉","ja":"ドットバナナ","ko":"픽셀 바나나","th":"กล้วยพิกเซล"},"desc":{"en":"2× Bond XP (5m)","zh-Hant":"親密度 XP ×2 (5分鐘)","zh-Hans":"亲密度 XP ×2 (5分钟)","ja":"なかよしXP 2倍 (5分)","ko":"친밀도 XP 2배 (5분)","th":"XP ความสนิท 2 เท่า (5น.)"},"react":{"en":"Sweet banana! Full of energy!","zh-Hant":"好香甜嘅香蕉！食完充滿活力！","zh-Hans":"好香甜的香蕉！吃完充满活力！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":3,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"bond_mult","val":2,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAvUlEQVR4AZSQLQ7CQBCFH3UchgQcmoQToMAjUCgMCao3wHADUFwBgyGYIggJhgMABoVA0H6TbLNtuk3a5MvOdN57+xOp4Vdr6Lbjv8PlBg0IJ6ODHPSYgobLd9Xa7gdoxEpPEzSQmDw7WmzmOh/Xoq81MITffcqSU7kDaaQ78ef6KhoQ+ITEuCKEvAQi47RTOXk4i5VfmoJX0GMpI4vhCJCV8sX0dgdMvf5Y8E5u/DdhWczADBSYABFQAzOfFAAA//8yYfrAAAAABklEQVQDAKuJbY9vuF4+AAAAAElFTkSuQmCC"},{"id":"peach","reqBond":2,"coinCost":0,"bondXp":4,"buffType":"care_drop","buffVal":0.05,"durMs":300000,"favDna":["human","gold"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1z'/><path fill='#FF77BC' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#FFC2EB' d='M3,4h1v1h-1zM3,5h1v1h-1zM4,6h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#34D399"],[6,2,"#34D399"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FF77BC"],[4,3,"#FF77BC"],[5,3,"#FF77BC"],[6,3,"#CF3F87"],[7,3,"#FF77BC"],[8,3,"#FF77BC"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FF77BC"],[3,4,"#FFC2EB"],[4,4,"#FF77BC"],[5,4,"#FF77BC"],[6,4,"#FF77BC"],[7,4,"#CF3F87"],[8,4,"#FF77BC"],[9,4,"#CF3F87"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FF77BC"],[3,5,"#FFC2EB"],[4,5,"#FF77BC"],[5,5,"#FF77BC"],[6,5,"#FF77BC"],[7,5,"#FF77BC"],[8,5,"#FF77BC"],[9,5,"#CF3F87"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FF77BC"],[3,6,"#FF77BC"],[4,6,"#FFC2EB"],[5,6,"#FF77BC"],[6,6,"#FF77BC"],[7,6,"#FF77BC"],[8,6,"#CF3F87"],[9,6,"#CF3F87"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FF77BC"],[4,7,"#FF77BC"],[5,7,"#FF77BC"],[6,7,"#FF77BC"],[7,7,"#FF77BC"],[8,7,"#CF3F87"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FF77BC"],[5,8,"#FF77BC"],[6,8,"#FF77BC"],[7,8,"#CF3F87"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#CF3F87"],[6,9,"#CF3F87"],[7,9,"#300983"],[5,10,"#300983"],[6,10,"#300983"]],"crumbs":["#FF77BC","#CF3F87","#34D399"],"name":{"en":"Juicy Peach","zh-Hant":"多汁蜜桃","zh-Hans":"多汁蜜桃","ja":"ジューシー桃","ko":"달콤 복숭아","th":"พีชฉ่ำๆ"},"desc":{"en":"Interact Drop +5% (5m)","zh-Hant":"互動掉寶率 +5% (5分鐘)","zh-Hans":"互动掉宝率 +5% (5分钟)","ja":"お世話ドロップ +5% (5分)","ko":"교감 드롭 +5% (5분)","th":"โอกาสดรอป +5% (5น.)"},"react":{"en":"Juicy peach~ Feeling lucky!","zh-Hant":"好甜好多汁嘅蜜桃！尋寶運 UP！","zh-Hans":"好甜好多汁的蜜桃！寻宝运 UP！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":4,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":5,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAwElEQVR4AXSNsQ3CMBRED5SGBViAAQgFEczAFPSIDajYgJaChhWYAZQUhDUoaGkiQd5HtmyTRLr4/v179lA9Xz7af1C67gQoZuVYCB9CEcASUaTUFE+OSB6geN8uharzRMfNyzwzO0cZQMBCq6nLlS/mqm+VzaciEx0GAzBdAkrzGLg8FL5C2b2CRwbU791gdrgyS0A/5//rshEdAgMwBB4iaMXtYbmN5AEGB1FEaZlOBBAAUUR4slB/AEuKCJ/qCwAA//86eY7eAAAABklEQVQDACnkWRnKob17AAAAAElFTkSuQmCC"},{"id":"meat","reqBond":3,"coinCost":0,"bondXp":5,"buffType":"rare_kuji","buffVal":0.35,"durMs":300000,"favDna":["human","monkey"],"svg":"<svg viewBox='0 0 17 10' shape-rendering='crispEdges'><path fill='#300983' d='M2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM0,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM0,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM16,5h1v1h-1zM0,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM0,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM1,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1z'/><path fill='#C83737' d='M2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM1,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM11,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM10,6h1v1h-1zM1,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1zM2,8h1v1h-1zM10,8h1v1h-1z'/><path fill='#FFF5E1' d='M2,2h1v1h-1zM3,2h1v1h-1zM2,3h1v1h-1zM5,3h1v1h-1zM5,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM14,5h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1z'/><path fill='#F7B8B8' d='M4,2h1v1h-1zM5,2h1v1h-1zM3,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM6,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1z'/><path fill='#E2574C' d='M8,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1z'/><path fill='#E5D0B1' d='M12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1z'/><path fill='#962328' d='M8,7h1v1h-1zM9,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1z'/></svg>","px":[[2,0,"#300983"],[3,0,"#300983"],[4,0,"#300983"],[5,0,"#300983"],[6,0,"#300983"],[7,0,"#300983"],[8,0,"#300983"],[9,0,"#300983"],[10,0,"#300983"],[1,1,"#300983"],[2,1,"#C83737"],[3,1,"#C83737"],[4,1,"#C83737"],[5,1,"#C83737"],[6,1,"#C83737"],[7,1,"#C83737"],[8,1,"#C83737"],[9,1,"#C83737"],[10,1,"#C83737"],[11,1,"#300983"],[0,2,"#300983"],[1,2,"#C83737"],[2,2,"#FFF5E1"],[3,2,"#FFF5E1"],[4,2,"#F7B8B8"],[5,2,"#F7B8B8"],[6,2,"#C83737"],[7,2,"#C83737"],[8,2,"#E2574C"],[9,2,"#E2574C"],[10,2,"#E2574C"],[11,2,"#C83737"],[12,2,"#300983"],[0,3,"#300983"],[1,3,"#C83737"],[2,3,"#FFF5E1"],[3,3,"#F7B8B8"],[4,3,"#C83737"],[5,3,"#FFF5E1"],[6,3,"#F7B8B8"],[7,3,"#C83737"],[8,3,"#C83737"],[9,3,"#C83737"],[10,3,"#C83737"],[11,3,"#C83737"],[12,3,"#300983"],[14,3,"#300983"],[15,3,"#300983"],[0,4,"#300983"],[1,4,"#C83737"],[2,4,"#F7B8B8"],[3,4,"#C83737"],[4,4,"#C83737"],[5,4,"#FFF5E1"],[6,4,"#F7B8B8"],[7,4,"#C83737"],[8,4,"#C83737"],[9,4,"#C83737"],[10,4,"#C83737"],[11,4,"#C83737"],[12,4,"#300983"],[13,4,"#300983"],[14,4,"#FFF5E1"],[15,4,"#FFF5E1"],[16,4,"#300983"],[0,5,"#300983"],[1,5,"#C83737"],[2,5,"#FFF5E1"],[3,5,"#FFF5E1"],[4,5,"#F7B8B8"],[5,5,"#FFF5E1"],[6,5,"#F7B8B8"],[7,5,"#C83737"],[8,5,"#C83737"],[9,5,"#C83737"],[10,5,"#C83737"],[11,5,"#300983"],[12,5,"#E5D0B1"],[13,5,"#E5D0B1"],[14,5,"#FFF5E1"],[15,5,"#E5D0B1"],[16,5,"#300983"],[0,6,"#300983"],[1,6,"#C83737"],[2,6,"#FFF5E1"],[3,6,"#F7B8B8"],[4,6,"#F7B8B8"],[5,6,"#FFF5E1"],[6,6,"#F7B8B8"],[7,6,"#C83737"],[8,6,"#C83737"],[9,6,"#C83737"],[10,6,"#C83737"],[11,6,"#300983"],[12,6,"#E5D0B1"],[13,6,"#E5D0B1"],[14,6,"#E5D0B1"],[15,6,"#300983"],[16,6,"#300983"],[0,7,"#300983"],[1,7,"#C83737"],[2,7,"#F7B8B8"],[3,7,"#F7B8B8"],[4,7,"#FFF5E1"],[5,7,"#FFF5E1"],[6,7,"#F7B8B8"],[7,7,"#C83737"],[8,7,"#962328"],[9,7,"#962328"],[10,7,"#C83737"],[11,7,"#300983"],[12,7,"#300983"],[13,7,"#FFF5E1"],[14,7,"#FFF5E1"],[15,7,"#300983"],[1,8,"#300983"],[2,8,"#C83737"],[3,8,"#F7B8B8"],[4,8,"#F7B8B8"],[5,8,"#962328"],[6,8,"#962328"],[7,8,"#962328"],[8,8,"#962328"],[9,8,"#962328"],[10,8,"#C83737"],[11,8,"#300983"],[13,8,"#300983"],[14,8,"#300983"],[2,9,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"],[9,9,"#300983"],[10,9,"#300983"]],"crumbs":["#C83737","#F7B8B8","#FFF5E1","#E5D0B1"],"name":{"en":"Bone Meat","zh-Hant":"大口肉棒","zh-Hans":"大口肉棒","ja":"骨付き肉","ko":"뼈다귀 고기","th":"เนื้อติดกระดูก"},"desc":{"en":"Rare Kuji +35% (5m)","zh-Hant":"抽賞稀有度 UP (5分鐘)","zh-Hans":"抽赏稀有度 UP (5分钟)","ja":"レアくじ率 +35% (5分)","ko":"레어 쿠지 +35% (5분)","th":"โอกาสคุจิแรร์ +35% (5น.)"},"react":{"en":"Big meat on the bone! Power up!","zh-Hant":"大啖食肉棒！抽賞氣勢大增！","zh-Hans":"大口吃肉棒！抽赏气势大增！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":35,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"bone","reqBond":4,"coinCost":0,"bondXp":6,"buffType":"care_drop","buffVal":0.08,"durMs":300000,"favDna":["bone"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M2,2h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM10,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1z'/><path fill='#FFFFFF' d='M2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1z'/><path fill='#CBD5E1' d='M4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1z'/></svg>","px":[[2,2,"#300983"],[3,2,"#300983"],[8,2,"#300983"],[9,2,"#300983"],[1,3,"#300983"],[2,3,"#FFFFFF"],[3,3,"#FFFFFF"],[4,3,"#300983"],[5,3,"#300983"],[6,3,"#300983"],[7,3,"#300983"],[8,3,"#FFFFFF"],[9,3,"#FFFFFF"],[10,3,"#300983"],[0,4,"#300983"],[1,4,"#FFFFFF"],[2,4,"#FFFFFF"],[3,4,"#FFFFFF"],[4,4,"#FFFFFF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#FFFFFF"],[8,4,"#FFFFFF"],[9,4,"#FFFFFF"],[10,4,"#FFFFFF"],[11,4,"#300983"],[1,5,"#300983"],[2,5,"#FFFFFF"],[3,5,"#FFFFFF"],[4,5,"#CBD5E1"],[5,5,"#CBD5E1"],[6,5,"#CBD5E1"],[7,5,"#CBD5E1"],[8,5,"#FFFFFF"],[9,5,"#FFFFFF"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFFFFF"],[3,6,"#FFFFFF"],[4,6,"#300983"],[5,6,"#300983"],[6,6,"#300983"],[7,6,"#300983"],[8,6,"#FFFFFF"],[9,6,"#FFFFFF"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[8,7,"#300983"],[9,7,"#300983"]],"crumbs":["#FFFFFF","#CBD5E1"],"name":{"en":"Crisp Bone","zh-Hant":"鈣質大骨頭","zh-Hans":"钙质大骨头","ja":"カリカリ骨","ko":"바삭 뼈다귀","th":"กระดูกกรุบกรอบ"},"desc":{"en":"Interact Drop +8% (5m)","zh-Hant":"互動掉寶率 +8% (5分鐘)","zh-Hans":"互动掉宝率 +8% (5分钟)","ja":"お世話ドロップ +8% (5分)","ko":"교감 드롭 +8% (5분)","th":"โอกาสดรอป +8% (5น.)"},"react":{"en":"Clack clack! Calcium maxed out!","zh-Hant":"喀啦喀啦！補鈣成功，尋寶率 +8%！","zh-Hans":"喀啦喀啦！补钙成功，寻宝率 +8%！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":8,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"candy","reqBond":5,"coinCost":0,"bondXp":7,"buffType":"dup_gem","buffVal":1,"durMs":300000,"favDna":["ghost","soul"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M1,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM1,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1z'/><path fill='#00F0FF' d='M1,3h1v1h-1zM10,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1z'/><path fill='#FF269A' d='M4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1z'/><path fill='#FFC2EB' d='M5,4h1v1h-1z'/></svg>","px":[[1,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[10,2,"#300983"],[0,3,"#300983"],[1,3,"#00F0FF"],[2,3,"#300983"],[3,3,"#300983"],[4,3,"#FF269A"],[5,3,"#FF269A"],[6,3,"#FF269A"],[7,3,"#FF269A"],[8,3,"#300983"],[9,3,"#300983"],[10,3,"#00F0FF"],[11,3,"#300983"],[0,4,"#300983"],[1,4,"#00F0FF"],[2,4,"#00F0FF"],[3,4,"#FF269A"],[4,4,"#FF269A"],[5,4,"#FFC2EB"],[6,4,"#FF269A"],[7,4,"#FF269A"],[8,4,"#C7056C"],[9,4,"#00F0FF"],[10,4,"#00F0FF"],[11,4,"#300983"],[0,5,"#300983"],[1,5,"#00F0FF"],[2,5,"#009FC7"],[3,5,"#FF269A"],[4,5,"#FF269A"],[5,5,"#FF269A"],[6,5,"#FF269A"],[7,5,"#C7056C"],[8,5,"#C7056C"],[9,5,"#009FC7"],[10,5,"#009FC7"],[11,5,"#300983"],[0,6,"#300983"],[1,6,"#00F0FF"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#FF269A"],[6,6,"#C7056C"],[7,6,"#C7056C"],[8,6,"#300983"],[9,6,"#300983"],[10,6,"#009FC7"],[11,6,"#300983"],[1,7,"#300983"],[4,7,"#300983"],[5,7,"#300983"],[6,7,"#300983"],[7,7,"#300983"],[10,7,"#300983"]],"crumbs":["#FF269A","#00F0FF","#C7056C"],"name":{"en":"Soul Candy","zh-Hant":"彩虹糖果","zh-Hans":"彩虹糖果","ja":"ソウルキャンディ","ko":"소울 캔디","th":"ลูกอมวิญญาณ"},"desc":{"en":"Dup Kuji +1 GEM (5m)","zh-Hant":"重複抽賞額外 +1 GEM (5分鐘)","zh-Hans":"重复抽赏额外 +1 GEM (5分钟)","ja":"重複くじ +1 GEM (5分)","ko":"중복 쿠지 +1 GEM (5분)","th":"คุจิซ้ำรับ +1 GEM (5น.)"},"react":{"en":"Sweet candy! Extra GEMs on duplicates!","zh-Hant":"好甜嘅糖果！重複抽賞多送 1 GEM！","zh-Hans":"好甜的糖果！重复抽赏多送 1 GEM！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":7,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"dup_gem_bonus","val":1,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4AbSOsQ3CMBBFPxYNE0QU7GBGYQcamAEq2IGGHbIAA6QjYgEKCpQJaJAg7yxbV0KkRHm+73/3bQf9+Q0LxNnhky9Ce7yPDjTb505UuC4qefAgz5QnYTDIKTqvrLCc3p3ooaEEVDfsE+vaanO/WRU96HclELcXLR9db6U/D2+mleglVwrtaz+J86OoQAgYBDwgRLUbEPkEtMf7aAsgfmX8wBcAAP//+OZEowAAAAZJREFUAwAs51gZ5iLCUQAAAABJRU5ErkJggg=="},{"id":"rotten","reqBond":6,"coinCost":0,"bondXp":8,"buffType":"rare_kuji","buffVal":0.6,"durMs":300000,"favDna":["zombie"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#7CB342' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/><path fill='#8E5B88' d='M7,3h1v1h-1zM8,3h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1z'/><path fill='#9CCC65' d='M3,4h1v1h-1zM8,6h1v1h-1z'/></svg>","px":[[3,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7CB342"],[4,3,"#7CB342"],[5,3,"#7CB342"],[6,3,"#EE919F"],[7,3,"#EE919F"],[8,3,"#8E5B88"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7CB342"],[3,4,"#9CCC65"],[4,4,"#7CB342"],[5,4,"#7CB342"],[6,4,"#EE919F"],[7,4,"#8E5B88"],[8,4,"#8E5B88"],[9,4,"#135D2D"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7CB342"],[3,5,"#7CB342"],[4,5,"#7CB342"],[5,5,"#EE919F"],[6,5,"#8E5B88"],[7,5,"#8E5B88"],[8,5,"#135D2D"],[9,5,"#135D2D"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#7CB342"],[3,6,"#7CB342"],[4,6,"#EE919F"],[5,6,"#8E5B88"],[6,6,"#7CB342"],[7,6,"#135D2D"],[8,6,"#9CCC65"],[9,6,"#135D2D"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#7CB342"],[4,7,"#7CB342"],[5,7,"#7CB342"],[6,7,"#135D2D"],[7,7,"#135D2D"],[8,7,"#135D2D"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#300983"],[5,8,"#300983"],[6,8,"#300983"],[7,8,"#300983"],[8,8,"#300983"]],"crumbs":["#7CB342","#135D2D","#8E5B88"],"name":{"en":"Rotten Jerky","zh-Hant":"特級腐肉","zh-Hans":"特级腐肉","ja":"熟成ジャーキー","ko":"숙성 육포","th":"เนื้อตากแห้ง"},"desc":{"en":"Rare Kuji +60% (5m)","zh-Hant":"抽賞稀有度大 UP (5分鐘)","zh-Hans":"抽赏稀有度大 UP (5分钟)","ja":"レアくじ率 +60% (5分)","ko":"레어 쿠지 +60% (5분)","th":"โอกาสคุจิแรร์ +60% (5น.)"},"react":{"en":"Urrrgh~ Zombie delicacy! Rare luck UP!","zh-Hant":"唔... 殭屍最愛嘅腐肉！稀有度大 UP！","zh-Hans":"唔... 僵尸最爱的腐肉！稀有度大 UP！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":60,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAw0lEQVR4AaSOMQsBYRzGH1cGH0FR4gsYrXaTdFn4CspiMkmxKJNVyXIZTQZWmXwBUgZJWY3c86/nzdWlLlfP+7/3939+3XlI+PwnlDODd1y+f8J9gcVasIOyHeXAtOtpcCfJBAIWC9mSuM354W7z2gicZILR8LjcTuEJdM8tqDz0lsZ0RARClZ/NDVgedyrELiYcX/3U2q8anBQXYHkWPOzem+6RX/lgh8AEvhBQUlhSuGOHcQIvXMSFOyUiCP6aiYUPAAAA///xZcY3AAAABklEQVQDAOoyWBk+RoRQAAAAAElFTkSuQmCC"},{"id":"bark","reqBond":1,"coinCost":10,"bondXp":5,"buffType":"instant_draw","buffVal":1,"durMs":0,"favDna":["rock","diamond","monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM2,2h1v1h-1zM9,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM2,8h1v1h-1zM9,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1z'/><path fill='#34D399' d='M3,2h1v1h-1zM4,2h1v1h-1zM3,3h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#5C3A21' d='M4,3h1v1h-1zM5,4h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM5,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/></svg>","px":[[3,1,"#300983"],[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[8,1,"#300983"],[1,2,"#300983"],[2,2,"#300983"],[3,2,"#34D399"],[4,2,"#34D399"],[5,2,"#C9A669"],[6,2,"#8A5C41"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#300983"],[0,3,"#300983"],[1,3,"#C9A669"],[2,3,"#300983"],[3,3,"#34D399"],[4,3,"#5C3A21"],[5,3,"#C9A669"],[6,3,"#8A5C41"],[7,3,"#8A5C41"],[8,3,"#8A5C41"],[9,3,"#300983"],[0,4,"#300983"],[1,4,"#C9A669"],[2,4,"#8A5C41"],[3,4,"#C9A669"],[4,4,"#8A5C41"],[5,4,"#5C3A21"],[6,4,"#C9A669"],[7,4,"#8A5C41"],[8,4,"#603E29"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#8A5C41"],[3,5,"#C9A669"],[4,5,"#8A5C41"],[5,5,"#5C3A21"],[6,5,"#C9A669"],[7,5,"#8A5C41"],[8,5,"#5C3A21"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#C9A669"],[4,6,"#8A5C41"],[5,6,"#5C3A21"],[6,6,"#8A5C41"],[7,6,"#8A5C41"],[8,6,"#5C3A21"],[9,6,"#300983"],[2,7,"#300983"],[3,7,"#8A5C41"],[4,7,"#8A5C41"],[5,7,"#8A5C41"],[6,7,"#8A5C41"],[7,7,"#603E29"],[8,7,"#5C3A21"],[9,7,"#300983"],[2,8,"#300983"],[3,8,"#8A5C41"],[4,8,"#8A5C41"],[5,8,"#603E29"],[6,8,"#603E29"],[7,8,"#603E29"],[8,8,"#603E29"],[9,8,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"]],"crumbs":["#8A5C41","#C9A669","#5C3A21"],"name":{"en":"Crunchy Bark","zh-Hant":"脆脆樹皮","zh-Hans":"脆脆树皮","ja":"カリカリ樹皮","ko":"바삭 나무껍질","th":"เปลือกไม้กรอบ"},"desc":{"en":"+1 Kuji Draw now!","zh-Hant":"立即 +1 抽賞次數！","zh-Hans":"立即 +1 抽赏次数！","ja":"一番くじ回数 +1 即回復！","ko":"이치방쿠지 횟수 즉시 +1!","th":"รับสิทธิ์สุ่มคุจิทันที +1!"},"react":{"en":"Crunch! Wild forest flavor +1 Draw!","zh-Hant":"卡滋卡滋！天然樹皮即送 +1 抽賞！","zh-Hans":"咔嚓咔嚓！天然树皮即送 +1 抽赏！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAxklEQVR4AZSPoQoCQRCGx2WDvoDBJKZL4hsIRqvtquGewmSxq8FgtVnFJFi1LAhiNohvoOFA/Rf+xdHl4Bb+nZ1/5tudNVJyKaBTG79i+r7TA2yyh7pAi+VN0sEuCHVCBgkaaCTZhMdo9C+gghvnJyftVlOms610+wlsOV/vPnIz7jGqZMMG87+Y50/l+RcArdY9VdhvLipn4gEmbMJY8H7HgacAGBAaIZytrSIEBYBjYTR3TEXp808SAYABKCbUKAXQLIpvAAAA///MhmPDAAAABklEQVQDACbvWhm1uhEPAAAAAElFTkSuQmCC"},{"id":"charcoal","reqBond":1,"coinCost":20,"bondXp":6,"buffType":"care_drop","buffVal":0.1,"durMs":300000,"favDna":["fire","lava"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#334155' d='M4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/><path fill='#1E293B' d='M5,3h1v1h-1zM4,4h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1z'/><path fill='#FF6B35' d='M5,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1z'/><path fill='#FFD12A' d='M5,5h1v1h-1z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#FFD12A"],[5,2,"#FFD12A"],[6,2,"#FF6B35"],[7,2,"#FF6B35"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFD12A"],[4,3,"#FF6B35"],[5,3,"#1E293B"],[6,3,"#94A3B8"],[7,3,"#94A3B8"],[8,3,"#FF6B35"],[9,3,"#300983"],[2,4,"#300983"],[3,4,"#FF6B35"],[4,4,"#1E293B"],[5,4,"#94A3B8"],[6,4,"#334155"],[7,4,"#334155"],[8,4,"#94A3B8"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#FF6B35"],[3,5,"#334155"],[4,5,"#334155"],[5,5,"#FFD12A"],[6,5,"#FF6B35"],[7,5,"#334155"],[8,5,"#334155"],[9,5,"#334155"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#94A3B8"],[3,6,"#334155"],[4,6,"#1E293B"],[5,6,"#FF6B35"],[6,6,"#FF6B35"],[7,6,"#334155"],[8,6,"#1E293B"],[9,6,"#334155"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#334155"],[4,7,"#334155"],[5,7,"#334155"],[6,7,"#334155"],[7,7,"#1E293B"],[8,7,"#334155"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#334155"],[5,8,"#334155"],[6,8,"#334155"],[7,8,"#334155"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#334155","#FF6B35","#1E293B"],"name":{"en":"Hot Charcoal","zh-Hant":"熾熱木炭","zh-Hans":"炽热木炭","ja":"アツアツ炭火","ko":"뜨끈 숯불","th":"ถ่านร้อนฉ่า"},"desc":{"en":"Interact Drop +10% (5m)","zh-Hant":"互動掉寶率 +10% (5分鐘)","zh-Hans":"互动掉宝率 +10% (5分钟)","ja":"お世話ドロップ +10% (5分)","ko":"교감 드롭 +10% (5분)","th":"โอกาสดรอป +10% (5น.)"},"react":{"en":"Toasty charcoal! Drop rate +10%!","zh-Hant":"熱辣辣木炭！互動掉寶率 +10%！","zh-Hans":"热辣辣木炭！互动掉宝率 +10%！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":10,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA1UlEQVR4AZSOrQoCURCFRwVBTAZBLJoNi8Gwj2I2WGwGg7Bpn8Ei/kS7D2BeUFgxmE0i+AAm0f2GvcvduxYXzjJz5nwztyx/fgWgXws/ttx9OYBgHO1ENdpLnAjPhjKAAUFZ1qUzbMjCD1UulAG6hfChKrN5INvNWgWos/SngG5Pzg+uXWm22jLxpnLq3TQCWPEvQgZDAQqz6fm4C8/CQ9pTpFLg/ApKq/FRLS5wCRGmf0eekCGgAAUGA2ojN4yfATQGAjTCY2aUAzAJ2MKzVQDs4a/6CwAA//86VTMdAAAABklEQVQDACm8Zhnw0OhPAAAAAElFTkSuQmCC"},{"id":"icecube","reqBond":1,"coinCost":30,"bondXp":8,"buffType":"rare_kuji","buffVal":0.85,"durMs":300000,"favDna":["ice","diamond","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M5,1h1v1h-1zM6,1h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#00F0FF' d='M5,2h1v1h-1zM6,2h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM7,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1z'/><path fill='#99F6FF' d='M5,3h1v1h-1zM4,4h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1z'/><path fill='#FFFFFF' d='M4,5h1v1h-1z'/></svg>","px":[[5,1,"#300983"],[6,1,"#300983"],[4,2,"#300983"],[5,2,"#00F0FF"],[6,2,"#00F0FF"],[7,2,"#300983"],[3,3,"#300983"],[4,3,"#00F0FF"],[5,3,"#99F6FF"],[6,3,"#99F6FF"],[7,3,"#00F0FF"],[8,3,"#300983"],[2,4,"#300983"],[3,4,"#00F0FF"],[4,4,"#99F6FF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#99F6FF"],[8,4,"#00F0FF"],[9,4,"#300983"],[2,5,"#300983"],[3,5,"#00F0FF"],[4,5,"#FFFFFF"],[5,5,"#FFFFFF"],[6,5,"#FFFFFF"],[7,5,"#FFFFFF"],[8,5,"#99F6FF"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#99F6FF"],[4,6,"#00C3D1"],[5,6,"#FFFFFF"],[6,6,"#FFFFFF"],[7,6,"#99F6FF"],[8,6,"#00C3D1"],[9,6,"#300983"],[3,7,"#300983"],[4,7,"#00F0FF"],[5,7,"#00C3D1"],[6,7,"#99F6FF"],[7,7,"#00C3D1"],[8,7,"#300983"],[4,8,"#300983"],[5,8,"#00F0FF"],[6,8,"#00C3D1"],[7,8,"#300983"],[5,9,"#300983"],[6,9,"#300983"]],"crumbs":["#00F0FF","#99F6FF","#FFFFFF"],"name":{"en":"Frost Crystal","zh-Hant":"極地冰晶","zh-Hans":"极地冰晶","ja":"氷の結晶","ko":"서리 결정","th":"ผลึกน้ำแข็ง"},"desc":{"en":"Rare Kuji +85% (5m)","zh-Hant":"稀有度極速 UP (5分鐘)","zh-Hans":"稀有度极速 UP (5分钟)","ja":"レアくじ率 +85% (5分)","ko":"레어 쿠지 +85% (5분)","th":"โอกาสคุจิแรร์ +85% (5น.)"},"react":{"en":"Chilly crystal! Rare items incoming!","zh-Hant":"冰涼透心！超稀有物品就快到手！","zh-Hans":"冰凉透心！超稀有物品快到手了！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":85,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApElEQVR4AZSMwQ2CQBBFPx5MOHuyCM1WYSnahJ60B6NlUANXEkITlMAR8iCz7C57geSHmT/v7UE7v6zgyvdIcm9tBMC2f4owp1IkAAD+jhJhpgslL3AAALyXEmGm42aSF6wADGck2/lHAsei7ujn/Afp0aw7pRfa4VV8Tx/pchWSwe5WiRsw8QILB3deJF5OYZhIoDApB3PfCJRIhDlNVkihcJ8AAAD//yidSlYAAAAGSURBVAMAdYRGGc73yN8AAAAASUVORK5CYII="},{"id":"goldapple","reqBond":1,"coinCost":40,"bondXp":12,"buffType":"golden_combo","buffVal":1,"durMs":300000,"favDna":["gold","diamond","soul","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1z'/><path fill='#FFD12A' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1z'/><path fill='#FFF3B0' d='M3,4h1v1h-1zM3,5h1v1h-1z'/><path fill='#F59E0B' d='M8,4h1v1h-1zM9,4h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#8A5C41"],[6,2,"#34D399"],[7,2,"#25AD7B"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFE070"],[4,3,"#FFE070"],[5,3,"#F59E0B"],[6,3,"#F59E0B"],[7,3,"#FFD12A"],[8,3,"#FFD12A"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FFE070"],[3,4,"#FFF9D6"],[4,4,"#FFE070"],[5,4,"#FFE070"],[6,4,"#FFD12A"],[7,4,"#FFD12A"],[8,4,"#FFD12A"],[9,4,"#F59E0B"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FFE070"],[3,5,"#FFF9D6"],[4,5,"#FFE070"],[5,5,"#FFE070"],[6,5,"#FFD12A"],[7,5,"#FFD12A"],[8,5,"#F59E0B"],[9,5,"#F59E0B"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFE070"],[3,6,"#FFE070"],[4,6,"#FFE070"],[5,6,"#FFD12A"],[6,6,"#FFD12A"],[7,6,"#FFD12A"],[8,6,"#F59E0B"],[9,6,"#F59E0B"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FFE070"],[4,7,"#FFD12A"],[5,7,"#FFD12A"],[6,7,"#FFD12A"],[7,7,"#F59E0B"],[8,7,"#F59E0B"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FFD12A"],[5,8,"#FFD12A"],[6,8,"#F59E0B"],[7,8,"#F59E0B"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#FFD12A","#FFE070","#F59E0B"],"name":{"en":"Golden Apple","zh-Hant":"星塵金蘋果","zh-Hans":"星尘金苹果","ja":"黄金リンゴ","ko":"황금 사과","th":"แอปเปิลทองคำ"},"desc":{"en":"+1 Draw & Rare +100% (5m)","zh-Hant":"+1 抽賞 & 稀有度極大 UP (5分鐘)","zh-Hans":"+1 抽赏 & 稀有度极大 UP (5分钟)","ja":"+1回＆レア率 +100% (5分)","ko":"+1회 & 레어 +100% (5분)","th":"+1 สิทธิ์ & แรร์ +100% (5น.)"},"react":{"en":"Legendary Golden Apple! Max luck!","zh-Hant":"傳說級金蘋果！+1 抽賞兼稀有度爆燈！","zh-Hans":"传说级金苹果！+1 抽赏兼稀有度爆棚！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":12,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":100,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA00lEQVR4AXSMIQsCQRCFR7F4VRBMFovNwyLY7i+YtGu5ZrKYLP4Bi3/AaDcIBkFO5GzCNS0mwxWNem+WXWa9vYU3O/ve+7ZMBadTXXyh/9gJoFiJ6gRhl5AFIIRGgz130uTBtxwGQDG+vQgKg4gO5yklrS3Fpw0h0xADMFCkxoR9LxiT123yjnFcLQ3EAMwivS93K7KB51qF6U7djsnA9TMv+e2aikVZ/94PZ4QOCgxggWGgzHCVM5sMgAdDvSH5mfArBA+ZlgXAREEKnlQOkKFr/wEAAP//TKZ7AAAAAAZJREFUAwCNaVQZVOvFtwAAAABJRU5ErkJggg=="},{"id":"forbidden","reqBond":1,"coinCost":25,"bondXp":15,"buffType":"golden_combo","buffVal":1.2,"durMs":300000,"favDna":["ghost","soul","zombie","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h6v1h1v5h-1v1h-6v-1h-1v-5h1z'/><path fill='#7C3AED' d='M3,3h6v5h-6z'/><path fill='#FF269A' d='M4,4h4v3h-4z'/><path fill='#FFD12A' d='M5,5h2v1h-2z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#C4A8FF"],[5,2,"#7C3AED"],[6,2,"#7C3AED"],[7,2,"#4A18B4"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7C3AED"],[4,3,"#7C3AED"],[5,3,"#4A18B4"],[6,3,"#4A18B4"],[7,3,"#9476D6"],[8,3,"#4A18B4"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7C3AED"],[3,4,"#C4A8FF"],[4,4,"#4A18B4"],[5,4,"#9476D6"],[6,4,"#4A18B4"],[7,4,"#4A18B4"],[8,4,"#4A18B4"],[9,4,"#4A18B4"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7C3AED"],[3,5,"#4A18B4"],[4,5,"#4A18B4"],[5,5,"#4A18B4"],[6,5,"#4A18B4"],[7,5,"#4A18B4"],[8,5,"#9476D6"],[9,5,"#4A18B4"],[10,5,"#300983"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#C10B6C"],[6,6,"#C10B6C"],[7,6,"#C10B6C"],[8,6,"#300983"],[9,6,"#300983"],[4,7,"#300983"],[5,7,"#FF269A"],[6,7,"#FF269A"],[7,7,"#300983"],[4,8,"#300983"],[5,8,"#FFE066"],[6,8,"#FACC15"],[7,8,"#300983"],[3,9,"#300983"],[4,9,"#FFE066"],[5,9,"#FACC15"],[6,9,"#300983"],[4,10,"#300983"],[5,10,"#300983"]],"crumbs":["#4A18B4","#7C3AED","#9476D6"],"name":{"en":"Forbidden Dish","zh-Hant":"禁忌料理","zh-Hans":"禁忌料理","ja":"禁断の料理","ko":"금기의 요리","th":"อาหารต้องห้าม"},"desc":{"en":"+15 Bond & +1 Draw & Rare +120% (5m)","zh-Hant":"親密+15 & +1 抽賞 & 稀有度 +120%","zh-Hans":"亲密+15 & +1 抽赏 & 稀有度 +120%","ja":"なかよし+15＆+1回＆レア+120%","ko":"친밀+15 & +1회 & 레어+120%","th":"สนิท+15 & +1 สิทธิ์ & แรร์+120%"},"react":{"en":"Whoa!! Forbidden flavor overload!!","zh-Hant":"嘩！！禁忌料理嘅威力爆發啦！！","zh-Hans":"哇！！禁忌料理的威力爆发啦！！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":15,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":120,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA5klEQVR4AZSPMQsBYRjHHzYLZVFksVnkFhuz5DP4AAZsBkzKB0AmpQw2WZwuX8AiZ7PdcnWlpGQwXOH+T93b+x4GV7/3fZ7n/r/nujD9+XwI+Uj/JRPcpwgIjmddqmp1JhnTCDNZEgJeIGgMr3SwdkyllqGgxIIfLjfiIoitm7mFS5FY4Kl3DFq6dxL5QTT4Cm4fFo6PXmhtTsi5maRHHWrfDcF0tOQ5MpBYQIEB0OwzlVI5pvlMEGYAGSAENILtntxFR7RyoQj4efNkk3tZUaHYIHmzLykCAlo2/TMMSREwgARQf+MNAAD//z7pxukAAAAGSURBVAMACwFmGTdt4rkAAAAASUVORK5CYII="}];
       const CUSTOM_FOOD_CONFIG = {"feedsPerWindow":3,"windowMins":30,"buffMainOnly":true};
-      const CUSTOM_ANNOUNCEMENTS = [{"id":"v202-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"v193 Update: New Effects & RPG Features!","zh-Hant":"v193 更新：全新特效與 RPG 玩法上線！","zh-Hans":"v193 更新：全新特效与 RPG 玩法上线！","ja":"v193アップデート：新エフェクト＆RPG要素登場！","ko":"v193 업데이트: 새 이펙트 & RPG 기능!","th":"อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!"},"bodies":{"en":"Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!","zh-Hant":"蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！","zh-Hans":"蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！","ja":"蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！","ko":"스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!","th":"อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!"}},{"id":"v202-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"New Year Limited Event Kuji Now Open","zh-Hant":"新年限定特典賞開放中","zh-Hans":"新年限定特典赏开放中","ja":"新年限定イベントくじ開催中","ko":"신년 한정 이벤트 쿠지 오픈","th":"กาชาอีเวนต์ปีใหม่เปิดแล้ว"},"bodies":{"en":"Limited items are here for a short time — don't miss your chance to draw!","zh-Hant":"限定物品登場，活動期間限定，記得把握時間抽啦！","zh-Hans":"限定物品登场，活动期间限定，记得把握时间抽啦！","ja":"限定アイテム登場。期間限定なのでお見逃しなく！","ko":"한정 아이템 등장! 기간 한정이니 놓치지 마세요!","th":"ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!"}}];
+      const CUSTOM_ANNOUNCEMENTS = [{"id":"v206-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"v193 Update: New Effects & RPG Features!","zh-Hant":"v193 更新：全新特效與 RPG 玩法上線！","zh-Hans":"v193 更新：全新特效与 RPG 玩法上线！","ja":"v193アップデート：新エフェクト＆RPG要素登場！","ko":"v193 업데이트: 새 이펙트 & RPG 기능!","th":"อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!"},"bodies":{"en":"Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!","zh-Hant":"蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！","zh-Hans":"蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！","ja":"蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！","ko":"스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!","th":"อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!"}},{"id":"v206-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"New Year Limited Event Kuji Now Open","zh-Hant":"新年限定特典賞開放中","zh-Hans":"新年限定特典赏开放中","ja":"新年限定イベントくじ開催中","ko":"신년 한정 이벤트 쿠지 오픈","th":"กาชาอีเวนต์ปีใหม่เปิดแล้ว"},"bodies":{"en":"Limited items are here for a short time — don't miss your chance to draw!","zh-Hant":"限定物品登場，活動期間限定，記得把握時間抽啦！","zh-Hans":"限定物品登场，活动期间限定，记得把握时间抽啦！","ja":"限定アイテム登場。期間限定なのでお見逃しなく！","ko":"한정 아이템 등장! 기간 한정이니 놓치지 마세요!","th":"ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!"}}];
       const CUSTOM_ONBOARDING = {"steps":[{"en":"Tap an empty Crew slot to summon your first pixel companion!","zh-Hant":"點擊空置 Crew 格子，召喚你嘅第一位像素夥伴！","zh-Hans":"点击空置 Crew 格子，召唤你的第一位像素伙伴！","ja":"空いているCrew枠をタップして最初の仲間を召喚しよう！","ko":"빈 크루 슬롯을 눌러 첫 픽셀 동료를 소환하세요!","th":"แตะช่องลูกเรือที่ว่างเพื่อเรียกเพื่อนพิกเซลคนแรก!"},{"en":"Switch to Outfit to dress up your character with unlocked gear.","zh-Hant":"切換到 Outfit 換裝頁，幫角色配搭已解鎖服飾與配件。","zh-Hans":"切换到 Outfit 换装页，帮角色搭配已解锁服饰与配件。","ja":"Outfitタブで手に入れたアイテムを着せ替えよう。","ko":"Outfit 탭에서 획득한 아이템으로 캐릭터를 꾸며보세요.","th":"สลับไปที่หน้าแต่งตัวเพื่อสวมใส่ไอเทมที่ปลดล็อกแล้ว"},{"en":"Draw free items in Ichiban Kuji and send your Crew on Expeditions!","zh-Hant":"去一番賞免費抽新裝，再派 Crew 出發遠征賺取 GEM 與寶箱！","zh-Hans":"去一番赏免费抽新装，再派 Crew 出发远征赚取 GEM 与宝箱！","ja":"一番くじで無料ガチャを引いて、遠征でGEMと宝箱を集めよう！","ko":"이치방쿠지에서 무료 뽑기를 하고 원정으로 GEM을 모으세요!","th":"สุ่มของฟรีที่ตู้คุจิแล้วส่งลูกเรือออกสำรวจเพื่อรับ GEM!"}],"starterQuests":{"kujiLabel":{"en":"Draw 1× in Kuji","zh-Hant":"Draw 1× in Kuji","zh-Hans":"Draw 1× in Kuji","ja":"Draw 1× in Kuji","ko":"Draw 1× in Kuji","th":"Draw 1× in Kuji"},"outfitLabel":{"en":"Equip an Outfit","zh-Hant":"Equip an Outfit","zh-Hans":"Equip an Outfit","ja":"Equip an Outfit","ko":"Equip an Outfit","th":"Equip an Outfit"},"questLabel":{"en":"Start 1 Expedition","zh-Hant":"Start 1 Expedition","zh-Hans":"Start 1 Expedition","ja":"Start 1 Expedition","ko":"Start 1 Expedition","th":"Start 1 Expedition"},"rewardGem":15}};
       const CUSTOM_RPG_PHASE3 = {"stealthWeeklyCap":1,"stealthBondPenaltyPct":20,"relicExpeditionsReq":5,"relicEnchantPool":["+15% GEM","+20% Bond","-15% Quest Time","+10% Rare Drop"],"tripleMonkeyFoodBonus":1,"tripleGoldGemBonusPct":25,"alienAbductionChancePct":35,"alienStartHour":0,"alienEndHour":5,"alienRewardGem":8,"forbiddenEnabled":true,"forbiddenRecipe":"banana+rotten+charcoal","forbiddenMutateChancePct":25};
+      const CANVAS_DRAW_AREAS = {"Hat":{"maskRows":[".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.","......................","......................","......................","......................","......................","......................","......................"]},"Hair":{"maskRows":["......................","......................","......................","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","......................","......................","......................"]},"Eyewear":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......############....","......############....","......############....","......############....","......############....","......############....","......................","......................","......................","......................","......................","......................","......................"]},"Mouth":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","........############..","........############..","........############..","........############..","......................","......................","......................","......................"]},"Cloth":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","...################...","...################...","...################...","...################...","...################...","...################..."]}};
 
       // Extract Dummy DNA (item preview base) & Draw DNA (gacha center icon) and exclude both from selectable DNA
       let DUMMY_DNA_SRC = null;
@@ -11092,6 +11100,47 @@
         'Mouth':   { x1: 8, y1: 14, x2: 19, y2: 17 },
         'Cloth':   { x1: 3, y1: 16, x2: 18, y2: 21 }
       };
+
+      function buildDefaultDrawMask(cat) {
+        const z = DRAW_ZONES[cat];
+        const rows = [];
+        for (let y = 0; y < GRID_SIZE; y++) {
+          let r = '';
+          for (let x = 0; x < GRID_SIZE; x++) {
+            r += (!z || (x >= z.x1 && x <= z.x2 && y >= z.y1 && y <= z.y2)) ? '#' : '.';
+          }
+          rows.push(r);
+        }
+        return rows;
+      }
+
+      function validateDrawMaskRows(rows) {
+        if (!Array.isArray(rows) || rows.length !== GRID_SIZE) return false;
+        let hasAny = false;
+        for (let y = 0; y < GRID_SIZE; y++) {
+          const r = rows[y];
+          if (typeof r !== 'string' || r.length !== GRID_SIZE) return false;
+          for (let x = 0; x < GRID_SIZE; x++) {
+            const ch = r[x];
+            if (ch !== '#' && ch !== '.') return false;
+            if (ch === '#') hasAny = true;
+          }
+        }
+        return hasAny;
+      }
+
+      const ACTIVE_DRAW_MASKS = {};
+      DRAWABLE_CATS.forEach((cat) => {
+        const custom = CANVAS_DRAW_AREAS && CANVAS_DRAW_AREAS[cat] && CANVAS_DRAW_AREAS[cat].maskRows;
+        ACTIVE_DRAW_MASKS[cat] = validateDrawMaskRows(custom) ? custom : buildDefaultDrawMask(cat);
+      });
+
+      function isDrawAllowed(cat, x, y) {
+        if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false;
+        const m = ACTIVE_DRAW_MASKS[cat];
+        if (!m) return true;
+        return m[y][x] === '#';
+      }
 
       const DRAW_SWATCHES = [
         '#FF4F9A', '#FF6B35', '#FFD12A', '#34D399', '#00D2FF',
@@ -11290,11 +11339,13 @@
         function m2f(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
         function getHalfHourWindow() { return Math.floor(Date.now() / (30 * 60 * 1000)); }
 
-        // 10 Extended 8-Bar Compositions (A-Section + B-Section)
+        // 24 Extended 8-Bar Compositions (A-Section + B-Section)
         // Mobile-speaker friendly: warm low-pass filtering, soft tonal percussion (zero harsh white-noise static)
         const TRACKS = [
           {
+            id: 'sunny-cafe-morning',
             name: 'Sunny Café Morning',
+            names: {"en": "Sunny Café Morning", "zh-Hant": "陽光咖啡館的早晨", "zh-Hans": "阳光咖啡馆的早晨", "ja": "陽だまりカフェの朝", "ko": "햇살 카페의 아침", "th": "เช้าที่คาเฟ่แดดอุ่น"},
             style: 'ro_town',
             bpm: 96,
             stepsPerBar: 8,
@@ -11317,7 +11368,9 @@
             bass: [48, 45, 41, 43, 45, 41, 43, 48]
           },
           {
+            id: 'pastel-cloud-walk',
             name: 'Pastel Cloud Walk',
+            names: {"en": "Pastel Cloud Walk", "zh-Hant": "粉彩雲端漫步", "zh-Hans": "粉彩云端漫步", "ja": "パステル雲さんぽ", "ko": "파스텔 구름 산책", "th": "เดินเล่นบนเมฆพาสเทล"},
             style: 'lofi',
             bpm: 84,
             stepsPerBar: 8,
@@ -11340,7 +11393,9 @@
             bass: [41, 40, 38, 48, 41, 43, 45, 48]
           },
           {
+            id: 'matcha-soda-pop',
             name: 'Matcha Soda Pop',
+            names: {"en": "Matcha Soda Pop", "zh-Hant": "抹茶梳打泡泡", "zh-Hans": "抹茶苏打泡泡", "ja": "抹茶ソーダポップ", "ko": "말차 소다 팝", "th": "มัทฉะโซดาป๊อป"},
             style: 'shop',
             bpm: 102,
             stepsPerBar: 8,
@@ -11363,7 +11418,9 @@
             bass: [41, 46, 43, 48, 46, 41, 43, 41]
           },
           {
+            id: 'island-breeze',
             name: 'Island Breeze',
+            names: {"en": "Island Breeze", "zh-Hant": "海島微風", "zh-Hans": "海岛微风", "ja": "島のそよ風", "ko": "섬의 산들바람", "th": "สายลมเกาะ"},
             style: 'ro_eastern',
             bpm: 88,
             stepsPerBar: 8,
@@ -11386,7 +11443,9 @@
             bass: [50, 47, 43, 45, 43, 50, 45, 50]
           },
           {
+            id: 'picnic-waltz',
             name: 'Picnic Waltz',
+            names: {"en": "Picnic Waltz", "zh-Hant": "野餐圓舞曲", "zh-Hans": "野餐圆舞曲", "ja": "ピクニック・ワルツ", "ko": "피크닉 왈츠", "th": "วอลทซ์ปิกนิก"},
             style: 'waltz',
             bpm: 98,
             stepsPerBar: 6, // 3/4 time (48 steps = 8 bars)
@@ -11409,7 +11468,9 @@
             bass: [48, 41, 45, 43, 45, 41, 43, 48]
           },
           {
+            id: 'peach-sunset-lofi',
             name: 'Peach Sunset Lofi',
+            names: {"en": "Peach Sunset Lofi", "zh-Hant": "蜜桃夕陽 Lofi", "zh-Hans": "蜜桃夕阳 Lofi", "ja": "桃色サンセット・ローファイ", "ko": "복숭아 노을 로파이", "th": "โลไฟพระอาทิตย์ตกสีพีช"},
             style: 'lofi',
             bpm: 80,
             stepsPerBar: 8,
@@ -11432,7 +11493,9 @@
             bass: [43, 40, 48, 38, 48, 43, 45, 43]
           },
           {
+            id: 'cozy-pixel-stroll',
             name: 'Cozy Pixel Stroll',
+            names: {"en": "Cozy Pixel Stroll", "zh-Hant": "暖心像素漫步", "zh-Hans": "暖心像素漫步", "ja": "ほっこりピクセル散歩", "ko": "포근한 픽셀 산책", "th": "เดินเล่นพิกเซลแสนอบอุ่น"},
             style: 'chiptune',
             bpm: 106,
             stepsPerBar: 8,
@@ -11455,7 +11518,9 @@
             bass: [48, 41, 45, 43, 48, 43, 41, 48]
           },
           {
+            id: 'boba-shop-groove',
             name: 'Boba Shop Groove',
+            names: {"en": "Boba Shop Groove", "zh-Hant": "珍珠奶茶店律動", "zh-Hans": "珍珠奶茶店律动", "ja": "タピオカ店のグルーヴ", "ko": "버블티 가게 그루브", "th": "กรูฟร้านชานมไข่มุก"},
             style: 'shop',
             bpm: 98,
             stepsPerBar: 8,
@@ -11478,7 +11543,9 @@
             bass: [48, 41, 38, 43, 41, 48, 43, 48]
           },
           {
+            id: 'mint-tea-afternoon',
             name: 'Mint Tea Afternoon',
+            names: {"en": "Mint Tea Afternoon", "zh-Hant": "薄荷茶午後", "zh-Hans": "薄荷茶午后", "ja": "ミントティーの午後", "ko": "민트티 오후", "th": "บ่ายชามินต์"},
             style: 'ro_town',
             bpm: 90,
             stepsPerBar: 8,
@@ -11501,7 +11568,9 @@
             bass: [43, 48, 45, 38, 48, 43, 45, 43]
           },
           {
+            id: 'rainbow-daydream',
             name: 'Rainbow Daydream',
+            names: {"en": "Rainbow Daydream", "zh-Hant": "彩虹白日夢", "zh-Hans": "彩虹白日梦", "ja": "虹の白昼夢", "ko": "무지개 백일몽", "th": "ฝันกลางวันสายรุ้ง"},
             style: 'lofi',
             bpm: 86,
             stepsPerBar: 8,
@@ -11524,7 +11593,9 @@
             bass: [48, 45, 41, 43, 41, 40, 38, 48]
           },
           {
+            id: 'sakura-pixel-rain',
             name: 'Sakura Pixel Rain',
+            names: {"en": "Sakura Pixel Rain", "zh-Hant": "櫻花像素雨", "zh-Hans": "樱花像素雨", "ja": "桜ピクセル雨", "ko": "벚꽃 픽셀비", "th": "ฝนพิกเซลซากุระ"},
             style: 'musicbox',
             bpm: 84,
             stepsPerBar: 8,
@@ -11545,7 +11616,9 @@
             bass: [48, 45, 41, 43, 41, 40, 38, 48]
           },
           {
+            id: 'harbor-lanterns',
             name: 'Harbor Lanterns',
+            names: {"en": "Harbor Lanterns", "zh-Hant": "港灣燈籠", "zh-Hans": "港湾灯笼", "ja": "港のランタン", "ko": "항구의 등불", "th": "โคมไฟท่าเรือ"},
             style: 'waltz',
             bpm: 94,
             stepsPerBar: 6,
@@ -11566,7 +11639,9 @@
             bass: [50, 43, 47, 45, 50, 43, 45, 50]
           },
           {
+            id: 'midnight-arcade',
             name: 'Midnight Arcade',
+            names: {"en": "Midnight Arcade", "zh-Hant": "午夜街機", "zh-Hans": "午夜街机", "ja": "真夜中アーケード", "ko": "한밤의 아케이드", "th": "อาร์เคดเที่ยงคืน"},
             style: 'chiptune',
             bpm: 112,
             stepsPerBar: 8,
@@ -11587,7 +11662,9 @@
             bass: [48, 45, 41, 43, 41, 43, 45, 48]
           },
           {
+            id: 'bamboo-courtyard',
             name: 'Bamboo Courtyard',
+            names: {"en": "Bamboo Courtyard", "zh-Hant": "竹影庭院", "zh-Hans": "竹影庭院", "ja": "竹の庭", "ko": "대나무 안뜰", "th": "ลานไผ่"},
             style: 'ro_eastern',
             bpm: 86,
             stepsPerBar: 8,
@@ -11608,7 +11685,9 @@
             bass: [43, 40, 48, 38, 43, 40, 45, 43]
           },
           {
+            id: 'oasis-market',
             name: 'Oasis Market',
+            names: {"en": "Oasis Market", "zh-Hant": "綠洲市集", "zh-Hans": "绿洲市集", "ja": "オアシス市場", "ko": "오아시스 시장", "th": "ตลาดโอเอซิส"},
             style: 'desert',
             bpm: 96,
             stepsPerBar: 8,
@@ -11629,7 +11708,9 @@
             bass: [38, 41, 43, 45, 38, 46, 43, 38]
           },
           {
+            id: 'crystal-cavern',
             name: 'Crystal Cavern',
+            names: {"en": "Crystal Cavern", "zh-Hant": "水晶洞窟", "zh-Hans": "水晶洞窟", "ja": "水晶の洞窟", "ko": "크리스털 동굴", "th": "ถ้ำคริสตัล"},
             style: 'dungeon',
             bpm: 88,
             stepsPerBar: 8,
@@ -11650,7 +11731,9 @@
             bass: [45, 41, 48, 43, 41, 40, 38, 45]
           },
           {
+            id: 'strawberry-waffle',
             name: 'Strawberry Waffle',
+            names: {"en": "Strawberry Waffle", "zh-Hant": "草莓窩夫", "zh-Hans": "草莓华夫饼", "ja": "いちごワッフル", "ko": "딸기 와플", "th": "วาฟเฟิลสตรอว์เบอร์รี"},
             style: 'shop',
             bpm: 100,
             stepsPerBar: 8,
@@ -11671,7 +11754,9 @@
             bass: [43, 48, 45, 38, 48, 43, 45, 43]
           },
           {
+            id: 'cloudberry-lofi',
             name: 'Cloudberry Lofi',
+            names: {"en": "Cloudberry Lofi", "zh-Hant": "雲莓 Lofi", "zh-Hans": "云莓 Lofi", "ja": "クラウドベリー・ローファイ", "ko": "클라우드베리 로파이", "th": "โลไฟคลาวด์เบอร์รี"},
             style: 'lofi',
             bpm: 78,
             stepsPerBar: 8,
@@ -11692,7 +11777,9 @@
             bass: [48, 45, 41, 43, 41, 40, 38, 48]
           },
           {
+            id: 'starlight-ferris-wheel',
             name: 'Starlight Ferris Wheel',
+            names: {"en": "Starlight Ferris Wheel", "zh-Hant": "星光摩天輪", "zh-Hans": "星光摩天轮", "ja": "星空の観覧車", "ko": "별빛 관람차", "th": "ชิงช้าสวรรค์แสงดาว"},
             style: 'musicbox',
             bpm: 90,
             stepsPerBar: 6,
@@ -11713,7 +11800,9 @@
             bass: [43, 48, 45, 38, 43, 48, 38, 43]
           },
           {
+            id: 'honey-toast-sun',
             name: 'Honey Toast Sun',
+            names: {"en": "Honey Toast Sun", "zh-Hant": "蜂蜜多士太陽", "zh-Hans": "蜂蜜吐司太阳", "ja": "はちみつトーストの太陽", "ko": "허니토스트 태양", "th": "พระอาทิตย์โทสต์น้ำผึ้ง"},
             style: 'ro_town',
             bpm: 94,
             stepsPerBar: 8,
@@ -11734,7 +11823,9 @@
             bass: [41, 38, 46, 48, 38, 46, 48, 41]
           },
           {
+            id: 'pixel-harbor-express',
             name: 'Pixel Harbor Express',
+            names: {"en": "Pixel Harbor Express", "zh-Hant": "像素港灣快車", "zh-Hans": "像素港湾快车", "ja": "ピクセル港エクスプレス", "ko": "픽셀 항구 익스프레스", "th": "รถด่วนท่าเรือพิกเซล"},
             style: 'chiptune',
             bpm: 108,
             stepsPerBar: 8,
@@ -11755,7 +11846,9 @@
             bass: [50, 43, 45, 50, 43, 47, 45, 50]
           },
           {
+            id: 'lavender-study',
             name: 'Lavender Study',
+            names: {"en": "Lavender Study", "zh-Hant": "薰衣草書房", "zh-Hans": "薰衣草书房", "ja": "ラベンダーの書斎", "ko": "라벤더 서재", "th": "ห้องอ่านหนังสือลาเวนเดอร์"},
             style: 'lofi',
             bpm: 82,
             stepsPerBar: 8,
@@ -11776,7 +11869,9 @@
             bass: [50, 47, 43, 45, 43, 50, 45, 50]
           },
           {
+            id: 'skyline-rooftop',
             name: 'Skyline Rooftop',
+            names: {"en": "Skyline Rooftop", "zh-Hant": "天際線天台", "zh-Hans": "天际线天台", "ja": "スカイラインの屋上", "ko": "스카이라인 옥상", "th": "ดาดฟ้าเส้นขอบฟ้า"},
             style: 'ro_town',
             bpm: 92,
             stepsPerBar: 8,
@@ -11797,7 +11892,9 @@
             bass: [40, 45, 47, 40, 45, 42, 47, 40]
           },
           {
+            id: 'moonlight-toybox',
             name: 'Moonlight Toybox',
+            names: {"en": "Moonlight Toybox", "zh-Hant": "月光玩具箱", "zh-Hans": "月光玩具箱", "ja": "月明かりのおもちゃ箱", "ko": "달빛 장난감 상자", "th": "กล่องของเล่นแสงจันทร์"},
             style: 'waltz',
             bpm: 96,
             stepsPerBar: 6,
@@ -12057,8 +12154,14 @@
         function setVolume(vol) {
           if (masterGain) masterGain.gain.value = 0.22 * vol;
         }
-        function getTrackInfo() {
-          return { index: trackIdx + 1, total: TRACKS.length, name: TRACKS[trackIdx].name };
+        function getTrackInfo(lang) {
+          let useLang = lang;
+          if (!useLang) {
+            try { useLang = localStorage.getItem('pi22x22el_lang') || 'en'; } catch (_) { useLang = 'en'; }
+          }
+          const tr = TRACKS[trackIdx] || TRACKS[0];
+          const localizedName = (tr.names && (tr.names[useLang] || tr.names.en)) || tr.name || tr.id || '';
+          return { index: trackIdx + 1, total: TRACKS.length, id: tr.id || '', name: localizedName };
         }
         function nextTrack() {
           trackIdx = (trackIdx + 1) % TRACKS.length;
@@ -12073,8 +12176,8 @@
         return { start, stop, setVolume, getTrackInfo, nextTrack };
       })();
 
-      function updateAudioUI() {
-        const info = LofiBgm.getTrackInfo();
+      function updateAudioUI(lang) {
+        const info = LofiBgm.getTrackInfo(lang);
         const trEl = document.getElementById('audioTrackName');
         if (trEl) trEl.textContent = info.index + ' / ' + info.total + ' · ' + info.name;
         const cBgm = document.getElementById('chkAudioBgm');
@@ -13274,7 +13377,13 @@
           roomApplyBtn: 'Apply',
           roomExitBtn: 'Exit',
           toastRoomDnaLocked: 'Cannot change Species while editing a Crew member',
-          certFirstLook: 'First Arrival Look',
+          certFirstLook: 'Rookie Snap',
+          hslApply: '✓ Apply',
+          hslReset: '↺ Reset',
+          toastWornByOther: (n) => 'Worn by Crew ' + n + ' — unequip there first',
+          hslHue: 'Hue', hslSat: 'Saturation', hslLight: 'Lightness',
+          toastExclMigrated: 'Duplicate items on other crew were unequipped',
+          toastClippedOutside: 'Pixels outside the drawable area were cleared',
           toastBondCd: (s) => `Bond cooldown: ${s}s left`,
           feedModalTitle: 'Pixel Kitchen · Feed',
           feedQuotaLabel: 'Feeds left',
@@ -13547,7 +13656,13 @@
           roomApplyBtn: '套用',
           roomExitBtn: '離開',
           toastRoomDnaLocked: '編輯 Crew 成員期間不可更換種族',
-          certFirstLook: '首次加入 Crew 模樣',
+          certFirstLook: '新人快照',
+          hslApply: '✓ 套用',
+          hslReset: '↺ 重設',
+          toastWornByOther: (n) => '已被 Crew ' + n + ' 穿戴，請先於該角色卸下',
+          hslHue: '色相', hslSat: '飽和度', hslLight: '亮度',
+          toastExclMigrated: '已自動卸下其他角色重複穿戴的物品',
+          toastClippedOutside: '已清除超出可繪畫範圍的像素',
           toastBondCd: (s) => `好感度冷卻中（剩餘 ${s} 秒）`,
           feedModalTitle: '像素廚房 · 餵食',
           feedQuotaLabel: '剩餘餵食次數',
@@ -13818,7 +13933,13 @@
           roomApplyBtn: '套用',
           roomExitBtn: '离开',
           toastRoomDnaLocked: '编辑 Crew 成员期间不可更换种族',
-          certFirstLook: '首次加入 Crew 模样',
+          certFirstLook: '新人快照',
+          hslApply: '✓ 应用',
+          hslReset: '↺ 重置',
+          toastWornByOther: (n) => '已被 Crew ' + n + ' 穿戴，请先在该角色卸下',
+          hslHue: '色相', hslSat: '饱和度', hslLight: '亮度',
+          toastExclMigrated: '已自动卸下其他角色重复穿戴的物品',
+          toastClippedOutside: '已清除超出可绘画范围的像素',
           toastBondCd: (s) => `好感度冷却中（剩余 ${s} 秒）`,
           feedModalTitle: '像素厨房 · 喂食',
           feedQuotaLabel: '剩余喂食次数',
@@ -14087,7 +14208,13 @@
           roomApplyBtn: '適用',
           roomExitBtn: '退出',
           toastRoomDnaLocked: 'Crew 編集中は種族を変更できません',
-          certFirstLook: '初入居時の姿',
+          certFirstLook: '新人スナップ',
+          hslApply: '✓ 適用',
+          hslReset: '↺ リセット',
+          toastWornByOther: (n) => 'Crew ' + n + ' が装備中です（先に外してください）',
+          hslHue: '色相', hslSat: '彩度', hslLight: '明度',
+          toastExclMigrated: '他のCrewと重複していた装備を解除しました',
+          toastClippedOutside: '描画可能エリア外のピクセルを消去しました',
           toastBondCd: (s) => `なかよし度クールダウン中（あと ${s} 秒）`,
           feedModalTitle: 'ドットキッチン · おやつ',
           feedQuotaLabel: '残りおやつ回数',
@@ -14356,7 +14483,13 @@
           roomApplyBtn: '적용',
           roomExitBtn: '나가기',
           toastRoomDnaLocked: 'Crew 편집 중에는 종족을 변경할 수 없습니다',
-          certFirstLook: '첫 입주 모습',
+          certFirstLook: '신입 스냅샷',
+          hslApply: '✓ 적용',
+          hslReset: '↺ 초기화',
+          toastWornByOther: (n) => 'Crew ' + n + '이(가) 착용 중입니다 (먼저 해제하세요)',
+          hslHue: '색조', hslSat: '채도', hslLight: '명도',
+          toastExclMigrated: '다른 Crew와 중복된 장착 아이템을 해제했습니다',
+          toastClippedOutside: '그리기 영역 밖의 픽셀을 지웠습니다',
           toastBondCd: (s) => `친밀도 쿨타임 중 (${s}초 남음)`,
           feedModalTitle: '픽셀 키친 · 간식',
           feedQuotaLabel: '남은 간식 횟수',
@@ -14625,7 +14758,13 @@
           roomApplyBtn: 'ใช้',
           roomExitBtn: 'ออก',
           toastRoomDnaLocked: 'ไม่สามารถเปลี่ยนเผ่าพันธุ์ขณะแก้ไขสมาชิก Crew',
-          certFirstLook: 'ลุคแรกที่เข้า Crew',
+          certFirstLook: 'ภาพน้องใหม่',
+          hslApply: '✓ ใช้',
+          hslReset: '↺ รีเซ็ต',
+          toastWornByOther: (n) => 'Crew ' + n + ' กำลังสวมใส่อยู่ (ถอดออกก่อน)',
+          hslHue: 'เฉดสี', hslSat: 'ความอิ่มตัว', hslLight: 'ความสว่าง',
+          toastExclMigrated: 'ถอดไอเทมที่ซ้ำกันบน Crew อื่นแล้ว',
+          toastClippedOutside: 'ล้างพิกเซลนอกพื้นที่วาดแล้ว',
           toastBondCd: (s) => `คูลดาวน์ความสนิท (เหลือ ${s} วินาที)`,
           feedModalTitle: 'ครัวพิกเซล · ให้อาหาร',
           feedQuotaLabel: 'จำนวนครั้งที่เหลือ',
@@ -15490,6 +15629,12 @@
         });
         document.querySelectorAll('#pwaLangBar .pwa-lang-btn, #profileLangBar .pwa-lang-btn, #entryLangBar .v2-entry-lang-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        if (typeof updateAudioUI === 'function') updateAudioUI(lang);
+        const _slMap = [['drawSliderH', 'hslHue'], ['drawSliderS', 'hslSat'], ['drawSliderL', 'hslLight']];
+        _slMap.forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) { const lbl = t(key); el.setAttribute('aria-label', lbl); el.setAttribute('title', lbl); }
         });
         if (typeof renderAll === 'function') renderAll();
         if (typeof renderV2Home === 'function') renderV2Home();
@@ -18356,6 +18501,7 @@
         if (lockedDna) state.selection['DNA'] = lockedDna;
         state.equippedCustom = parsed.equippedCustom || {};
         enforceRules(null);
+        if (typeof sanitizeActiveAgainstWorn === 'function') sanitizeActiveAgainstWorn();
         lastSnap = getSnapshotString();
         syncHistoryButtons();
         renderAll();
@@ -18372,6 +18518,7 @@
         if (lockedDna) state.selection['DNA'] = lockedDna;
         state.equippedCustom = parsed.equippedCustom || {};
         enforceRules(null);
+        if (typeof sanitizeActiveAgainstWorn === 'function') sanitizeActiveAgainstWorn();
         lastSnap = getSnapshotString();
         syncHistoryButtons();
         renderAll();
@@ -18388,9 +18535,13 @@
             next['DNA'] = JSON.parse(JSON.stringify(state.selection['DNA']));
             return;
           }
-          const unlocked = getUnlockedPairs(k);
+          const unlocked = getUnlockedPairs(k).filter((p) => {
+            const gObj = getGroups(k)[p.g];
+            const vObj = gObj && gObj.variants && gObj.variants[p.v];
+            return canEquipKey(k, vObj, null).ok;
+          });
           if (unlocked.length === 0) {
-            next[k] = null;
+            next[k] = REQUIRED_PNG_KEYS.has(k) ? findDefaultPair(k) : null;
             return;
           }
           if (REQUIRED_PNG_KEYS.has(k)) {
@@ -18457,8 +18608,20 @@
           return;
         }
 
-        const unlocked = getUnlockedPairs(catKey);
-        if (!unlocked.length) return;
+        const unlocked = getUnlockedPairs(catKey).filter((p) => {
+          const gObj = getGroups(catKey)[p.g];
+          const vObj = gObj && gObj.variants && gObj.variants[p.v];
+          return canEquipKey(catKey, vObj, null).ok;
+        });
+        if (!unlocked.length) {
+          pushUndo();
+          delete state.equippedCustom[catKey];
+          state.selection[catKey] = REQUIRED_PNG_KEYS.has(catKey) ? findDefaultPair(catKey) : null;
+          enforceRules(catKey);
+          pushUndo();
+          renderAll();
+          return;
+        }
 
         pushUndo();
         delete state.equippedCustom[catKey];
@@ -21397,6 +21560,8 @@
             state.selection[catKey] = makeSelectionEntry(catKey, 0, 0);
           }
         } else {
+          const wc = canEquipKey(catKey, null, item.src);
+          if (!wc.ok) { notifyWornByOther(wc.ownerSlot); return; }
           state.equippedCustom[catKey] = idx;
           state.selection[catKey] = null;
           enforceRules(catKey);
@@ -22058,6 +22223,10 @@
 
           card.addEventListener('click', () => {
             if (slotIdx < 0) return;
+            if (!isEquipped) {
+              const wc = canEquipKey(item.category, null, item.src);
+              if (!wc.ok) { notifyWornByOther(wc.ownerSlot); return; }
+            }
             if (isEquipped) {
               pushUndo();
               delete state.equippedCustom[item.category];
@@ -22091,6 +22260,190 @@
         });
 
         drawerContent.appendChild(grid);
+      }
+
+
+      // v206 A: Variant-level Item Exclusivity (HARD unavailable for other crew; DNA/Background/isDefault exempt)
+      function isExclusivityExempt(catKey, variantObj) {
+        if (!catKey || catKey === 'DNA' || catKey === 'Background' || catKey === 'TreasureChest') return true;
+        if (variantObj && variantObj.isDefault) return true;
+        return false;
+      }
+
+      function getWornByMap(excludeSlotIdx) {
+        const map = new Map();
+        const skipIdx = (typeof excludeSlotIdx === 'number') ? excludeSlotIdx : state.activeSlotIdx;
+        (state.slots || []).forEach((sl, sIdx) => {
+          if (!sl || sIdx === skipIdx) return;
+          if (sl.selection) {
+            DRAW_ORDER.forEach((cat) => {
+              if (cat === 'DNA') return;
+              const vObj = getSelectedVariantObj(cat, sl.selection);
+              if (!vObj || isExclusivityExempt(cat, vObj)) return;
+              const k = makeItemKey(cat, vObj.name);
+              if (!map.has(k)) map.set(k, sIdx);
+            });
+          }
+          if (sl.customOverrides && typeof sl.customOverrides === 'object') {
+            Object.entries(sl.customOverrides).forEach(([cat, cSrc]) => {
+              if (!cSrc) return;
+              const ck = 'custom::' + cSrc;
+              if (!map.has(ck)) map.set(ck, sIdx);
+            });
+          }
+        });
+        return map;
+      }
+
+      function isDefaultUnlocked(catKey, itemName) {
+        if (!catKey || !itemName) return false;
+        const groups = getGroups(catKey);
+        for (let g = 0; g < groups.length; g++) {
+          const vars = (groups[g] && groups[g].variants) || [];
+          for (let v = 0; v < vars.length; v++) {
+            const vo = vars[v];
+            if (vo && vo.name === itemName) {
+              return !!(vo.isDefault || (vo.source === 'level' && (!vo.reqLv || Number(vo.reqLv) <= 1)) || /^default_/i.test(vo.name || '') || /^default_/i.test(groups[g].base || ''));
+            }
+          }
+        }
+        return false;
+      }
+
+      function findDefaultPair(catKey) {
+        const groups = getGroups(catKey);
+        if (!groups.length) return null;
+        for (let g = 0; g < groups.length; g++) {
+          const vars = (groups[g] && groups[g].variants) || [];
+          for (let v = 0; v < vars.length; v++) {
+            if (isDefaultUnlocked(catKey, vars[v].name)) return makeSelectionEntry(catKey, g, v);
+          }
+        }
+        return makeSelectionEntry(catKey, 0, 0);
+      }
+
+      function canEquipKey(catKey, variantObj, customSrc) {
+        if (customSrc) {
+          const worn = getWornByMap(state.activeSlotIdx);
+          const owner = worn.get('custom::' + customSrc);
+          if (typeof owner === 'number') return { ok: false, ownerSlot: owner };
+          return { ok: true, ownerSlot: -1 };
+        }
+        if (isExclusivityExempt(catKey, variantObj)) return { ok: true, ownerSlot: -1 };
+        const worn = getWornByMap(state.activeSlotIdx);
+        const owner = worn.get(makeItemKey(catKey, variantObj.name));
+        if (typeof owner === 'number') return { ok: false, ownerSlot: owner };
+        return { ok: true, ownerSlot: -1 };
+      }
+
+      function notifyWornByOther(ownerSlotIdx) {
+        playSfx('undo');
+        showToast(t('toastWornByOther', ownerSlotIdx + 1));
+      }
+
+      function sanitizeActiveAgainstWorn() {
+        const worn = getWornByMap(state.activeSlotIdx);
+        let changed = false;
+        if (state.selection) {
+          DRAW_ORDER.forEach((cat) => {
+            if (cat === 'DNA') return;
+            const vObj = getSelectedVariantObj(cat, state.selection);
+            if (!vObj || isExclusivityExempt(cat, vObj)) return;
+            if (worn.has(makeItemKey(cat, vObj.name))) {
+              state.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
+              changed = true;
+            }
+          });
+        }
+        if (state.equippedCustom) {
+          Object.keys(state.equippedCustom).forEach((cat) => {
+            const idx = state.equippedCustom[cat];
+            const ci = (typeof idx === 'number') ? state.customItems[idx] : null;
+            if (ci && ci.src && worn.has('custom::' + ci.src)) {
+              delete state.equippedCustom[cat];
+              changed = true;
+            }
+          });
+        }
+        return changed;
+      }
+
+      function migrateDuplicateItemsOnLoad() {
+        if (!Array.isArray(state.slots)) return false;
+        const seen = new Set();
+        let cleaned = false;
+        for (let i = 0; i < state.slots.length; i++) {
+          const sl = state.slots[i];
+          if (!sl) continue;
+          let slotChanged = false;
+          if (sl.selection) {
+            DRAW_ORDER.forEach((cat) => {
+              if (cat === 'DNA') return;
+              const vObj = getSelectedVariantObj(cat, sl.selection);
+              if (!vObj || isExclusivityExempt(cat, vObj)) return;
+              const k = makeItemKey(cat, vObj.name);
+              if (seen.has(k)) {
+                sl.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
+                slotChanged = true;
+                cleaned = true;
+              } else {
+                seen.add(k);
+              }
+            });
+          }
+          if (sl.customOverrides && typeof sl.customOverrides === 'object') {
+            Object.keys(sl.customOverrides).forEach((cat) => {
+              const cSrc = sl.customOverrides[cat];
+              if (!cSrc) return;
+              const ck = 'custom::' + cSrc;
+              if (seen.has(ck)) {
+                delete sl.customOverrides[cat];
+                slotChanged = true;
+                cleaned = true;
+              } else {
+                seen.add(ck);
+              }
+            });
+          }
+          if (slotChanged) {
+            try {
+              const _tmp = document.createElement('canvas');
+              _tmp.width = GRID_SIZE; _tmp.height = GRID_SIZE;
+              const _tctx = _tmp.getContext('2d');
+              _tctx.fillStyle = sl.bgColor || DEFAULT_BG_COLOR;
+              _tctx.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
+              DRAW_ORDER.forEach((_k) => {
+                let _s = (sl.customOverrides && sl.customOverrides[_k]) || null;
+                if (!_s) { const _v = getSelectedVariantObj(_k, sl.selection); if (_v) _s = _v.src; }
+                if (_s) { const _im = getCachedImage(_s); if (_im && _im.complete) _tctx.drawImage(_im, 0, 0, GRID_SIZE, GRID_SIZE); }
+              });
+              sl.thumb = _tmp.toDataURL('image/png');
+            } catch (_) {}
+          }
+        }
+        const worn = getWornByMap(state.activeSlotIdx);
+        if (state.selection) {
+          DRAW_ORDER.forEach((cat) => {
+            if (cat === 'DNA') return;
+            const vObj = getSelectedVariantObj(cat, state.selection);
+            if (!vObj || isExclusivityExempt(cat, vObj)) return;
+            if (worn.has(makeItemKey(cat, vObj.name))) {
+              state.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
+              cleaned = true;
+            }
+          });
+        }
+        if (state.equippedCustom) {
+          Object.keys(state.equippedCustom).forEach((cat) => {
+            const idx = state.equippedCustom[cat];
+            const ci = (typeof idx === 'number') ? state.customItems[idx] : null;
+            if (ci && ci.src && worn.has('custom::' + ci.src)) {
+              delete state.equippedCustom[cat];
+              cleaned = true;
+            }
+          });
+        }
+        return cleaned;
       }
 
       function renderDrawer() {
@@ -22198,10 +22551,20 @@
           const posInUnlocked = unlockedVarIndices.indexOf(displayV);
           const activeVariant = group.variants[displayV] || group.variants[unlockedVarIndices[0]];
 
+          const wornCheck = canEquipKey(cat.key, activeVariant, null);
+          const isWornByOther = !wornCheck.ok;
           const card = document.createElement('div');
           card.className = 'item-card'
             + (isSelectedGroup ? ' active' : '')
-            + (isCatBlocked ? ' disabled' : '');
+            + (isCatBlocked ? ' disabled' : '')
+            + (isWornByOther ? ' worn-by' : '');
+          if (isWornByOther) {
+            card.setAttribute('aria-label', 'Crew ' + (wornCheck.ownerSlot + 1));
+            const wb = document.createElement('span');
+            wb.className = 'item-worn-badge';
+            wb.textContent = 'Crew ' + (wornCheck.ownerSlot + 1);
+            card.appendChild(wb);
+          }
 
           const thumb = document.createElement('div');
           thumb.className = 'item-thumb';
@@ -22244,7 +22607,17 @@
               e.stopPropagation();
               if (isCatBlocked) { showToast(blockedMsg); return; }
               playSfx('tab');
-              const nextV = unlockedVarIndices[(posInUnlocked - 1 + totalV) % totalV];
+              let nextV = -1;
+              for (let step = 1; step <= totalV; step++) {
+                const candV = unlockedVarIndices[(posInUnlocked - step + totalV) % totalV];
+                const candObj = group.variants[candV];
+                if (canEquipKey(cat.key, candObj, null).ok) { nextV = candV; break; }
+              }
+              if (nextV < 0) {
+                const wc = canEquipKey(cat.key, activeVariant, null);
+                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0);
+                return;
+              }
               const nextVarObj = group.variants[nextV];
               if (nextVarObj && gachaState.newItems.delete(makeItemKey(cat.key, nextVarObj.name))) saveGachaState();
               pushUndo();
@@ -22265,7 +22638,17 @@
               e.stopPropagation();
               if (isCatBlocked) { showToast(blockedMsg); return; }
               playSfx('tab');
-              const nextV = unlockedVarIndices[(posInUnlocked + 1) % totalV];
+              let nextV = -1;
+              for (let step = 1; step <= totalV; step++) {
+                const candV = unlockedVarIndices[(posInUnlocked + step) % totalV];
+                const candObj = group.variants[candV];
+                if (canEquipKey(cat.key, candObj, null).ok) { nextV = candV; break; }
+              }
+              if (nextV < 0) {
+                const wc = canEquipKey(cat.key, activeVariant, null);
+                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0);
+                return;
+              }
               const nextVarObj = group.variants[nextV];
               if (nextVarObj && gachaState.newItems.delete(makeItemKey(cat.key, nextVarObj.name))) saveGachaState();
               pushUndo();
@@ -22284,6 +22667,7 @@
 
           card.addEventListener('click', () => {
             if (isCatBlocked) { showToast(blockedMsg); return; }
+            if (isWornByOther) { notifyWornByOther(wornCheck.ownerSlot); return; }
             let clearedNew = false;
             unlockedVarIndices.forEach((vi) => {
               const vObj = group.variants[vi];
@@ -22401,8 +22785,7 @@
       }
 
       function floodFillAt(startX, startY, fillHex) {
-        const z = DRAW_ZONES[drawState.category];
-        if (z && (startX < z.x1 || startX > z.x2 || startY < z.y1 || startY > z.y2)) return;
+        if (!isDrawAllowed(drawState.category, startX, startY)) return;
         const targetVal = drawState.grid[startY][startX];
         if (targetVal === fillHex) return;
 
@@ -22417,7 +22800,7 @@
             const nx = cx + dirs[d][0];
             const ny = cy + dirs[d][1];
             if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
-            if (z && (nx < z.x1 || nx > z.x2 || ny < z.y1 || ny > z.y2)) continue;
+            if (!isDrawAllowed(drawState.category, nx, ny)) continue;
             const key = ny * GRID_SIZE + nx;
             if (visited.has(key)) continue;
             if (drawState.grid[ny][nx] !== targetVal) continue;
@@ -22472,7 +22855,7 @@
         for (let y = 0; y < GRID_SIZE; y++) {
           for (let x = 0; x < GRID_SIZE; x++) {
             const col = drawState.grid[y][x];
-            if (!col) continue;
+            if (!col || !isDrawAllowed(drawState.category, x, y)) continue;
             if (col.toUpperCase() === OUTLINE_COLOR) continue;
             for (let d = 0; d < 4; d++) {
               const nx = x + dirs[d][0];
@@ -22509,14 +22892,12 @@
           }
         }
 
-        // 3. Dim pixels outside allowed zone
-        if (zone) {
-          dCtx.fillStyle = 'rgba(20, 18, 36, 0.22)';
-          for (let y = 0; y < GRID_SIZE; y++) {
-            for (let x = 0; x < GRID_SIZE; x++) {
-              if (x < zone.x1 || x > zone.x2 || y < zone.y1 || y > zone.y2) {
-                dCtx.fillRect(x * cell, y * cell, cell, cell);
-              }
+        // 3. Dim pixels outside allowed mask
+        dCtx.fillStyle = 'rgba(20, 18, 36, 0.22)';
+        for (let y = 0; y < GRID_SIZE; y++) {
+          for (let x = 0; x < GRID_SIZE; x++) {
+            if (!isDrawAllowed(drawState.category, x, y)) {
+              dCtx.fillRect(x * cell, y * cell, cell, cell);
             }
           }
         }
@@ -22555,20 +22936,24 @@
         }
         dCtx.stroke();
 
-        // 7. Crisp dashed border around allowed drawing zone
-        if (zone) {
-          dCtx.save();
-          dCtx.strokeStyle = OUTLINE_COLOR;
-          dCtx.lineWidth = 2;
-          dCtx.setLineDash([4, 3]);
-          dCtx.strokeRect(
-            zone.x1 * cell + 1,
-            zone.y1 * cell + 1,
-            (zone.x2 - zone.x1 + 1) * cell - 2,
-            (zone.y2 - zone.y1 + 1) * cell - 2
-          );
-          dCtx.restore();
+        // 7. Crisp contour border around allowed drawing mask (supports irregular shapes)
+        dCtx.save();
+        dCtx.strokeStyle = OUTLINE_COLOR;
+        dCtx.lineWidth = 2;
+        dCtx.setLineDash([4, 3]);
+        dCtx.beginPath();
+        for (let y = 0; y < GRID_SIZE; y++) {
+          for (let x = 0; x < GRID_SIZE; x++) {
+            if (!isDrawAllowed(drawState.category, x, y)) continue;
+            const px = x * cell, py = y * cell;
+            if (!isDrawAllowed(drawState.category, x, y - 1)) { dCtx.moveTo(px, py + 0.5); dCtx.lineTo(px + cell, py + 0.5); }
+            if (!isDrawAllowed(drawState.category, x, y + 1)) { dCtx.moveTo(px, py + cell - 0.5); dCtx.lineTo(px + cell, py + cell - 0.5); }
+            if (!isDrawAllowed(drawState.category, x - 1, y)) { dCtx.moveTo(px + 0.5, py); dCtx.lineTo(px + 0.5, py + cell); }
+            if (!isDrawAllowed(drawState.category, x + 1, y)) { dCtx.moveTo(px + cell - 0.5, py); dCtx.lineTo(px + cell - 0.5, py + cell); }
+          }
         }
+        dCtx.stroke();
+        dCtx.restore();
       }
 
       function syncDrawTrio() {
@@ -22671,8 +23056,7 @@
         const y = Math.floor(((clientY - rect.top) / rect.height) * GRID_SIZE);
         if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return;
 
-        const z = DRAW_ZONES[drawState.category];
-        if (z && (x < z.x1 || x > z.x2 || y < z.y1 || y > z.y2)) return;
+        if (!isDrawAllowed(drawState.category, x, y)) return;
 
         const val = drawState.tool === 'eraser' ? null : drawState.color.toUpperCase();
         if (drawState.grid[y][x] === val) return;
@@ -22693,6 +23077,7 @@
           drawViewport.classList.add('panning');
           return;
         }
+        if (drawState.hslBaseGrid) commitHslAdjust();
         if (drawState.tool === 'fill') {
           const rect = drawCanvas.getBoundingClientRect();
           const x = Math.floor(((e.clientX - rect.left) / rect.width) * GRID_SIZE);
@@ -22769,12 +23154,26 @@
         applyDrawZoom(0);
       });
 
+      const btnHslApply = document.getElementById('btnHslApply');
+      const btnHslReset = document.getElementById('btnHslReset');
+
+      function isHslDirty() {
+        return !!(drawState.hsl.h || drawState.hsl.s || drawState.hsl.l);
+      }
+
+      function syncHslActionButtons() {
+        const dirty = isHslDirty();
+        if (btnHslApply) btnHslApply.disabled = !dirty;
+        if (btnHslReset) btnHslReset.disabled = !dirty;
+      }
+
       function resetDrawHslUI() {
         drawState.hsl = { h: 0, s: 0, l: 0 };
         drawState.hslBaseGrid = null;
         drawSliderH.value = 0; drawValH.textContent = '0';
         drawSliderS.value = 0; drawValS.textContent = '0';
         drawSliderL.value = 0; drawValL.textContent = '0';
+        syncHslActionButtons();
       }
 
       function applyHslToCanvasOnly() {
@@ -22788,6 +23187,7 @@
             drawState.grid[y][x] = orig ? applyHslAdjust(orig) : null;
           }
         }
+        syncHslActionButtons();
         renderDrawBoard();
       }
 
@@ -22796,6 +23196,15 @@
           resetDrawHslUI();
           renderDrawBoard();
         }
+      }
+
+      function resetHslToBase() {
+        if (drawState.hslBaseGrid) {
+          drawState.grid = cloneDrawGrid(drawState.hslBaseGrid);
+          if (drawState.history.length) drawState.history.pop();
+        }
+        resetDrawHslUI();
+        renderDrawBoard();
       }
 
       drawSliderH.addEventListener('input', (e) => {
@@ -22813,20 +23222,29 @@
         drawValL.textContent = drawState.hsl.l;
         applyHslToCanvasOnly();
       });
+      drawSliderH.addEventListener('dblclick', () => { drawState.hsl.h = 0; drawSliderH.value = 0; drawValH.textContent = '0'; if (drawState.hslBaseGrid) applyHslToCanvasOnly(); });
+      drawSliderS.addEventListener('dblclick', () => { drawState.hsl.s = 0; drawSliderS.value = 0; drawValS.textContent = '0'; if (drawState.hslBaseGrid) applyHslToCanvasOnly(); });
+      drawSliderL.addEventListener('dblclick', () => { drawState.hsl.l = 0; drawSliderL.value = 0; drawValL.textContent = '0'; if (drawState.hslBaseGrid) applyHslToCanvasOnly(); });
 
-      [drawSliderH, drawSliderS, drawSliderL].forEach((sl) => {
-        sl.addEventListener('change', commitHslAdjust);
-      });
+      if (btnHslApply) btnHslApply.addEventListener('click', () => { playSfx('pop'); commitHslAdjust(); });
+      if (btnHslReset) btnHslReset.addEventListener('click', () => { playSfx('undo'); resetHslToBase(); });
 
-      document.getElementById('btnDrawUndo').addEventListener('click', () => {
+      function performDrawUndo() {
         if (!drawState.history.length) return;
         drawState.grid = drawState.history.pop();
+        if (drawState.hslBaseGrid) resetDrawHslUI();
         renderDrawBoard();
+      }
+
+      document.getElementById('btnDrawUndo').addEventListener('click', () => {
+        performDrawUndo();
       });
 
       document.getElementById('btnDrawClear').addEventListener('click', () => {
+        if (drawState.hslBaseGrid) commitHslAdjust();
         pushDrawHistory();
         drawState.grid = Array.from({ length: GRID_SIZE }, () => new Array(GRID_SIZE).fill(null));
+        resetDrawHslUI();
         renderDrawBoard();
       });
 
@@ -22913,11 +23331,11 @@
             if (autoOutline[y][x]) octx.fillRect(x, y, 1, 1);
           }
         }
-        // Bake user pixels on top
+        // Bake user pixels on top (strictly clipped to drawable mask)
         for (let y = 0; y < GRID_SIZE; y++) {
           for (let x = 0; x < GRID_SIZE; x++) {
             const col = drawState.grid[y][x];
-            if (col) {
+            if (col && isDrawAllowed(drawState.category, x, y)) {
               octx.fillStyle = col;
               octx.fillRect(x, y, 1, 1);
             }
@@ -23378,6 +23796,34 @@
               pxOut[pOff + 2] = b;
               pxOut[pOff + 3] = 255;
             }
+            // B6: Clip pixels outside ACTIVE_DRAW_MASKS[category] (keep #300983 outline +1px adjacent to valid in-mask pixel)
+            const _olR = 0x30, _olG = 0x09, _olB = 0x83;
+            const _inMaskNonOl = new Uint8Array(GRID_SIZE * GRID_SIZE);
+            for (let _y = 0; _y < GRID_SIZE; _y++) {
+              for (let _x = 0; _x < GRID_SIZE; _x++) {
+                const _o = (_y * GRID_SIZE + _x) * 4;
+                if (pxOut[_o + 3] > 0 && isDrawAllowed(category, _x, _y)) {
+                  if (!(pxOut[_o] === _olR && pxOut[_o + 1] === _olG && pxOut[_o + 2] === _olB)) {
+                    _inMaskNonOl[_y * GRID_SIZE + _x] = 1;
+                  }
+                }
+              }
+            }
+            for (let _y = 0; _y < GRID_SIZE; _y++) {
+              for (let _x = 0; _x < GRID_SIZE; _x++) {
+                if (isDrawAllowed(category, _x, _y)) continue;
+                const _o = (_y * GRID_SIZE + _x) * 4;
+                if (pxOut[_o + 3] === 0) continue;
+                const _isOl = (pxOut[_o] === _olR && pxOut[_o + 1] === _olG && pxOut[_o + 2] === _olB);
+                const _adj = (_x > 0 && _inMaskNonOl[_y * GRID_SIZE + (_x - 1)])
+                  || (_x < GRID_SIZE - 1 && _inMaskNonOl[_y * GRID_SIZE + (_x + 1)])
+                  || (_y > 0 && _inMaskNonOl[(_y - 1) * GRID_SIZE + _x])
+                  || (_y < GRID_SIZE - 1 && _inMaskNonOl[(_y + 1) * GRID_SIZE + _x]);
+                if (!(_isOl && _adj)) {
+                  pxOut[_o] = 0; pxOut[_o + 1] = 0; pxOut[_o + 2] = 0; pxOut[_o + 3] = 0;
+                }
+              }
+            }
             octx.putImageData(imgOut, 0, 0);
             const _res = { category, src: out.toDataURL('image/png') };
             if (_relicMeta && _relicMeta.e) { _res.relicEnchant = _relicMeta.e; _res.relicAuthor = _relicMeta.a || 'Creator'; _res.relicExpCount = _relicMeta.n || 5; }
@@ -23410,6 +23856,7 @@
               if (isNaN(pos) || !hex) return;
               const x = pos % GRID_SIZE;
               const y = Math.floor(pos / GRID_SIZE);
+              if (!isDrawAllowed(category, x, y)) return;
               octx.fillStyle = '#' + hex;
               octx.fillRect(x, y, 1, 1);
             });
@@ -24346,24 +24793,34 @@
         }
 
         pushUndo();
+        let _anyWornBlocked = false;
         items.forEach((decoded) => {
           const slotIdx = DRAWABLE_CATS.indexOf(decoded.category);
           if (slotIdx < 0) return;
-          const img = getCachedImage(decoded.src);
+          const finalSrc = decoded.src;
+          const img = getCachedImage(finalSrc);
           if (img && !img.complete) img.onload = () => renderAvatar();
-          state.customItems[slotIdx] = { category: decoded.category, src: decoded.src, relicEnchant: decoded.relicEnchant || '', relicAuthor: decoded.relicAuthor || '', relicExpCount: decoded.relicExpCount || 0 };
+          state.customItems[slotIdx] = { category: decoded.category, src: finalSrc, relicEnchant: decoded.relicEnchant || '', relicAuthor: decoded.relicAuthor || '', relicExpCount: decoded.relicExpCount || 0 };
           if (!(decoded.category === 'Eyewear' && isAlienDNA()) && !isRobotBlockedCat(decoded.category)) {
-            state.equippedCustom[decoded.category] = slotIdx;
-            state.selection[decoded.category] = null;
-            enforceRules(decoded.category);
+            const wc = canEquipKey(decoded.category, null, finalSrc);
+            if (wc.ok) {
+              state.equippedCustom[decoded.category] = slotIdx;
+              state.selection[decoded.category] = null;
+              enforceRules(decoded.category);
+            } else {
+              _anyWornBlocked = true;
+              notifyWornByOther(wc.ownerSlot);
+            }
           }
         });
 
-        playSfx('save');
+        if (!_anyWornBlocked) playSfx('save');
         pushUndo();
         closeCustomIoModal();
         renderAll();
-        showToast(items.length > 1 ? t('toastRedeemedMany', items.length) : t('toastRedeemedOne'));
+        if (!_anyWornBlocked) {
+          showToast(items.length > 1 ? t('toastRedeemedMany', items.length) : t('toastRedeemedOne'));
+        }
         return true;
       }
 
@@ -24642,6 +25099,9 @@
         const optBlock = document.getElementById('socialOptBlock');
         const resBlock = document.getElementById('socialResBlock');
         const rowWm = document.getElementById('rowSocialWatermark');
+        const rowFrame = document.getElementById('rowSocialFrame');
+        if (rowFrame) rowFrame.style.display = styleId === 'gameboy' ? 'none' : 'flex';
+        if (styleId === 'gameboy' && chkSocialFrame) chkSocialFrame.checked = false;
         const wmLockIcon = document.getElementById('wmLockIcon');
         const loggedInNow = typeof isLoggedIn === 'function' && isLoggedIn();
         if (optBlock) optBlock.style.display = 'flex';
@@ -24675,7 +25135,7 @@
         // ============================================================
         // STYLE 0: BORDERLESS AVATAR (Pure square pixel art, no frame)
         // ============================================================
-        const activeFrame = (chkSocialFrame && chkSocialFrame.checked) ? getActiveFrameObj() : null;
+        const activeFrame = (styleId !== 'gameboy' && chkSocialFrame && chkSocialFrame.checked) ? getActiveFrameObj() : null;
 
         if (styleId === 'raw') {
           lastSocialCode = '';
@@ -24874,6 +25334,7 @@
           sctx.roundRect(avX, avY, avSize, avSize, 26);
           sctx.stroke();
           sctx.restore();
+          if (activeFrame) drawFrameOnCtx(sctx, avX, avY, avSize, avSize, 26, activeFrame);
           return;
         }
 
@@ -24899,6 +25360,7 @@
           sctx.imageSmoothingEnabled = false;
           sctx.drawImage(tmp22, avX, avY, avSize, avSize);
           sctx.restore();
+          if (activeFrame) drawFrameOnCtx(sctx, avX, avY, avSize, avSize, 0, activeFrame);
 
           // Editorial masking tape on top-right corner of photo (like 圖3)
           sctx.save();
@@ -25080,15 +25542,7 @@
           px(sx + 2, sy + 2, 66, 1, 'rgba(8, 24, 8, 0.28)');
           px(sx + 2, sy + 2, 1, 66, 'rgba(8, 24, 8, 0.28)');
 
-          // Optional Level Frame mapped to Game Boy green palette inside LCD
-          if (activeFrame) {
-            const f66 = document.createElement('canvas');
-            f66.width = 66; f66.height = 66;
-            const f66Ctx = f66.getContext('2d', { willReadFrequently: true });
-            drawFrameOnCtx(f66Ctx, 0, 0, 66, 66, 0, activeFrame);
-            applyGameboyFilterToCtx(f66Ctx, 66, 66);
-            g.drawImage(f66, sx + 2, sy + 2, 66, 66);
-          }
+          // GameBoy template disallows level frames (v206)
 
           // 5. Under-Screen Pixel Brand Label ("pi22x22el BOY")
           if (chkSocialWatermark.checked) {
@@ -25205,6 +25659,7 @@
         sctx.strokeStyle = 'rgba(20, 18, 36, 0.10)';
         sctx.lineWidth = 3;
         sctx.strokeRect(avX, avY, avSize, avSize);
+        if (activeFrame) drawFrameOnCtx(sctx, avX, avY, avSize, avSize, 0, activeFrame);
 
         // Bottom chin: 圖2 logo on left, QR on right if selected
         const chinTop = avY + avSize;
@@ -25596,14 +26051,12 @@
           return;
         }
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
-          const tag = document.activeElement?.tagName;
-          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-          if (drawBackdrop.classList.contains('open')) {
+          const el = document.activeElement;
+          const tag = el?.tagName;
+          if ((tag === 'INPUT' && el.type !== 'range') || tag === 'TEXTAREA') return;
+          if (drawBackdrop.classList.contains('open') || (typeof v2ActiveTab !== 'undefined' && v2ActiveTab === 'canvas')) {
             e.preventDefault();
-            if (drawState.history.length) {
-              drawState.grid = drawState.history.pop();
-              renderDrawBoard();
-            }
+            performDrawUndo();
             return;
           }
           e.preventDefault();
@@ -26039,6 +26492,11 @@
           syncGachaWindow();
         }
         enforceRules(null);
+        if (typeof migrateDuplicateItemsOnLoad === 'function' && migrateDuplicateItemsOnLoad()) {
+          try { showToast(t('toastExclMigrated')); } catch (_) {}
+          try { saveLocalSnapshot(); } catch (_) {}
+          try { if (typeof pushCloudSaveNow === 'function') pushCloudSaveNow(); } catch (_) {}
+        }
       }
 
       let _cloudQuotaSyncPromise = null;
@@ -26618,6 +27076,8 @@
               showToast(t('toastRobotBlocked'));
               return;
             }
+            const wc = canEquipKey(item.category, null, item.src);
+            if (!wc.ok) { notifyWornByOther(wc.ownerSlot); return; }
             pushUndo();
             state.customItems[slotIdx] = { category: item.category, src: item.src };
             state.equippedCustom[item.category] = slotIdx;
@@ -26989,7 +27449,6 @@
       function renderGachaCategoryHeader() {
         const poolObj = GACHA_POOLS[gachaCatIdx];
         if (!poolObj) return;
-        recordPetStat('kuji', 1);
         const counts = getPoolCounts(poolObj);
         gachaCatBadge.innerHTML = poolObj.icon + '<span>' + t(poolObj.nameKey) + '</span>';
         const _npMax = (CUSTOM_PITY_CONFIG && CUSTOM_PITY_CONFIG.normal) ? Math.max(0, Math.floor(Number(CUSTOM_PITY_CONFIG.normal.pityCount) || 0)) : 0;
@@ -27061,6 +27520,7 @@
           }
         }
         gachaState.pullsLeft = Math.max(0, (gachaState.pullsLeft || 0) - 1);
+        recordPetStat('kuji', 1);
         const key = makeItemKey(picked.catKey, picked.variant.name);
         const isDup = gachaState.unlocked.has(key);
         if (isDup) {
@@ -27289,6 +27749,10 @@
       btnGachaEquip.addEventListener('click', () => {
         if (!lastPulledResult) return;
         const { catKey, g, v, name } = lastPulledResult;
+        const _gObj = getGroups(catKey)[g];
+        const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
+        const _wc = canEquipKey(catKey, _vObj, null);
+        if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
         if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
         if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
         if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -27572,6 +28036,10 @@
         btnEventEquip.addEventListener('click', () => {
           if (!lastEventPulled) return;
           const { catKey, g, v, name } = lastEventPulled;
+          const _gObj = getGroups(catKey)[g];
+          const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
+          const _wc = canEquipKey(catKey, _vObj, null);
+          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
           if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
           if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
         if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -27804,6 +28272,8 @@
               if (it.catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
               if (isRobotBlockedCat(it.catKey)) { showToast(t('toastRobotBlocked')); return; }
               if (it.catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
+              const _wcShop = canEquipKey(it.catKey, it.variant, null);
+              if (!_wcShop.ok) { notifyWornByOther(_wcShop.ownerSlot); return; }
               pushUndo();
               delete state.equippedCustom[it.catKey];
               state.selection[it.catKey] = makeSelectionEntry(it.catKey, it.g, it.v);
@@ -28137,6 +28607,10 @@
         btnRareEquip.addEventListener('click', () => {
           if (!lastRarePulled) return;
           const { catKey, g, v, name } = lastRarePulled;
+          const _gObj = getGroups(catKey)[g];
+          const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
+          const _wc = canEquipKey(catKey, _vObj, null);
+          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
           if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
           if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
           if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -28842,7 +29316,7 @@
           sCtx.clearRect(0, 0, outSize, outSize);
           sCtx.imageSmoothingEnabled = false;
           sCtx.drawImage(_anim44Canvas, 0, 0, outSize, outSize);
-          if (frameObj) drawFrameOnCtx(sCtx, 0, 0, outSize, outSize, 0, frameObj);
+          if (frameObj && !useGameboy) drawFrameOnCtx(sCtx, 0, 0, outSize, outSize, 0, frameObj);
           framesRgba.push(sCtx.getImageData(0, 0, outSize, outSize).data);
         }
 
@@ -30036,7 +30510,11 @@
         }
         if (certBorn) certBorn.textContent = pet.birthDate || '--';
         if (certDays) certDays.textContent = t('dayCount', daysNum);
-        if (certBondXp) certBondXp.textContent = formatBondLabel(bondInfo);
+        if (certBondXp) {
+          certBondXp.textContent = bondInfo.lv >= BOND_THRESHOLDS.length
+            ? ('Lv.' + bondInfo.lv + ' · ' + bondInfo.xp + ' (MAX)')
+            : ('Lv.' + bondInfo.lv + ' · ' + bondInfo.xp + '/' + bondInfo.nextXp + ' XP');
+        }
         const certExpCountEl = document.getElementById('certExpCount');
         if (certExpCountEl) certExpCountEl.textContent = String((pet && pet.expeditions) || 0);
         if (diaryList) {
@@ -30245,13 +30723,13 @@
          ========================================================= */
       const NOTICE_READ_KEY = 'pi22x22el_notice_seen_v41';
       const _V195_FALLBACK_ANN = [
-        { id: 'v202-update', tag: 'UPDATE', promo: false, date: '2026-12-17', titles: { en: 'v193 Update: New Effects & RPG Features!', 'zh-Hant': 'v193 更新：全新特效與 RPG 玩法上線！', 'zh-Hans': 'v193 更新：全新特效与 RPG 玩法上线！', ja: 'v193アップデート：新エフェクト＆RPG要素登場！', ko: 'v193 업데이트: 새 이펙트 & RPG 기능!', th: 'อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!' }, bodies: { en: 'Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!', 'zh-Hant': '蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！', 'zh-Hans': '蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！', ja: '蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！', ko: '스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!', th: 'อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!' } },
-        { id: 'v202-event',  tag: 'PROMO',  promo: true,  date: '2026-12-17', titles: { en: 'New Year Limited Event Kuji Now Open', 'zh-Hant': '新年限定特典賞開放中', 'zh-Hans': '新年限定特典赏开放中', ja: '新年限定イベントくじ開催中', ko: '신년 한정 이벤트 쿠지 오픈', th: 'กาชาอีเวนต์ปีใหม่เปิดแล้ว' }, bodies: { en: "Limited items are here for a short time — don't miss your chance to draw!", 'zh-Hant': '限定物品登場，活動期間限定，記得把握時間抽啦！', 'zh-Hans': '限定物品登场，活动期间限定，记得把握时间抽啦！', ja: '限定アイテム登場。期間限定なのでお見逃しなく！', ko: '한정 아이템 등장! 기간 한정이니 놓치지 마세요!', th: 'ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!' } }
+        { id: 'v206-update', tag: 'UPDATE', promo: false, date: '2026-12-17', titles: { en: 'v193 Update: New Effects & RPG Features!', 'zh-Hant': 'v193 更新：全新特效與 RPG 玩法上線！', 'zh-Hans': 'v193 更新：全新特效与 RPG 玩法上线！', ja: 'v193アップデート：新エフェクト＆RPG要素登場！', ko: 'v193 업데이트: 새 이펙트 & RPG 기능!', th: 'อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!' }, bodies: { en: 'Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!', 'zh-Hant': '蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！', 'zh-Hans': '蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！', ja: '蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！', ko: '스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!', th: 'อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!' } },
+        { id: 'v206-event',  tag: 'PROMO',  promo: true,  date: '2026-12-17', titles: { en: 'New Year Limited Event Kuji Now Open', 'zh-Hant': '新年限定特典賞開放中', 'zh-Hans': '新年限定特典赏开放中', ja: '新年限定イベントくじ開催中', ko: '신년 한정 이벤트 쿠지 오픈', th: 'กาชาอีเวนต์ปีใหม่เปิดแล้ว' }, bodies: { en: "Limited items are here for a short time — don't miss your chance to draw!", 'zh-Hant': '限定物品登場，活動期間限定，記得把握時間抽啦！', 'zh-Hans': '限定物品登场，活动期间限定，记得把握时间抽啦！', ja: '限定アイテム登場。期間限定なのでお見逃しなく！', ko: '한정 아이템 등장! 기간 한정이니 놓치지 마세요!', th: 'ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!' } }
       ];
       function _isOldSeedAnn(a) {
         if (!a || typeof a !== 'object') return true;
         const id = String(a.id || '').trim().toLowerCase();
-        if (/^v(42|18d|19[0-3])-(update|event|gacha|level)$/.test(id)) return true;
+        if (/^v(42|18d|19d|20[0-5])-(update|event|gacha|level)$/.test(id)) return true;
         const enT = String((a.titles && a.titles.en) || a.title || '').trim();
         if (enT === 'RPG Phase 3 & Custom Studio Live!' || enT === 'New Year Limited Kuji Pool') return true;
         return false;
@@ -30634,6 +31112,7 @@
           motionBg: state.motionBg,
           selection: JSON.parse(JSON.stringify(state.selection)),
           equippedCustom: JSON.parse(JSON.stringify(state.equippedCustom)),
+          customOverrides: getActiveCustomSrcMap(),
           thumb,
           pet: existing && existing.pet ? existing.pet : {
             bornAt: Date.now(),
@@ -30954,6 +31433,7 @@
           motionBg: state.motionBg,
           selection: JSON.parse(JSON.stringify(state.selection)),
           equippedCustom: JSON.parse(JSON.stringify(state.equippedCustom)),
+          customOverrides: getActiveCustomSrcMap(),
           thumb,
           pet: {
             bornAt: Date.now(),
@@ -31055,6 +31535,8 @@
 
             card.querySelector('.wear').addEventListener('click', () => {
               if (slotIdx < 0) return;
+              const wc = canEquipKey(item.category, null, item.src);
+              if (!wc.ok) { notifyWornByOther(wc.ownerSlot); return; }
               if (item.category === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
               if (isRobotBlockedCat(item.category)) { showToast(t('toastRobotBlocked')); return; }
               pushUndo();
@@ -31103,15 +31585,21 @@
           tctx.drawImage(img, 0, 0, GRID_SIZE, GRID_SIZE);
           const px = tctx.getImageData(0, 0, GRID_SIZE, GRID_SIZE).data;
           drawState.grid = Array.from({ length: GRID_SIZE }, () => new Array(GRID_SIZE).fill(null));
+          let clippedAny = false;
           for (let y = 0; y < GRID_SIZE; y++) {
             for (let x = 0; x < GRID_SIZE; x++) {
               const i = (y * GRID_SIZE + x) * 4;
               if (px[i + 3] > 20) {
                 const hex = '#' + [px[i], px[i + 1], px[i + 2]].map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase();
-                if (hex !== OUTLINE_COLOR.toUpperCase()) drawState.grid[y][x] = hex;
+                if (hex !== OUTLINE_COLOR.toUpperCase()) {
+                  if (isDrawAllowed(drawState.category, x, y)) drawState.grid[y][x] = hex;
+                  else clippedAny = true;
+                }
               }
             }
           }
+          resetDrawHslUI();
+          if (clippedAny) showToast(t('toastClippedOutside'));
           drawState.history = [];
           renderDrawBoard();
           if (cb) cb();
@@ -31157,6 +31645,7 @@
                   drawState.targetSlotIdx = idx;
                   drawState.grid = Array.from({ length: GRID_SIZE }, () => new Array(GRID_SIZE).fill(null));
                   drawState.history = [];
+                  resetDrawHslUI();
                   updateDrawCatPill();
                   renderV2DrawCatPicker();
                   renderDrawBoard();
@@ -31180,6 +31669,7 @@
             drawState.targetSlotIdx = idx;
             drawState.grid = Array.from({ length: GRID_SIZE }, () => new Array(GRID_SIZE).fill(null));
             drawState.history = [];
+            resetDrawHslUI();
             updateDrawCatPill();
             renderV2DrawCatPicker();
             renderDrawBoard();
@@ -31348,6 +31838,7 @@
           state.motionBg = v2OutfitSnapshotBeforeEdit.motionBg;
           state.selection = JSON.parse(JSON.stringify(v2OutfitSnapshotBeforeEdit.selection));
           state.equippedCustom = JSON.parse(JSON.stringify(v2OutfitSnapshotBeforeEdit.equippedCustom));
+          if (typeof sanitizeActiveAgainstWorn === 'function') sanitizeActiveAgainstWorn();
           v2OutfitSnapshotBeforeEdit = null;
           renderAll();
         }
@@ -31411,6 +31902,7 @@
           openRoomConfirmModal(t('confirmClearCanvas'), () => {
             pushDrawHistory();
             drawState.grid = Array.from({ length: GRID_SIZE }, () => new Array(GRID_SIZE).fill(null));
+            resetDrawHslUI();
             renderDrawBoard();
             playSfx('erase');
           }, t('confirmTitleClear'));
@@ -31460,18 +31952,26 @@
               }
             }
 
+            resetDrawHslUI();
+            let _canvasWornBlocked = false;
             if (!(catKey === 'Eyewear' && isAlienDNA()) && !isRobotBlockedCat(catKey)) {
-              state.equippedCustom[catKey] = slotIdx;
-              state.selection[catKey] = null;
-              enforceRules(catKey);
+              const _wc = canEquipKey(catKey, null, dataUrl);
+              if (_wc.ok) {
+                state.equippedCustom[catKey] = slotIdx;
+                state.selection[catKey] = null;
+                enforceRules(catKey);
+              } else {
+                _canvasWornBlocked = true;
+                notifyWornByOther(_wc.ownerSlot);
+              }
             }
             saveLocalSnapshot();
             pushCloudSaveNow();
-            playSfx('save');
+            if (!_canvasWornBlocked) playSfx('save');
             v2OutfitGroupIdx = 4;
             state.activeTab = 'TreasureChest';
             switchV2Tab('outfit');
-            showToast(t('toastGallerySaved'));
+            if (!_canvasWornBlocked) showToast(t('toastGallerySaved'));
           }, t('confirmTitleSubmit'));
         });
       }
