@@ -697,15 +697,32 @@
       box-shadow: 0 6px 18px rgba(48, 9, 131, 0.14);
     }
 
-    .item-card.disabled,
-    .item-card.worn-by {
+    .item-card.disabled {
       opacity: 0.42;
       cursor: not-allowed;
+    }
+    .item-card.worn-by {
+      cursor: not-allowed;
+      background: rgba(241, 245, 249, 0.92);
+    }
+    .item-card.worn-by .item-thumb {
+      opacity: 0.45;
+    }
+    .variant-nav {
+      max-width: 100%;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .v2-species-outfit-grid .nav-arrow,
+    .variant-nav .nav-arrow {
+      min-height: 44px;
+      min-width: 44px;
+      flex: 1 1 44px;
     }
     .item-worn-badge {
       position: absolute;
       left: 4px;
-      bottom: 4px;
+      top: 4px;
       padding: 1.5px 6px;
       border-radius: 999px;
       background: rgba(48, 9, 131, 0.88);
@@ -6863,7 +6880,7 @@
       overflow: visible;
     }
     .v2-outfit-scroll .items-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
     .v2-outfit-scroll .item-card {
@@ -7633,7 +7650,7 @@
       border: 1.5px solid rgba(48, 9, 131, 0.08) !important;
       border-radius: 16px !important;
       min-height: 100px !important;
-      padding: 8px 6px !important;
+      padding: 7px 3px !important;
       box-shadow: 0 4px 12px rgba(48, 9, 131, 0.06) !important;
     }
     .v2-outfit-scroll .item-card.action-card {
@@ -9028,7 +9045,7 @@
     .v2-species-outfit-grid {
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 10px !important;
+      gap: 6px !important;
       max-height: 58dvh;
       overflow-y: auto;
       padding: 4px 2px 8px !important;
@@ -9036,7 +9053,7 @@
     }
     .v2-species-outfit-grid .item-card {
       min-height: 104px !important;
-      padding: 8px 6px !important;
+      padding: 7px 3px !important;
       border-radius: 16px !important;
       background: #ffffff;
       border: 1.5px solid rgba(48, 9, 131, 0.10);
@@ -9615,7 +9632,7 @@
       white-space: nowrap;
     }
 
-    /* v209: Reserved Fixed-Height Home Status Row (0px layout jump 320-430px) & Status Detail Modal */
+    /* v225: Reserved Fixed-Height Home Status Row (0px layout jump 320-430px) & Status Detail Modal */
     .pet-meta-row {
       align-items: center;
       gap: 4px 5px;
@@ -10778,7 +10795,7 @@
 
 
 
-  <!-- Character Status Details Modal (v209) -->
+  <!-- Character Status Details Modal (v225) -->
   <div class="modal-backdrop" id="statusBackdrop" aria-hidden="true" style="z-index:95;">
     <div class="modal-sheet status-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
       <div class="modal-head">
@@ -11211,11 +11228,11 @@
       const CUSTOM_BLINK_CONFIG = {"species":{"human":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"monkey":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien":{"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot":{"mode":"off","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"element":{"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}},"variants":{"default_human_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"bone color b_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color a_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color b_02":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":12},{"x":13,"y":12},{"x":9,"y":11},{"x":14,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color d_03":{"inherit":false,"mode":"manual","pixels":[{"x":10,"y":11},{"x":10,"y":12},{"x":13,"y":11},{"x":13,"y":12}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color c_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"robot color e_03":{"inherit":false,"mode":"manual","pixels":[{"x":11,"y":11},{"x":11,"y":12},{"x":12,"y":12},{"x":12,"y":11}],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"alien color a_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"default_monkey color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color a_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color c_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color b_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"zombie color d_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"diamond rock_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"ice_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"lava rock_02":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rainbow_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"rock_01":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"soul_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"shadow_03":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2},"fire monkey_04":{"inherit":true,"mode":"auto","pixels":[],"eyelidMode":"auto","eyelidColor":"#F5CBA7","closedLineColor":"#300983","intervalMinSec":2,"intervalMaxSec":5,"closedFrames":2}}};
       const CUSTOM_FOODS = [{"id":"banana","reqBond":1,"coinCost":0,"bondXp":3,"buffType":"bond_2x","buffVal":2,"durMs":300000,"favDna":["monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M8,1h1v1h-1zM7,2h1v1h-1zM9,2h1v1h-1zM6,3h1v1h-1zM9,3h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM5,5h1v1h-1zM9,5h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM3,7h1v1h-1zM7,7h1v1h-1zM2,8h1v1h-1zM6,8h1v1h-1zM1,9h1v1h-1zM5,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1z'/><path fill='#8A5C41' d='M8,2h1v1h-1zM8,3h1v1h-1zM2,9h1v1h-1z'/><path fill='#FFD12A' d='M7,3h1v1h-1zM7,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1z'/><path fill='#FFF3B0' d='M8,4h1v1h-1zM8,5h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1zM5,8h1v1h-1z'/></svg>","px":[[7,1,"#300983"],[8,1,"#300983"],[9,1,"#300983"],[6,2,"#300983"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#8A5C41"],[10,2,"#300983"],[7,3,"#300983"],[8,3,"#8A5C41"],[9,3,"#300983"],[6,4,"#300983"],[7,4,"#FFF3B0"],[8,4,"#FFF3B0"],[9,4,"#FACC15"],[10,4,"#300983"],[6,5,"#300983"],[7,5,"#FFF3B0"],[8,5,"#FACC15"],[9,5,"#FACC15"],[10,5,"#300983"],[5,6,"#300983"],[6,6,"#FFF3B0"],[7,6,"#FACC15"],[8,6,"#FACC15"],[9,6,"#EBA000"],[10,6,"#300983"],[1,7,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[4,7,"#300983"],[5,7,"#FFF3B0"],[6,7,"#FACC15"],[7,7,"#FACC15"],[8,7,"#EBA000"],[9,7,"#EBA000"],[10,7,"#300983"],[0,8,"#300983"],[1,8,"#8A5C41"],[2,8,"#FFF3B0"],[3,8,"#FFF3B0"],[4,8,"#FFD12A"],[5,8,"#FACC15"],[6,8,"#FACC15"],[7,8,"#EBA000"],[8,8,"#EBA000"],[9,8,"#300983"],[1,9,"#300983"],[2,9,"#FFD12A"],[3,9,"#FFD12A"],[4,9,"#FFD12A"],[5,9,"#EBA000"],[6,9,"#EBA000"],[7,9,"#EBA000"],[8,9,"#300983"],[2,10,"#300983"],[3,10,"#300983"],[4,10,"#EBA000"],[5,10,"#EBA000"],[6,10,"#300983"],[7,10,"#300983"],[4,11,"#300983"],[5,11,"#300983"]],"crumbs":["#EBA000","#FACC15","#FFF3B0"],"name":{"en":"Pixel Banana","zh-Hant":"香甜香蕉","zh-Hans":"香甜香蕉","ja":"ドットバナナ","ko":"픽셀 바나나","th":"กล้วยพิกเซล"},"desc":{"en":"2× Bond XP (5m)","zh-Hant":"親密度 XP ×2 (5分鐘)","zh-Hans":"亲密度 XP ×2 (5分钟)","ja":"なかよしXP 2倍 (5分)","ko":"친밀도 XP 2배 (5분)","th":"XP ความสนิท 2 เท่า (5น.)"},"react":{"en":"Sweet banana! Full of energy!","zh-Hant":"好香甜嘅香蕉！食完充滿活力！","zh-Hans":"好香甜的香蕉！吃完充满活力！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":3,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"bond_mult","val":2,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAvUlEQVR4AZSQLQ7CQBCFH3UchgQcmoQToMAjUCgMCao3wHADUFwBgyGYIggJhgMABoVA0H6TbLNtuk3a5MvOdN57+xOp4Vdr6Lbjv8PlBg0IJ6ODHPSYgobLd9Xa7gdoxEpPEzSQmDw7WmzmOh/Xoq81MITffcqSU7kDaaQ78ef6KhoQ+ITEuCKEvAQi47RTOXk4i5VfmoJX0GMpI4vhCJCV8sX0dgdMvf5Y8E5u/DdhWczADBSYABFQAzOfFAAA//8yYfrAAAAABklEQVQDAKuJbY9vuF4+AAAAAElFTkSuQmCC"},{"id":"peach","reqBond":2,"coinCost":0,"bondXp":4,"buffType":"care_drop","buffVal":0.05,"durMs":300000,"favDna":["human","gold"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM7,9h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1z'/><path fill='#FF77BC' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#FFC2EB' d='M3,4h1v1h-1zM3,5h1v1h-1zM4,6h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#34D399"],[6,2,"#34D399"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FF77BC"],[4,3,"#FF77BC"],[5,3,"#FF77BC"],[6,3,"#CF3F87"],[7,3,"#FF77BC"],[8,3,"#FF77BC"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FF77BC"],[3,4,"#FFC2EB"],[4,4,"#FF77BC"],[5,4,"#FF77BC"],[6,4,"#FF77BC"],[7,4,"#CF3F87"],[8,4,"#FF77BC"],[9,4,"#CF3F87"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FF77BC"],[3,5,"#FFC2EB"],[4,5,"#FF77BC"],[5,5,"#FF77BC"],[6,5,"#FF77BC"],[7,5,"#FF77BC"],[8,5,"#FF77BC"],[9,5,"#CF3F87"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FF77BC"],[3,6,"#FF77BC"],[4,6,"#FFC2EB"],[5,6,"#FF77BC"],[6,6,"#FF77BC"],[7,6,"#FF77BC"],[8,6,"#CF3F87"],[9,6,"#CF3F87"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FF77BC"],[4,7,"#FF77BC"],[5,7,"#FF77BC"],[6,7,"#FF77BC"],[7,7,"#FF77BC"],[8,7,"#CF3F87"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FF77BC"],[5,8,"#FF77BC"],[6,8,"#FF77BC"],[7,8,"#CF3F87"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#CF3F87"],[6,9,"#CF3F87"],[7,9,"#300983"],[5,10,"#300983"],[6,10,"#300983"]],"crumbs":["#FF77BC","#CF3F87","#34D399"],"name":{"en":"Juicy Peach","zh-Hant":"多汁蜜桃","zh-Hans":"多汁蜜桃","ja":"ジューシー桃","ko":"달콤 복숭아","th":"พีชฉ่ำๆ"},"desc":{"en":"Interact Drop +5% (5m)","zh-Hant":"互動掉寶率 +5% (5分鐘)","zh-Hans":"互动掉宝率 +5% (5分钟)","ja":"お世話ドロップ +5% (5分)","ko":"교감 드롭 +5% (5분)","th":"โอกาสดรอป +5% (5น.)"},"react":{"en":"Juicy peach~ Feeling lucky!","zh-Hant":"好甜好多汁嘅蜜桃！尋寶運 UP！","zh-Hans":"好甜好多汁的蜜桃！寻宝运 UP！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":4,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":5,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAwElEQVR4AXSNsQ3CMBRED5SGBViAAQgFEczAFPSIDajYgJaChhWYAZQUhDUoaGkiQd5HtmyTRLr4/v179lA9Xz7af1C67gQoZuVYCB9CEcASUaTUFE+OSB6geN8uharzRMfNyzwzO0cZQMBCq6nLlS/mqm+VzaciEx0GAzBdAkrzGLg8FL5C2b2CRwbU791gdrgyS0A/5//rshEdAgMwBB4iaMXtYbmN5AEGB1FEaZlOBBAAUUR4slB/AEuKCJ/qCwAA//86eY7eAAAABklEQVQDACnkWRnKob17AAAAAElFTkSuQmCC"},{"id":"meat","reqBond":3,"coinCost":0,"bondXp":5,"buffType":"rare_kuji","buffVal":0.35,"durMs":300000,"favDna":["human","monkey"],"svg":"<svg viewBox='0 0 17 10' shape-rendering='crispEdges'><path fill='#300983' d='M2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM7,0h1v1h-1zM8,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM1,1h1v1h-1zM11,1h1v1h-1zM0,2h1v1h-1zM12,2h1v1h-1zM0,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM0,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM16,5h1v1h-1zM0,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM0,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM15,7h1v1h-1zM1,8h1v1h-1zM11,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM2,9h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM10,9h1v1h-1z'/><path fill='#C83737' d='M2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM1,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM11,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM10,6h1v1h-1zM1,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1zM2,8h1v1h-1zM10,8h1v1h-1z'/><path fill='#FFF5E1' d='M2,2h1v1h-1zM3,2h1v1h-1zM2,3h1v1h-1zM5,3h1v1h-1zM5,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM14,5h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1z'/><path fill='#F7B8B8' d='M4,2h1v1h-1zM5,2h1v1h-1zM3,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM6,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1z'/><path fill='#E2574C' d='M8,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1z'/><path fill='#E5D0B1' d='M12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1z'/><path fill='#962328' d='M8,7h1v1h-1zM9,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1z'/></svg>","px":[[2,0,"#300983"],[3,0,"#300983"],[4,0,"#300983"],[5,0,"#300983"],[6,0,"#300983"],[7,0,"#300983"],[8,0,"#300983"],[9,0,"#300983"],[10,0,"#300983"],[1,1,"#300983"],[2,1,"#C83737"],[3,1,"#C83737"],[4,1,"#C83737"],[5,1,"#C83737"],[6,1,"#C83737"],[7,1,"#C83737"],[8,1,"#C83737"],[9,1,"#C83737"],[10,1,"#C83737"],[11,1,"#300983"],[0,2,"#300983"],[1,2,"#C83737"],[2,2,"#FFF5E1"],[3,2,"#FFF5E1"],[4,2,"#F7B8B8"],[5,2,"#F7B8B8"],[6,2,"#C83737"],[7,2,"#C83737"],[8,2,"#E2574C"],[9,2,"#E2574C"],[10,2,"#E2574C"],[11,2,"#C83737"],[12,2,"#300983"],[0,3,"#300983"],[1,3,"#C83737"],[2,3,"#FFF5E1"],[3,3,"#F7B8B8"],[4,3,"#C83737"],[5,3,"#FFF5E1"],[6,3,"#F7B8B8"],[7,3,"#C83737"],[8,3,"#C83737"],[9,3,"#C83737"],[10,3,"#C83737"],[11,3,"#C83737"],[12,3,"#300983"],[14,3,"#300983"],[15,3,"#300983"],[0,4,"#300983"],[1,4,"#C83737"],[2,4,"#F7B8B8"],[3,4,"#C83737"],[4,4,"#C83737"],[5,4,"#FFF5E1"],[6,4,"#F7B8B8"],[7,4,"#C83737"],[8,4,"#C83737"],[9,4,"#C83737"],[10,4,"#C83737"],[11,4,"#C83737"],[12,4,"#300983"],[13,4,"#300983"],[14,4,"#FFF5E1"],[15,4,"#FFF5E1"],[16,4,"#300983"],[0,5,"#300983"],[1,5,"#C83737"],[2,5,"#FFF5E1"],[3,5,"#FFF5E1"],[4,5,"#F7B8B8"],[5,5,"#FFF5E1"],[6,5,"#F7B8B8"],[7,5,"#C83737"],[8,5,"#C83737"],[9,5,"#C83737"],[10,5,"#C83737"],[11,5,"#300983"],[12,5,"#E5D0B1"],[13,5,"#E5D0B1"],[14,5,"#FFF5E1"],[15,5,"#E5D0B1"],[16,5,"#300983"],[0,6,"#300983"],[1,6,"#C83737"],[2,6,"#FFF5E1"],[3,6,"#F7B8B8"],[4,6,"#F7B8B8"],[5,6,"#FFF5E1"],[6,6,"#F7B8B8"],[7,6,"#C83737"],[8,6,"#C83737"],[9,6,"#C83737"],[10,6,"#C83737"],[11,6,"#300983"],[12,6,"#E5D0B1"],[13,6,"#E5D0B1"],[14,6,"#E5D0B1"],[15,6,"#300983"],[16,6,"#300983"],[0,7,"#300983"],[1,7,"#C83737"],[2,7,"#F7B8B8"],[3,7,"#F7B8B8"],[4,7,"#FFF5E1"],[5,7,"#FFF5E1"],[6,7,"#F7B8B8"],[7,7,"#C83737"],[8,7,"#962328"],[9,7,"#962328"],[10,7,"#C83737"],[11,7,"#300983"],[12,7,"#300983"],[13,7,"#FFF5E1"],[14,7,"#FFF5E1"],[15,7,"#300983"],[1,8,"#300983"],[2,8,"#C83737"],[3,8,"#F7B8B8"],[4,8,"#F7B8B8"],[5,8,"#962328"],[6,8,"#962328"],[7,8,"#962328"],[8,8,"#962328"],[9,8,"#962328"],[10,8,"#C83737"],[11,8,"#300983"],[13,8,"#300983"],[14,8,"#300983"],[2,9,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"],[9,9,"#300983"],[10,9,"#300983"]],"crumbs":["#C83737","#F7B8B8","#FFF5E1","#E5D0B1"],"name":{"en":"Bone Meat","zh-Hant":"大口肉棒","zh-Hans":"大口肉棒","ja":"骨付き肉","ko":"뼈다귀 고기","th":"เนื้อติดกระดูก"},"desc":{"en":"Rare Kuji +35% (5m)","zh-Hant":"抽賞稀有度 UP (5分鐘)","zh-Hans":"抽赏稀有度 UP (5分钟)","ja":"レアくじ率 +35% (5分)","ko":"레어 쿠지 +35% (5분)","th":"โอกาสคุจิแรร์ +35% (5น.)"},"react":{"en":"Big meat on the bone! Power up!","zh-Hant":"大啖食肉棒！抽賞氣勢大增！","zh-Hans":"大口吃肉棒！抽赏气势大增！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":35,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"bone","reqBond":4,"coinCost":0,"bondXp":6,"buffType":"care_drop","buffVal":0.08,"durMs":300000,"favDna":["bone"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M2,2h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM1,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM10,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1z'/><path fill='#FFFFFF' d='M2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1z'/><path fill='#CBD5E1' d='M4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1z'/></svg>","px":[[2,2,"#300983"],[3,2,"#300983"],[8,2,"#300983"],[9,2,"#300983"],[1,3,"#300983"],[2,3,"#FFFFFF"],[3,3,"#FFFFFF"],[4,3,"#300983"],[5,3,"#300983"],[6,3,"#300983"],[7,3,"#300983"],[8,3,"#FFFFFF"],[9,3,"#FFFFFF"],[10,3,"#300983"],[0,4,"#300983"],[1,4,"#FFFFFF"],[2,4,"#FFFFFF"],[3,4,"#FFFFFF"],[4,4,"#FFFFFF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#FFFFFF"],[8,4,"#FFFFFF"],[9,4,"#FFFFFF"],[10,4,"#FFFFFF"],[11,4,"#300983"],[1,5,"#300983"],[2,5,"#FFFFFF"],[3,5,"#FFFFFF"],[4,5,"#CBD5E1"],[5,5,"#CBD5E1"],[6,5,"#CBD5E1"],[7,5,"#CBD5E1"],[8,5,"#FFFFFF"],[9,5,"#FFFFFF"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFFFFF"],[3,6,"#FFFFFF"],[4,6,"#300983"],[5,6,"#300983"],[6,6,"#300983"],[7,6,"#300983"],[8,6,"#FFFFFF"],[9,6,"#FFFFFF"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#300983"],[8,7,"#300983"],[9,7,"#300983"]],"crumbs":["#FFFFFF","#CBD5E1"],"name":{"en":"Crisp Bone","zh-Hant":"鈣質大骨頭","zh-Hans":"钙质大骨头","ja":"カリカリ骨","ko":"바삭 뼈다귀","th":"กระดูกกรุบกรอบ"},"desc":{"en":"Interact Drop +8% (5m)","zh-Hant":"互動掉寶率 +8% (5分鐘)","zh-Hans":"互动掉宝率 +8% (5分钟)","ja":"お世話ドロップ +8% (5分)","ko":"교감 드롭 +8% (5분)","th":"โอกาสดรอป +8% (5น.)"},"react":{"en":"Clack clack! Calcium maxed out!","zh-Hant":"喀啦喀啦！補鈣成功，尋寶率 +8%！","zh-Hans":"喀啦喀啦！补钙成功，寻宝率 +8%！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":8,"durMin":5,"stackMode":"refresh","target":"main"}]},{"id":"candy","reqBond":5,"coinCost":0,"bondXp":7,"buffType":"dup_gem","buffVal":1,"durMs":300000,"favDna":["ghost","soul"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M1,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM0,4h1v1h-1zM11,4h1v1h-1zM0,5h1v1h-1zM11,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM11,6h1v1h-1zM1,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM10,7h1v1h-1z'/><path fill='#00F0FF' d='M1,3h1v1h-1zM10,3h1v1h-1zM1,4h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1z'/><path fill='#FF269A' d='M4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1z'/><path fill='#FFC2EB' d='M5,4h1v1h-1z'/></svg>","px":[[1,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[10,2,"#300983"],[0,3,"#300983"],[1,3,"#00F0FF"],[2,3,"#300983"],[3,3,"#300983"],[4,3,"#FF269A"],[5,3,"#FF269A"],[6,3,"#FF269A"],[7,3,"#FF269A"],[8,3,"#300983"],[9,3,"#300983"],[10,3,"#00F0FF"],[11,3,"#300983"],[0,4,"#300983"],[1,4,"#00F0FF"],[2,4,"#00F0FF"],[3,4,"#FF269A"],[4,4,"#FF269A"],[5,4,"#FFC2EB"],[6,4,"#FF269A"],[7,4,"#FF269A"],[8,4,"#C7056C"],[9,4,"#00F0FF"],[10,4,"#00F0FF"],[11,4,"#300983"],[0,5,"#300983"],[1,5,"#00F0FF"],[2,5,"#009FC7"],[3,5,"#FF269A"],[4,5,"#FF269A"],[5,5,"#FF269A"],[6,5,"#FF269A"],[7,5,"#C7056C"],[8,5,"#C7056C"],[9,5,"#009FC7"],[10,5,"#009FC7"],[11,5,"#300983"],[0,6,"#300983"],[1,6,"#00F0FF"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#FF269A"],[6,6,"#C7056C"],[7,6,"#C7056C"],[8,6,"#300983"],[9,6,"#300983"],[10,6,"#009FC7"],[11,6,"#300983"],[1,7,"#300983"],[4,7,"#300983"],[5,7,"#300983"],[6,7,"#300983"],[7,7,"#300983"],[10,7,"#300983"]],"crumbs":["#FF269A","#00F0FF","#C7056C"],"name":{"en":"Soul Candy","zh-Hant":"彩虹糖果","zh-Hans":"彩虹糖果","ja":"ソウルキャンディ","ko":"소울 캔디","th":"ลูกอมวิญญาณ"},"desc":{"en":"Dup Kuji +1 GEM (5m)","zh-Hant":"重複抽賞額外 +1 GEM (5分鐘)","zh-Hans":"重复抽赏额外 +1 GEM (5分钟)","ja":"重複くじ +1 GEM (5分)","ko":"중복 쿠지 +1 GEM (5분)","th":"คุจิซ้ำรับ +1 GEM (5น.)"},"react":{"en":"Sweet candy! Extra GEMs on duplicates!","zh-Hant":"好甜嘅糖果！重複抽賞多送 1 GEM！","zh-Hans":"好甜的糖果！重复抽赏多送 1 GEM！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":7,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"dup_gem_bonus","val":1,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApklEQVR4AbSOsQ3CMBBFPxYNE0QU7GBGYQcamAEq2IGGHbIAA6QjYgEKCpQJaJAg7yxbV0KkRHm+73/3bQf9+Q0LxNnhky9Ce7yPDjTb505UuC4qefAgz5QnYTDIKTqvrLCc3p3ooaEEVDfsE+vaanO/WRU96HclELcXLR9db6U/D2+mleglVwrtaz+J86OoQAgYBDwgRLUbEPkEtMf7aAsgfmX8wBcAAP//+OZEowAAAAZJREFUAwAs51gZ5iLCUQAAAABJRU5ErkJggg=="},{"id":"rotten","reqBond":6,"coinCost":0,"bondXp":8,"buffType":"rare_kuji","buffVal":0.6,"durMs":300000,"favDna":["zombie"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#7CB342' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/><path fill='#8E5B88' d='M7,3h1v1h-1zM8,3h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1z'/><path fill='#9CCC65' d='M3,4h1v1h-1zM8,6h1v1h-1z'/></svg>","px":[[3,2,"#300983"],[4,2,"#300983"],[5,2,"#300983"],[6,2,"#300983"],[7,2,"#300983"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7CB342"],[4,3,"#7CB342"],[5,3,"#7CB342"],[6,3,"#EE919F"],[7,3,"#EE919F"],[8,3,"#8E5B88"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7CB342"],[3,4,"#9CCC65"],[4,4,"#7CB342"],[5,4,"#7CB342"],[6,4,"#EE919F"],[7,4,"#8E5B88"],[8,4,"#8E5B88"],[9,4,"#135D2D"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7CB342"],[3,5,"#7CB342"],[4,5,"#7CB342"],[5,5,"#EE919F"],[6,5,"#8E5B88"],[7,5,"#8E5B88"],[8,5,"#135D2D"],[9,5,"#135D2D"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#7CB342"],[3,6,"#7CB342"],[4,6,"#EE919F"],[5,6,"#8E5B88"],[6,6,"#7CB342"],[7,6,"#135D2D"],[8,6,"#9CCC65"],[9,6,"#135D2D"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#7CB342"],[4,7,"#7CB342"],[5,7,"#7CB342"],[6,7,"#135D2D"],[7,7,"#135D2D"],[8,7,"#135D2D"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#300983"],[5,8,"#300983"],[6,8,"#300983"],[7,8,"#300983"],[8,8,"#300983"]],"crumbs":["#7CB342","#135D2D","#8E5B88"],"name":{"en":"Rotten Jerky","zh-Hant":"特級腐肉","zh-Hans":"特级腐肉","ja":"熟成ジャーキー","ko":"숙성 육포","th":"เนื้อตากแห้ง"},"desc":{"en":"Rare Kuji +60% (5m)","zh-Hant":"抽賞稀有度大 UP (5分鐘)","zh-Hans":"抽赏稀有度大 UP (5分钟)","ja":"レアくじ率 +60% (5分)","ko":"레어 쿠지 +60% (5분)","th":"โอกาสคุจิแรร์ +60% (5น.)"},"react":{"en":"Urrrgh~ Zombie delicacy! Rare luck UP!","zh-Hant":"唔... 殭屍最愛嘅腐肉！稀有度大 UP！","zh-Hans":"唔... 僵尸最爱的腐肉！稀有度大 UP！"},"enabled":true,"tier":2,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["bond"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":60,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAw0lEQVR4AaSOMQsBYRzGH1cGH0FR4gsYrXaTdFn4CspiMkmxKJNVyXIZTQZWmXwBUgZJWY3c86/nzdWlLlfP+7/3939+3XlI+PwnlDODd1y+f8J9gcVasIOyHeXAtOtpcCfJBAIWC9mSuM354W7z2gicZILR8LjcTuEJdM8tqDz0lsZ0RARClZ/NDVgedyrELiYcX/3U2q8anBQXYHkWPOzem+6RX/lgh8AEvhBQUlhSuGOHcQIvXMSFOyUiCP6aiYUPAAAA///xZcY3AAAABklEQVQDAOoyWBk+RoRQAAAAAElFTkSuQmCC"},{"id":"bark","reqBond":1,"coinCost":10,"bondXp":5,"buffType":"instant_draw","buffVal":1,"durMs":0,"favDna":["rock","diamond","monkey"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM8,1h1v1h-1zM2,2h1v1h-1zM9,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM2,8h1v1h-1zM9,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1z'/><path fill='#34D399' d='M3,2h1v1h-1zM4,2h1v1h-1zM3,3h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1z'/><path fill='#5C3A21' d='M4,3h1v1h-1zM5,4h1v1h-1zM5,5h1v1h-1zM8,5h1v1h-1zM5,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1z'/></svg>","px":[[3,1,"#300983"],[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[8,1,"#300983"],[1,2,"#300983"],[2,2,"#300983"],[3,2,"#34D399"],[4,2,"#34D399"],[5,2,"#C9A669"],[6,2,"#8A5C41"],[7,2,"#8A5C41"],[8,2,"#8A5C41"],[9,2,"#300983"],[0,3,"#300983"],[1,3,"#C9A669"],[2,3,"#300983"],[3,3,"#34D399"],[4,3,"#5C3A21"],[5,3,"#C9A669"],[6,3,"#8A5C41"],[7,3,"#8A5C41"],[8,3,"#8A5C41"],[9,3,"#300983"],[0,4,"#300983"],[1,4,"#C9A669"],[2,4,"#8A5C41"],[3,4,"#C9A669"],[4,4,"#8A5C41"],[5,4,"#5C3A21"],[6,4,"#C9A669"],[7,4,"#8A5C41"],[8,4,"#603E29"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#8A5C41"],[3,5,"#C9A669"],[4,5,"#8A5C41"],[5,5,"#5C3A21"],[6,5,"#C9A669"],[7,5,"#8A5C41"],[8,5,"#5C3A21"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#C9A669"],[4,6,"#8A5C41"],[5,6,"#5C3A21"],[6,6,"#8A5C41"],[7,6,"#8A5C41"],[8,6,"#5C3A21"],[9,6,"#300983"],[2,7,"#300983"],[3,7,"#8A5C41"],[4,7,"#8A5C41"],[5,7,"#8A5C41"],[6,7,"#8A5C41"],[7,7,"#603E29"],[8,7,"#5C3A21"],[9,7,"#300983"],[2,8,"#300983"],[3,8,"#8A5C41"],[4,8,"#8A5C41"],[5,8,"#603E29"],[6,8,"#603E29"],[7,8,"#603E29"],[8,8,"#603E29"],[9,8,"#300983"],[3,9,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"],[8,9,"#300983"]],"crumbs":["#8A5C41","#C9A669","#5C3A21"],"name":{"en":"Crunchy Bark","zh-Hant":"脆脆樹皮","zh-Hans":"脆脆树皮","ja":"カリカリ樹皮","ko":"바삭 나무껍질","th":"เปลือกไม้กรอบ"},"desc":{"en":"+1 Kuji Draw now!","zh-Hant":"立即 +1 抽賞次數！","zh-Hans":"立即 +1 抽赏次数！","ja":"一番くじ回数 +1 即回復！","ko":"이치방쿠지 횟수 즉시 +1!","th":"รับสิทธิ์สุ่มคุจิทันที +1!"},"react":{"en":"Crunch! Wild forest flavor +1 Draw!","zh-Hant":"卡滋卡滋！天然樹皮即送 +1 抽賞！","zh-Hans":"咔嚓咔嚓！天然树皮即送 +1 抽赏！"},"enabled":true,"tier":1,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":5,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAxklEQVR4AZSPoQoCQRCGx2WDvoDBJKZL4hsIRqvtquGewmSxq8FgtVnFJFi1LAhiNohvoOFA/Rf+xdHl4Bb+nZ1/5tudNVJyKaBTG79i+r7TA2yyh7pAi+VN0sEuCHVCBgkaaCTZhMdo9C+gghvnJyftVlOms610+wlsOV/vPnIz7jGqZMMG87+Y50/l+RcArdY9VdhvLipn4gEmbMJY8H7HgacAGBAaIZytrSIEBYBjYTR3TEXp808SAYABKCbUKAXQLIpvAAAA///MhmPDAAAABklEQVQDACbvWhm1uhEPAAAAAElFTkSuQmCC"},{"id":"charcoal","reqBond":1,"coinCost":20,"bondXp":6,"buffType":"care_drop","buffVal":0.1,"durMs":300000,"favDna":["fire","lava"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM3,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#334155' d='M4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM3,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM2,5h1v1h-1zM3,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/><path fill='#1E293B' d='M5,3h1v1h-1zM4,4h1v1h-1zM4,6h1v1h-1zM8,6h1v1h-1zM7,7h1v1h-1z'/><path fill='#FF6B35' d='M5,4h1v1h-1zM4,5h1v1h-1zM6,5h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1z'/><path fill='#FFD12A' d='M5,5h1v1h-1z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#FFD12A"],[5,2,"#FFD12A"],[6,2,"#FF6B35"],[7,2,"#FF6B35"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFD12A"],[4,3,"#FF6B35"],[5,3,"#1E293B"],[6,3,"#94A3B8"],[7,3,"#94A3B8"],[8,3,"#FF6B35"],[9,3,"#300983"],[2,4,"#300983"],[3,4,"#FF6B35"],[4,4,"#1E293B"],[5,4,"#94A3B8"],[6,4,"#334155"],[7,4,"#334155"],[8,4,"#94A3B8"],[9,4,"#300983"],[1,5,"#300983"],[2,5,"#FF6B35"],[3,5,"#334155"],[4,5,"#334155"],[5,5,"#FFD12A"],[6,5,"#FF6B35"],[7,5,"#334155"],[8,5,"#334155"],[9,5,"#334155"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#94A3B8"],[3,6,"#334155"],[4,6,"#1E293B"],[5,6,"#FF6B35"],[6,6,"#FF6B35"],[7,6,"#334155"],[8,6,"#1E293B"],[9,6,"#334155"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#334155"],[4,7,"#334155"],[5,7,"#334155"],[6,7,"#334155"],[7,7,"#1E293B"],[8,7,"#334155"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#334155"],[5,8,"#334155"],[6,8,"#334155"],[7,8,"#334155"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#334155","#FF6B35","#1E293B"],"name":{"en":"Hot Charcoal","zh-Hant":"熾熱木炭","zh-Hans":"炽热木炭","ja":"アツアツ炭火","ko":"뜨끈 숯불","th":"ถ่านร้อนฉ่า"},"desc":{"en":"Interact Drop +10% (5m)","zh-Hant":"互動掉寶率 +10% (5分鐘)","zh-Hans":"互动掉宝率 +10% (5分钟)","ja":"お世話ドロップ +10% (5分)","ko":"교감 드롭 +10% (5분)","th":"โอกาสดรอป +10% (5น.)"},"react":{"en":"Toasty charcoal! Drop rate +10%!","zh-Hant":"熱辣辣木炭！互動掉寶率 +10%！","zh-Hans":"热辣辣木炭！互动掉宝率 +10%！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":6,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"care_drop_pct","val":10,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA1UlEQVR4AZSOrQoCURCFRwVBTAZBLJoNi8Gwj2I2WGwGg7Bpn8Ei/kS7D2BeUFgxmE0i+AAm0f2GvcvduxYXzjJz5nwztyx/fgWgXws/ttx9OYBgHO1ENdpLnAjPhjKAAUFZ1qUzbMjCD1UulAG6hfChKrN5INvNWgWos/SngG5Pzg+uXWm22jLxpnLq3TQCWPEvQgZDAQqz6fm4C8/CQ9pTpFLg/ApKq/FRLS5wCRGmf0eekCGgAAUGA2ojN4yfATQGAjTCY2aUAzAJ2MKzVQDs4a/6CwAA//86VTMdAAAABklEQVQDACm8Zhnw0OhPAAAAAElFTkSuQmCC"},{"id":"icecube","reqBond":1,"coinCost":30,"bondXp":8,"buffType":"rare_kuji","buffVal":0.85,"durMs":300000,"favDna":["ice","diamond","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M5,1h1v1h-1zM6,1h1v1h-1zM4,2h1v1h-1zM7,2h1v1h-1zM3,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM9,4h1v1h-1zM2,5h1v1h-1zM9,5h1v1h-1zM2,6h1v1h-1zM9,6h1v1h-1zM3,7h1v1h-1zM8,7h1v1h-1zM4,8h1v1h-1zM7,8h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1z'/><path fill='#00F0FF' d='M5,2h1v1h-1zM6,2h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM3,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM8,5h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM7,7h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1z'/><path fill='#99F6FF' d='M5,3h1v1h-1zM4,4h1v1h-1zM7,6h1v1h-1zM6,7h1v1h-1z'/><path fill='#FFFFFF' d='M4,5h1v1h-1z'/></svg>","px":[[5,1,"#300983"],[6,1,"#300983"],[4,2,"#300983"],[5,2,"#00F0FF"],[6,2,"#00F0FF"],[7,2,"#300983"],[3,3,"#300983"],[4,3,"#00F0FF"],[5,3,"#99F6FF"],[6,3,"#99F6FF"],[7,3,"#00F0FF"],[8,3,"#300983"],[2,4,"#300983"],[3,4,"#00F0FF"],[4,4,"#99F6FF"],[5,4,"#FFFFFF"],[6,4,"#FFFFFF"],[7,4,"#99F6FF"],[8,4,"#00F0FF"],[9,4,"#300983"],[2,5,"#300983"],[3,5,"#00F0FF"],[4,5,"#FFFFFF"],[5,5,"#FFFFFF"],[6,5,"#FFFFFF"],[7,5,"#FFFFFF"],[8,5,"#99F6FF"],[9,5,"#300983"],[2,6,"#300983"],[3,6,"#99F6FF"],[4,6,"#00C3D1"],[5,6,"#FFFFFF"],[6,6,"#FFFFFF"],[7,6,"#99F6FF"],[8,6,"#00C3D1"],[9,6,"#300983"],[3,7,"#300983"],[4,7,"#00F0FF"],[5,7,"#00C3D1"],[6,7,"#99F6FF"],[7,7,"#00C3D1"],[8,7,"#300983"],[4,8,"#300983"],[5,8,"#00F0FF"],[6,8,"#00C3D1"],[7,8,"#300983"],[5,9,"#300983"],[6,9,"#300983"]],"crumbs":["#00F0FF","#99F6FF","#FFFFFF"],"name":{"en":"Frost Crystal","zh-Hant":"極地冰晶","zh-Hans":"极地冰晶","ja":"氷の結晶","ko":"서리 결정","th":"ผลึกน้ำแข็ง"},"desc":{"en":"Rare Kuji +85% (5m)","zh-Hant":"稀有度極速 UP (5分鐘)","zh-Hans":"稀有度极速 UP (5分钟)","ja":"レアくじ率 +85% (5分)","ko":"레어 쿠지 +85% (5분)","th":"โอกาสคุจิแรร์ +85% (5น.)"},"react":{"en":"Chilly crystal! Rare items incoming!","zh-Hant":"冰涼透心！超稀有物品就快到手！","zh-Hans":"冰凉透心！超稀有物品快到手了！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":8,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":85,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAApElEQVR4AZSMwQ2CQBBFPx5MOHuyCM1WYSnahJ60B6NlUANXEkITlMAR8iCz7C57geSHmT/v7UE7v6zgyvdIcm9tBMC2f4owp1IkAAD+jhJhpgslL3AAALyXEmGm42aSF6wADGck2/lHAsei7ujn/Afp0aw7pRfa4VV8Tx/pchWSwe5WiRsw8QILB3deJF5OYZhIoDApB3PfCJRIhDlNVkihcJ8AAAD//yidSlYAAAAGSURBVAMAdYRGGc73yN8AAAAASUVORK5CYII="},{"id":"goldapple","reqBond":1,"coinCost":40,"bondXp":12,"buffType":"golden_combo","buffVal":1,"durMs":300000,"favDna":["gold","diamond","soul","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M6,0h1v1h-1zM7,0h1v1h-1zM5,1h1v1h-1zM8,1h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM8,2h1v1h-1zM2,3h1v1h-1zM9,3h1v1h-1zM1,4h1v1h-1zM10,4h1v1h-1zM1,5h1v1h-1zM10,5h1v1h-1zM1,6h1v1h-1zM10,6h1v1h-1zM2,7h1v1h-1zM9,7h1v1h-1zM3,8h1v1h-1zM8,8h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1z'/><path fill='#34D399' d='M6,1h1v1h-1zM7,1h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1z'/><path fill='#8A5C41' d='M5,2h1v1h-1z'/><path fill='#FFD12A' d='M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1z'/><path fill='#FFF3B0' d='M3,4h1v1h-1zM3,5h1v1h-1z'/><path fill='#F59E0B' d='M8,4h1v1h-1zM9,4h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM8,6h1v1h-1zM9,6h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1z'/></svg>","px":[[6,0,"#300983"],[7,0,"#300983"],[5,1,"#300983"],[6,1,"#34D399"],[7,1,"#34D399"],[8,1,"#300983"],[3,2,"#300983"],[4,2,"#300983"],[5,2,"#8A5C41"],[6,2,"#34D399"],[7,2,"#25AD7B"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#FFE070"],[4,3,"#FFE070"],[5,3,"#F59E0B"],[6,3,"#F59E0B"],[7,3,"#FFD12A"],[8,3,"#FFD12A"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#FFE070"],[3,4,"#FFF9D6"],[4,4,"#FFE070"],[5,4,"#FFE070"],[6,4,"#FFD12A"],[7,4,"#FFD12A"],[8,4,"#FFD12A"],[9,4,"#F59E0B"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#FFE070"],[3,5,"#FFF9D6"],[4,5,"#FFE070"],[5,5,"#FFE070"],[6,5,"#FFD12A"],[7,5,"#FFD12A"],[8,5,"#F59E0B"],[9,5,"#F59E0B"],[10,5,"#300983"],[1,6,"#300983"],[2,6,"#FFE070"],[3,6,"#FFE070"],[4,6,"#FFE070"],[5,6,"#FFD12A"],[6,6,"#FFD12A"],[7,6,"#FFD12A"],[8,6,"#F59E0B"],[9,6,"#F59E0B"],[10,6,"#300983"],[2,7,"#300983"],[3,7,"#FFE070"],[4,7,"#FFD12A"],[5,7,"#FFD12A"],[6,7,"#FFD12A"],[7,7,"#F59E0B"],[8,7,"#F59E0B"],[9,7,"#300983"],[3,8,"#300983"],[4,8,"#FFD12A"],[5,8,"#FFD12A"],[6,8,"#F59E0B"],[7,8,"#F59E0B"],[8,8,"#300983"],[4,9,"#300983"],[5,9,"#300983"],[6,9,"#300983"],[7,9,"#300983"]],"crumbs":["#FFD12A","#FFE070","#F59E0B"],"name":{"en":"Golden Apple","zh-Hant":"星塵金蘋果","zh-Hans":"星尘金苹果","ja":"黄金リンゴ","ko":"황금 사과","th":"แอปเปิลทองคำ"},"desc":{"en":"+1 Draw & Rare +100% (5m)","zh-Hant":"+1 抽賞 & 稀有度極大 UP (5分鐘)","zh-Hans":"+1 抽赏 & 稀有度极大 UP (5分钟)","ja":"+1回＆レア率 +100% (5分)","ko":"+1회 & 레어 +100% (5분)","th":"+1 สิทธิ์ & แรร์ +100% (5น.)"},"react":{"en":"Legendary Golden Apple! Max luck!","zh-Hant":"傳說級金蘋果！+1 抽賞兼稀有度爆燈！","zh-Hans":"传说级金苹果！+1 抽赏兼稀有度爆棚！"},"enabled":true,"tier":4,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":12,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":100,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA00lEQVR4AXSMIQsCQRCFR7F4VRBMFovNwyLY7i+YtGu5ZrKYLP4Bi3/AaDcIBkFO5GzCNS0mwxWNem+WXWa9vYU3O/ve+7ZMBadTXXyh/9gJoFiJ6gRhl5AFIIRGgz130uTBtxwGQDG+vQgKg4gO5yklrS3Fpw0h0xADMFCkxoR9LxiT123yjnFcLQ3EAMwivS93K7KB51qF6U7djsnA9TMv+e2aikVZ/94PZ4QOCgxggWGgzHCVM5sMgAdDvSH5mfArBA+ZlgXAREEKnlQOkKFr/wEAAP//TKZ7AAAAAAZJREFUAwCNaVQZVOvFtwAAAABJRU5ErkJggg=="},{"id":"forbidden","reqBond":1,"coinCost":25,"bondXp":15,"buffType":"golden_combo","buffVal":1.2,"durMs":300000,"favDna":["ghost","soul","zombie","alien"],"svg":"<svg viewBox='0 0 12 12' shape-rendering='crispEdges'><path fill='#300983' d='M3,2h6v1h1v5h-1v1h-6v-1h-1v-5h1z'/><path fill='#7C3AED' d='M3,3h6v5h-6z'/><path fill='#FF269A' d='M4,4h4v3h-4z'/><path fill='#FFD12A' d='M5,5h2v1h-2z'/></svg>","px":[[4,1,"#300983"],[5,1,"#300983"],[6,1,"#300983"],[7,1,"#300983"],[3,2,"#300983"],[4,2,"#C4A8FF"],[5,2,"#7C3AED"],[6,2,"#7C3AED"],[7,2,"#4A18B4"],[8,2,"#300983"],[2,3,"#300983"],[3,3,"#7C3AED"],[4,3,"#7C3AED"],[5,3,"#4A18B4"],[6,3,"#4A18B4"],[7,3,"#9476D6"],[8,3,"#4A18B4"],[9,3,"#300983"],[1,4,"#300983"],[2,4,"#7C3AED"],[3,4,"#C4A8FF"],[4,4,"#4A18B4"],[5,4,"#9476D6"],[6,4,"#4A18B4"],[7,4,"#4A18B4"],[8,4,"#4A18B4"],[9,4,"#4A18B4"],[10,4,"#300983"],[1,5,"#300983"],[2,5,"#7C3AED"],[3,5,"#4A18B4"],[4,5,"#4A18B4"],[5,5,"#4A18B4"],[6,5,"#4A18B4"],[7,5,"#4A18B4"],[8,5,"#9476D6"],[9,5,"#4A18B4"],[10,5,"#300983"],[2,6,"#300983"],[3,6,"#300983"],[4,6,"#FF269A"],[5,6,"#C10B6C"],[6,6,"#C10B6C"],[7,6,"#C10B6C"],[8,6,"#300983"],[9,6,"#300983"],[4,7,"#300983"],[5,7,"#FF269A"],[6,7,"#FF269A"],[7,7,"#300983"],[4,8,"#300983"],[5,8,"#FFE066"],[6,8,"#FACC15"],[7,8,"#300983"],[3,9,"#300983"],[4,9,"#FFE066"],[5,9,"#FACC15"],[6,9,"#300983"],[4,10,"#300983"],[5,10,"#300983"]],"crumbs":["#4A18B4","#7C3AED","#9476D6"],"name":{"en":"Forbidden Dish","zh-Hant":"禁忌料理","zh-Hans":"禁忌料理","ja":"禁断の料理","ko":"금기의 요리","th":"อาหารต้องห้าม"},"desc":{"en":"+15 Bond & +1 Draw & Rare +120% (5m)","zh-Hant":"親密+15 & +1 抽賞 & 稀有度 +120%","zh-Hans":"亲密+15 & +1 抽赏 & 稀有度 +120%","ja":"なかよし+15＆+1回＆レア+120%","ko":"친밀+15 & +1회 & 레어+120%","th":"สนิท+15 & +1 สิทธิ์ & แรร์+120%"},"react":{"en":"Whoa!! Forbidden flavor overload!!","zh-Hant":"嘩！！禁忌料理嘅威力爆發啦！！","zh-Hans":"哇！！禁忌料理的威力爆发啦！！"},"enabled":true,"tier":3,"favBonusPct":50,"dislikeDna":[],"dislikeMode":"half","expDropIds":[],"sources":["gem"],"descOverride":false,"favReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"dislikeReact":{"en":"","zh-Hant":"","zh-Hans":"","ja":"","ko":"","th":""},"effects":[{"kind":"bond_xp","val":15,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"instant_draw","val":1,"durMin":0,"stackMode":"refresh","target":"fed"},{"kind":"rare_kuji_pct","val":120,"durMin":5,"stackMode":"refresh","target":"main"}],"imgDataUrl":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA5klEQVR4AZSPMQsBYRjHHzYLZVFksVnkFhuz5DP4AAZsBkzKB0AmpQw2WZwuX8AiZ7PdcnWlpGQwXOH+T93b+x4GV7/3fZ7n/r/nujD9+XwI+Uj/JRPcpwgIjmddqmp1JhnTCDNZEgJeIGgMr3SwdkyllqGgxIIfLjfiIoitm7mFS5FY4Kl3DFq6dxL5QTT4Cm4fFo6PXmhtTsi5maRHHWrfDcF0tOQ5MpBYQIEB0OwzlVI5pvlMEGYAGSAENILtntxFR7RyoQj4efNkk3tZUaHYIHmzLykCAlo2/TMMSREwgARQf+MNAAD//z7pxukAAAAGSURBVAMACwFmGTdt4rkAAAAASUVORK5CYII="}];
       const CUSTOM_FOOD_CONFIG = {"feedsPerWindow":3,"windowMins":30,"buffMainOnly":true};
-      const CUSTOM_ANNOUNCEMENTS = [{"id":"v209-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"v193 Update: New Effects & RPG Features!","zh-Hant":"v193 更新：全新特效與 RPG 玩法上線！","zh-Hans":"v193 更新：全新特效与 RPG 玩法上线！","ja":"v193アップデート：新エフェクト＆RPG要素登場！","ko":"v193 업데이트: 새 이펙트 & RPG 기능!","th":"อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!"},"bodies":{"en":"Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!","zh-Hant":"蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！","zh-Hans":"蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！","ja":"蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！","ko":"스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!","th":"อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!"}},{"id":"v209-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"New Year Limited Event Kuji Now Open","zh-Hant":"新年限定特典賞開放中","zh-Hans":"新年限定特典赏开放中","ja":"新年限定イベントくじ開催中","ko":"신년 한정 이벤트 쿠지 오픈","th":"กาชาอีเวนต์ปีใหม่เปิดแล้ว"},"bodies":{"en":"Limited items are here for a short time — don't miss your chance to draw!","zh-Hant":"限定物品登場，活動期間限定，記得把握時間抽啦！","zh-Hans":"限定物品登场，活动期间限定，记得把握时间抽啦！","ja":"限定アイテム登場。期間限定なのでお見逃しなく！","ko":"한정 아이템 등장! 기간 한정이니 놓치지 마세요!","th":"ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!"}}];
+      const CUSTOM_ANNOUNCEMENTS = [{"id":"v225-update","enabled":true,"tag":"UPDATE","promo":false,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"v193 Update: New Effects & RPG Features!","zh-Hant":"v193 更新：全新特效與 RPG 玩法上線！","zh-Hans":"v193 更新：全新特效与 RPG 玩法上线！","ja":"v193アップデート：新エフェクト＆RPG要素登場！","ko":"v193 업데이트: 새 이펙트 & RPG 기능!","th":"อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!"},"bodies":{"en":"Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!","zh-Hant":"蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！","zh-Hans":"蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！","ja":"蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！","ko":"스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!","th":"อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!"}},{"id":"v225-event","enabled":true,"tag":"PROMO","promo":true,"date":"2026-12-17","startDate":"","endDate":"","titles":{"en":"New Year Limited Event Kuji Now Open","zh-Hant":"新年限定特典賞開放中","zh-Hans":"新年限定特典赏开放中","ja":"新年限定イベントくじ開催中","ko":"신년 한정 이벤트 쿠지 오픈","th":"กาชาอีเวนต์ปีใหม่เปิดแล้ว"},"bodies":{"en":"Limited items are here for a short time — don't miss your chance to draw!","zh-Hant":"限定物品登場，活動期間限定，記得把握時間抽啦！","zh-Hans":"限定物品登场，活动期间限定，记得把握时间抽啦！","ja":"限定アイテム登場。期間限定なのでお見逃しなく！","ko":"한정 아이템 등장! 기간 한정이니 놓치지 마세요!","th":"ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!"}}];
       const CUSTOM_ONBOARDING = {"steps":[{"en":"Tap an empty Crew slot to summon your first pixel companion!","zh-Hant":"點擊空置 Crew 格子，召喚你嘅第一位像素夥伴！","zh-Hans":"点击空置 Crew 格子，召唤你的第一位像素伙伴！","ja":"空いているCrew枠をタップして最初の仲間を召喚しよう！","ko":"빈 크루 슬롯을 눌러 첫 픽셀 동료를 소환하세요!","th":"แตะช่องลูกเรือที่ว่างเพื่อเรียกเพื่อนพิกเซลคนแรก!"},{"en":"Switch to Outfit to dress up your character with unlocked gear.","zh-Hant":"切換到 Outfit 換裝頁，幫角色配搭已解鎖服飾與配件。","zh-Hans":"切换到 Outfit 换装页，帮角色搭配已解锁服饰与配件。","ja":"Outfitタブで手に入れたアイテムを着せ替えよう。","ko":"Outfit 탭에서 획득한 아이템으로 캐릭터를 꾸며보세요.","th":"สลับไปที่หน้าแต่งตัวเพื่อสวมใส่ไอเทมที่ปลดล็อกแล้ว"},{"en":"Draw free items in Ichiban Kuji and send your Crew on Expeditions!","zh-Hant":"去一番賞免費抽新裝，再派 Crew 出發遠征賺取 GEM 與寶箱！","zh-Hans":"去一番赏免费抽新装，再派 Crew 出发远征赚取 GEM 与宝箱！","ja":"一番くじで無料ガチャを引いて、遠征でGEMと宝箱を集めよう！","ko":"이치방쿠지에서 무료 뽑기를 하고 원정으로 GEM을 모으세요!","th":"สุ่มของฟรีที่ตู้คุจิแล้วส่งลูกเรือออกสำรวจเพื่อรับ GEM!"}],"starterQuests":{"kujiLabel":{"en":"Draw 1× in Kuji","zh-Hant":"Draw 1× in Kuji","zh-Hans":"Draw 1× in Kuji","ja":"Draw 1× in Kuji","ko":"Draw 1× in Kuji","th":"Draw 1× in Kuji"},"outfitLabel":{"en":"Equip an Outfit","zh-Hant":"Equip an Outfit","zh-Hans":"Equip an Outfit","ja":"Equip an Outfit","ko":"Equip an Outfit","th":"Equip an Outfit"},"questLabel":{"en":"Start 1 Expedition","zh-Hant":"Start 1 Expedition","zh-Hans":"Start 1 Expedition","ja":"Start 1 Expedition","ko":"Start 1 Expedition","th":"Start 1 Expedition"},"rewardGem":15}};
-      const CUSTOM_RPG_PHASE3 = {"stealthWeeklyCap":1,"stealthBondPenaltyPct":20,"relicExpeditionsReq":5,"relicEnchantPool":["+15% GEM","+20% Bond","-15% Quest Time","+10% Rare Drop"],"tripleMonkeyFoodBonus":1,"tripleGoldGemBonusPct":25,"alienAbductionChancePct":35,"alienStartHour":0,"alienEndHour":5,"alienRewardGem":8,"forbiddenEnabled":true,"forbiddenRecipe":"banana+rotten+charcoal","forbiddenMutateChancePct":25};
+      const CUSTOM_RPG_PHASE3 = {"stealthWeeklyCap":1,"stealthBondPenaltyPct":20,"relicExpeditionsReq":5,"relicEnchantPool":["+15% GEM","+20% Bond","-15% Quest Time","+10% Rare Drop"],"tripleMonkeyFoodBonus":1,"alienAbductionChancePct":35,"alienStartHour":0,"alienEndHour":5,"alienRewardGem":8,"forbiddenEnabled":true,"forbiddenRecipe":"banana+rotten+charcoal","forbiddenMutateChancePct":25};
       const CANVAS_DRAW_AREAS = {"Hat":{"maskRows":[".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.",".####################.","......................","......................","......................","......................","......................","......................","......................"]},"Hair":{"maskRows":["......................","......................","......................","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","..#################...","......................","......................","......................"]},"Eyewear":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......############....","......############....","......############....","......############....","......############....","......############....","......................","......................","......................","......................","......................","......................","......................"]},"Mouth":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","........############..","........############..","........############..","........############..","......................","......................","......................","......................"]},"Cloth":{"maskRows":["......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","......................","...################...","...################...","...################...","...################...","...################...","...################..."]}};
-      const _V209_DEFAULT_TAG_SVGS = {"adventure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#2f0882\" d=\"M28.71,32.59l12.58-4.48v41.97l-12.32,4.39c-1.1.38-2.23-.48-2.23-1.71v-37.26C26.74,34.18,27.53,33.01,28.71,32.59ZM44.72,28.11l14.56,5.18v41.97l-14.56-5.18V28.11ZM75.29,70.78l-12.58,4.48v-41.97l12.32-4.38c1.1-.39,2.23.47,2.23,1.7v37.26C77.26,69.19,76.47,70.36,75.29,70.78Z\"/></svg>", "armor": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M50.2,23.21l-21.09,6.31c-2.65.8-4.47,3.24-4.47,6.01v25.14c0,1.89.84,3.67,2.3,4.86l21.08,17.26c2.31,1.89,5.64,1.89,7.95,0l21.09-17.26c1.46-1.19,2.3-2.97,2.3-4.86v-25.14c0-2.77-1.82-5.21-4.47-6.01l-21.1-6.31C52.62,22.86,51.37,22.86,50.2,23.21ZM68.11,60.81l-13.7,11.2c-1.4,1.15-3.43,1.15-4.83,0l-13.69-11.2c-.89-.73-1.4-1.81-1.4-2.96v-16.33c0-1.69,1.1-3.17,2.72-3.66l13.69-4.1c.72-.21,1.48-.21,2.19,0l13.69,4.1c1.62.49,2.72,1.97,2.72,3.66v16.33C69.5,59,68.99,60.08,68.11,60.81Z\"/></svg>", "cursed": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke-width=\"4\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" cx=\"52\" cy=\"52\" r=\"50\"/><path stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" fill=\"none\" stroke-width=\"7\" d=\"M54.97,79.04s22.73-6.96,19.45-32.36c-3.29-25.39-30.98-20.28-37.56-14.9-6.57,5.38-9.26,18.41-6.57,24.15s9.86,9.46,16.43,9.09c6.58-.38,14.35-7.67,14.64-10.61s-1.49-10.68-6.57-11.58c-5.08-.89-10.16,2.09-9.86,6.87\"/></svg>", "elementproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 104 104\"><defs><linearGradient id=\"ep-grad-0\" x1=\"30.44\" y1=\"30.44\" x2=\"73.56\" y2=\"73.56\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#e5202f\"/><stop offset=\".31\" stop-color=\"#df2334\"/><stop offset=\".66\" stop-color=\"#00a1ff\"/></linearGradient></defs><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"url(#ep-grad-0)\" d=\"M52,21.51c-16.84,0-30.49,13.65-30.49,30.49s13.65,30.49,30.49,30.49,30.49-13.65,30.49-30.49S68.84,21.51,52,21.51ZM52,68c-8.83,0-16-7.16-16-16s7.17-16,16-16,16,7.16,16,16S60.84,68,52,68Z\"/></svg>", "fireproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#e5202f\" d=\"M52,21.01c-17.11,0-30.98,13.88-30.98,30.99s13.87,30.99,30.98,30.99,30.98-13.88,30.98-30.99S69.11,21.01,52,21.01Z\"/><path fill=\"#fff\" d=\"M48,66.32c-2.03-1.06-1.45-3.48-.72-5.45-3.1.48-5.22,3.51-5.03,6.6.17,2.76,1.73,4.77,3.38,7.18-6.7-2.43-10.82-8.6-11.36-15.56-.37-4.76,1.6-9.39,4.93-12.74.79,1.5,1.44,2.61,2.78,3.4.54.32,2.07.21,2.62-.16.57-.38,1.29-1.63,1.15-2.52l-1.14-7.18c-.03-3.7,1.94-7.31,4.69-9.66,1.27-1.08,2.76-1.91,4.23-2.85-.07,2.18-.25,4.06.76,5.84,3.32,5.87,8.53,9.51,12.8,16.23,3.49,5.52,3.6,12.11.2,17.8-2.41,4.03-6.43,7.42-11.59,8.16,8.85-8.33,5.64-17.67-1.14-26.73-.16,6.03.86,11.89-3.01,16.23C50.78,65.77,49.23,66.96,48,66.32Z\"/></svg>", "holy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><g><rect fill=\"#300883\" x=\"44.41\" y=\"21.9\" width=\"15.18\" height=\"60.15\" rx=\"2.43\" ry=\"2.43\"/><rect fill=\"#300883\" x=\"44.47\" y=\"20.65\" width=\"15.05\" height=\"47.01\" rx=\"2.43\" ry=\"2.43\" transform=\"translate(96.16 -7.84) rotate(90)\"/></g></svg>", "monstermask": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M77.04,22.88s1.38,11.16-9.5,14.58c-4.24-3.44-9.65-5.52-15.53-5.52s-11.36,2.1-15.61,5.61c-11.16-3.33-9.79-14.67-9.79-14.67-12.04,14.97-1.83,24.34,1.77,26.97-.6,2.11-.92,4.34-.92,6.65,0,13.56,10.99,24.57,24.55,24.57s24.57-11.01,24.57-24.57c0-2.4-.33-4.71-.98-6.88C79.44,46.69,88.74,37.43,77.04,22.88ZM42.97,67.26c-4.68,0-8.45-3.8-8.45-8.45,0-1.66.45-3.2,1.27-4.47,2.94,5,8.15,8.49,14.16,9.18C48.45,65.76,45.88,67.26,42.97,67.26ZM62.23,67.26c-2.97,0-5.58-1.54-7.08-3.88,5.95-.98,10.96-4.7,13.69-9.85,1.15,1.45,1.82,3.28,1.82,5.28C70.66,63.46,66.9,67.26,62.23,67.26Z\"/></svg>", "scholar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><g><path fill=\"#300883\" d=\"M48.08,74.54l-18.27-4.76c-2.17-.56-3.68-2.52-3.68-4.75v-32.54c0-2.02,1.91-3.5,3.87-2.99l19.07,4.97c.81.21,1.37.94,1.37,1.78v36.46C50.44,73.94,49.28,74.85,48.08,74.54Z\"/><path fill=\"#300883\" d=\"M55.92,74.54l18.27-4.76c2.17-.56,3.68-2.52,3.68-4.75v-32.54c0-2.02-1.91-3.5-3.87-2.99l-19.07,4.97c-.81.21-1.37.94-1.37,1.78v36.46C53.56,73.94,54.72,74.85,55.92,74.54Z\"/></g></svg>", "stealth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M84.33,41.52H19.67c-2.52,0-4.36,2.34-3.77,4.79l3.85,15.64c.43,1.73,1.99,2.96,3.77,2.96h19.86c1.42,0,2.74-.79,3.41-2.04l1.8-3.33c1.47-2.73,5.35-2.73,6.82,0l1.8,3.33c.67,1.25,1.99,2.04,3.41,2.04h19.86c1.78,0,3.34-1.23,3.77-2.96l3.85-15.64C88.69,43.86,86.85,41.52,84.33,41.52ZM36.01,58.17c-5.46,0-9.96-4.13-10.51-9.47h21.02C45.97,54.04,41.5,58.17,36.01,58.17ZM67.99,58.17c-5.46,0-9.96-4.13-10.51-9.47h21.02C77.95,54.04,73.47,58.17,67.99,58.17Z\"/></svg>", "waterproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#00a1ff\" d=\"M52,21.01c-17.11,0-30.98,13.88-30.98,30.99s13.87,30.99,30.98,30.99,30.98-13.88,30.98-30.99S69.11,21.01,52,21.01Z\"/><path fill=\"#fff\" d=\"M59.44,69.9c-4.6,2.73-10.36,2.71-14.94-.04-2.06-1.23-3.79-2.97-5.03-5.03-1.76-2.95-2.5-6.75-1.78-10.12.37-1.7.93-3.29,1.63-4.88,2.03-4.62,5.21-9.53,8.25-13.58,1.4-1.86,2.85-3.65,4.43-5.39,1.49,1.63,2.87,3.32,4.2,5.07,2.25,2.98,4.33,6.07,6.17,9.32,1.48,2.64,2.9,5.51,3.69,8.43.35,1.31.55,2.59.52,3.95-.07,2.61-.78,5.15-2.16,7.37C63.18,67.01,61.48,68.69,59.44,69.9Z\"/></svg>"};
+      const _V225_DEFAULT_TAG_SVGS = {"adventure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#2f0882\" d=\"M28.71,32.59l12.58-4.48v41.97l-12.32,4.39c-1.1.38-2.23-.48-2.23-1.71v-37.26C26.74,34.18,27.53,33.01,28.71,32.59ZM44.72,28.11l14.56,5.18v41.97l-14.56-5.18V28.11ZM75.29,70.78l-12.58,4.48v-41.97l12.32-4.38c1.1-.39,2.23.47,2.23,1.7v37.26C77.26,69.19,76.47,70.36,75.29,70.78Z\"/></svg>", "armor": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M50.2,23.21l-21.09,6.31c-2.65.8-4.47,3.24-4.47,6.01v25.14c0,1.89.84,3.67,2.3,4.86l21.08,17.26c2.31,1.89,5.64,1.89,7.95,0l21.09-17.26c1.46-1.19,2.3-2.97,2.3-4.86v-25.14c0-2.77-1.82-5.21-4.47-6.01l-21.1-6.31C52.62,22.86,51.37,22.86,50.2,23.21ZM68.11,60.81l-13.7,11.2c-1.4,1.15-3.43,1.15-4.83,0l-13.69-11.2c-.89-.73-1.4-1.81-1.4-2.96v-16.33c0-1.69,1.1-3.17,2.72-3.66l13.69-4.1c.72-.21,1.48-.21,2.19,0l13.69,4.1c1.62.49,2.72,1.97,2.72,3.66v16.33C69.5,59,68.99,60.08,68.11,60.81Z\"/></svg>", "cursed": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke-width=\"4\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" cx=\"52\" cy=\"52\" r=\"50\"/><path stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" fill=\"none\" stroke-width=\"7\" d=\"M54.97,79.04s22.73-6.96,19.45-32.36c-3.29-25.39-30.98-20.28-37.56-14.9-6.57,5.38-9.26,18.41-6.57,24.15s9.86,9.46,16.43,9.09c6.58-.38,14.35-7.67,14.64-10.61s-1.49-10.68-6.57-11.58c-5.08-.89-10.16,2.09-9.86,6.87\"/></svg>", "elementproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 104 104\"><defs><linearGradient id=\"ep-grad-0\" x1=\"30.44\" y1=\"30.44\" x2=\"73.56\" y2=\"73.56\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#e5202f\"/><stop offset=\".31\" stop-color=\"#df2334\"/><stop offset=\".66\" stop-color=\"#00a1ff\"/></linearGradient></defs><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"url(#ep-grad-0)\" d=\"M52,21.51c-16.84,0-30.49,13.65-30.49,30.49s13.65,30.49,30.49,30.49,30.49-13.65,30.49-30.49S68.84,21.51,52,21.51ZM52,68c-8.83,0-16-7.16-16-16s7.17-16,16-16,16,7.16,16,16S60.84,68,52,68Z\"/></svg>", "fireproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#e5202f\" d=\"M52,21.01c-17.11,0-30.98,13.88-30.98,30.99s13.87,30.99,30.98,30.99,30.98-13.88,30.98-30.99S69.11,21.01,52,21.01Z\"/><path fill=\"#fff\" d=\"M48,66.32c-2.03-1.06-1.45-3.48-.72-5.45-3.1.48-5.22,3.51-5.03,6.6.17,2.76,1.73,4.77,3.38,7.18-6.7-2.43-10.82-8.6-11.36-15.56-.37-4.76,1.6-9.39,4.93-12.74.79,1.5,1.44,2.61,2.78,3.4.54.32,2.07.21,2.62-.16.57-.38,1.29-1.63,1.15-2.52l-1.14-7.18c-.03-3.7,1.94-7.31,4.69-9.66,1.27-1.08,2.76-1.91,4.23-2.85-.07,2.18-.25,4.06.76,5.84,3.32,5.87,8.53,9.51,12.8,16.23,3.49,5.52,3.6,12.11.2,17.8-2.41,4.03-6.43,7.42-11.59,8.16,8.85-8.33,5.64-17.67-1.14-26.73-.16,6.03.86,11.89-3.01,16.23C50.78,65.77,49.23,66.96,48,66.32Z\"/></svg>", "holy": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><g><rect fill=\"#300883\" x=\"44.41\" y=\"21.9\" width=\"15.18\" height=\"60.15\" rx=\"2.43\" ry=\"2.43\"/><rect fill=\"#300883\" x=\"44.47\" y=\"20.65\" width=\"15.05\" height=\"47.01\" rx=\"2.43\" ry=\"2.43\" transform=\"translate(96.16 -7.84) rotate(90)\"/></g></svg>", "monstermask": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M77.04,22.88s1.38,11.16-9.5,14.58c-4.24-3.44-9.65-5.52-15.53-5.52s-11.36,2.1-15.61,5.61c-11.16-3.33-9.79-14.67-9.79-14.67-12.04,14.97-1.83,24.34,1.77,26.97-.6,2.11-.92,4.34-.92,6.65,0,13.56,10.99,24.57,24.55,24.57s24.57-11.01,24.57-24.57c0-2.4-.33-4.71-.98-6.88C79.44,46.69,88.74,37.43,77.04,22.88ZM42.97,67.26c-4.68,0-8.45-3.8-8.45-8.45,0-1.66.45-3.2,1.27-4.47,2.94,5,8.15,8.49,14.16,9.18C48.45,65.76,45.88,67.26,42.97,67.26ZM62.23,67.26c-2.97,0-5.58-1.54-7.08-3.88,5.95-.98,10.96-4.7,13.69-9.85,1.15,1.45,1.82,3.28,1.82,5.28C70.66,63.46,66.9,67.26,62.23,67.26Z\"/></svg>", "scholar": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><g><path fill=\"#300883\" d=\"M48.08,74.54l-18.27-4.76c-2.17-.56-3.68-2.52-3.68-4.75v-32.54c0-2.02,1.91-3.5,3.87-2.99l19.07,4.97c.81.21,1.37.94,1.37,1.78v36.46C50.44,73.94,49.28,74.85,48.08,74.54Z\"/><path fill=\"#300883\" d=\"M55.92,74.54l18.27-4.76c2.17-.56,3.68-2.52,3.68-4.75v-32.54c0-2.02-1.91-3.5-3.87-2.99l-19.07,4.97c-.81.21-1.37.94-1.37,1.78v36.46C53.56,73.94,54.72,74.85,55.92,74.54Z\"/></g></svg>", "stealth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#300883\" d=\"M84.33,41.52H19.67c-2.52,0-4.36,2.34-3.77,4.79l3.85,15.64c.43,1.73,1.99,2.96,3.77,2.96h19.86c1.42,0,2.74-.79,3.41-2.04l1.8-3.33c1.47-2.73,5.35-2.73,6.82,0l1.8,3.33c.67,1.25,1.99,2.04,3.41,2.04h19.86c1.78,0,3.34-1.23,3.77-2.96l3.85-15.64C88.69,43.86,86.85,41.52,84.33,41.52ZM36.01,58.17c-5.46,0-9.96-4.13-10.51-9.47h21.02C45.97,54.04,41.5,58.17,36.01,58.17ZM67.99,58.17c-5.46,0-9.96-4.13-10.51-9.47h21.02C77.95,54.04,73.47,58.17,67.99,58.17Z\"/></svg>", "waterproof": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 104 104\"><circle fill=\"#eceef6\" stroke=\"#300883\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" stroke-width=\"4\" cx=\"52\" cy=\"52\" r=\"50\"/><path fill=\"#00a1ff\" d=\"M52,21.01c-17.11,0-30.98,13.88-30.98,30.99s13.87,30.99,30.98,30.99,30.98-13.88,30.98-30.99S69.11,21.01,52,21.01Z\"/><path fill=\"#fff\" d=\"M59.44,69.9c-4.6,2.73-10.36,2.71-14.94-.04-2.06-1.23-3.79-2.97-5.03-5.03-1.76-2.95-2.5-6.75-1.78-10.12.37-1.7.93-3.29,1.63-4.88,2.03-4.62,5.21-9.53,8.25-13.58,1.4-1.86,2.85-3.65,4.43-5.39,1.49,1.63,2.87,3.32,4.2,5.07,2.25,2.98,4.33,6.07,6.17,9.32,1.48,2.64,2.9,5.51,3.69,8.43.35,1.31.55,2.59.52,3.95-.07,2.61-.78,5.15-2.16,7.37C63.18,67.01,61.48,68.69,59.44,69.9Z\"/></svg>"};
       const _LEGACY_TAG_GLYPH_SIGS = {"adventure": ["M27.71,31.59l12.58-4.48v41.97l-12.32"], "armor": ["M49.2,22.21l-21.09,6.31c-2.65.8-4.47"], "cursed": ["M53.97,78.04s22.73-6.96,19.45-32.36c"], "elementproof": ["M51,24.07c-14.87,0-26.93,12.06-26.93"], "holy": ["x=\"43.41\"", "y=\"20.9\"", "x=\"43.47\"", "y=\"19.65\""], "monstermask": ["M76.04,21.88s1.38,11.16-9.5,14.58c-4"], "scholar": ["M47.08,73.54l-18.27-4.76c-2.17-.56-3", "M54.92,73.54l18.27-4.76c2.17-.56,3.6"], "stealth": ["M83.33,40.52H18.67c-2.52,0-4.36,2.34"]};
       function _isLegacyOldTagSvg(svg, key) {
         if (typeof svg !== 'string' || !svg) return false;
@@ -11230,7 +11247,7 @@
         });
       }
       const ITEM_EFFECT_SVGS = (function() {
-        const base = Object.assign({}, _V209_DEFAULT_TAG_SVGS);
+        const base = Object.assign({}, _V225_DEFAULT_TAG_SVGS);
         const raw = Object.assign(/*__PI22EL_UI_EFFECT_SVGS__*/{}, (MILESTONE_ASSETS && MILESTONE_ASSETS.extraUi && MILESTONE_ASSETS.extraUi.svgIcons) || {});
         Object.keys(raw).forEach(function(k) {
           const v = raw[k];
@@ -16571,7 +16588,8 @@
         }
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), actionOpt ? 3400 : 1800);
+        const _durMs = (typeof actionOpt === 'number' && actionOpt > 0) ? actionOpt : (actionOpt ? 3400 : 1800);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), _durMs);
       }
 
       function showNeedGemToast(cost) {
@@ -18846,6 +18864,34 @@
               }
             }
           }
+          // v225 Choi ruling: Starter/default DNA pool includes at least 3 distinct species variants so new player can field 3 Crew immediately
+          if (catKey === 'DNA') {
+            const countUnlockedDna = () => {
+              let c = 0;
+              groups.forEach((g) => (g.variants || []).forEach((v) => {
+                if (gachaState.unlocked.has(makeItemKey('DNA', v.name))) c++;
+              }));
+              return c;
+            };
+            if (countUnlockedDna() < 3) {
+              for (let gi = 0; gi < groups.length && countUnlockedDna() < 3; gi++) {
+                const vars = groups[gi].variants || [];
+                const alreadyInGrp = vars.some((v) => gachaState.unlocked.has(makeItemKey('DNA', v.name)));
+                if (alreadyInGrp) continue;
+                const cand = vars.find((v) => !v.source || v.source === 'gacha' || v.isDefault) || vars[0];
+                if (cand) gachaState.unlocked.add(makeItemKey('DNA', cand.name));
+              }
+              for (let gi = 0; gi < groups.length && countUnlockedDna() < 3; gi++) {
+                const vars = groups[gi].variants || [];
+                for (let vi = 0; vi < vars.length && countUnlockedDna() < 3; vi++) {
+                  const cand = vars[vi];
+                  if (cand && !gachaState.unlocked.has(makeItemKey('DNA', cand.name))) {
+                    gachaState.unlocked.add(makeItemKey('DNA', cand.name));
+                  }
+                }
+              }
+            }
+          }
         });
       }
 
@@ -19114,9 +19160,104 @@
         const sMap = selMap || state.selection;
         const sel = sMap[key];
         if (!sel) return null;
+        if (sel.vName) {
+          const allG = getGroups(key);
+          for (let gi = 0; gi < allG.length; gi++) {
+            const found = (allG[gi] && allG[gi].variants || []).find((v) => v && v.name === sel.vName);
+            if (found) return found;
+          }
+        }
         const g = (key === 'DNA') ? resolveDnaGroup(sel, true) : (getGroups(key)[sel.g] || null);
         if (!g || !g.variants || !g.variants.length) return null;
         return g.variants[sel.v] || g.variants[0] || null;
+      }
+
+      let _builtinMetaByCatSrc = null;
+      let _builtinMetaBySrc = null;
+      function _ensureBuiltinMetaIndex() {
+        if (_builtinMetaByCatSrc) return;
+        _builtinMetaByCatSrc = new Map();
+        _builtinMetaBySrc = new Map();
+        Object.keys(GROUPED_ASSETS || {}).forEach((catKey) => {
+          const groups = GROUPED_ASSETS[catKey];
+          if (!Array.isArray(groups)) return;
+          groups.forEach((g) => {
+            const base = (g && g.base) || '';
+            (g && g.variants || []).forEach((v) => {
+              if (!v || !v.src) return;
+              const fullNm = (base + ' ' + (v.name || '')).trim();
+              const meta = {
+                name: v.name || '',
+                base: base,
+                outlineMode: v.outlineMode,
+                noOutline: !!v.noOutline,
+                physics: v.physics || null,
+                animEnabled: v.animEnabled,
+                animSpeed: v.animSpeed,
+                isSmoke: !!v.isSmoke,
+                dnaFx: (catKey === 'DNA' && /diamond/i.test(fullNm)) ? 'diamond' : null
+              };
+              _builtinMetaByCatSrc.set(catKey + '|' + v.src, meta);
+              if (!_builtinMetaBySrc.has(v.src)) _builtinMetaBySrc.set(v.src, meta);
+            });
+          });
+        });
+      }
+
+      function getCustomEntrySrc(entry) {
+        if (!entry) return null;
+        if (typeof entry === 'string') return entry;
+        if (typeof entry === 'object' && typeof entry.src === 'string') return entry.src;
+        return null;
+      }
+
+      function resolveCustomEntry(catKey, entry) {
+        if (!entry) return null;
+        if (typeof entry === 'object' && typeof entry.src === 'string' && entry.src) {
+          const rawMeta = entry.meta && typeof entry.meta === 'object' ? entry.meta : entry;
+          const hasExplicit = ('outlineMode' in rawMeta) || ('noOutline' in rawMeta) || ('physics' in rawMeta) || ('featuredType' in rawMeta) || ('dnaFx' in rawMeta) || ('name' in rawMeta);
+          if (hasExplicit) {
+            return { src: entry.src, meta: rawMeta };
+          }
+          _ensureBuiltinMetaIndex();
+          const bMeta = _builtinMetaByCatSrc.get(catKey + '|' + entry.src) || _builtinMetaBySrc.get(entry.src) || null;
+          return { src: entry.src, meta: bMeta };
+        }
+        if (typeof entry === 'string') {
+          _ensureBuiltinMetaIndex();
+          const bMeta = _builtinMetaByCatSrc.get(catKey + '|' + entry) || _builtinMetaBySrc.get(entry) || null;
+          return { src: entry, meta: bMeta };
+        }
+        return null;
+      }
+
+      function buildCustomItemRecord(catKey, src, prevMeta) {
+        const baseRec = { category: catKey, src: src };
+        const pm = (prevMeta && typeof prevMeta === 'object') ? prevMeta : null;
+        const hasPrevMeta = !!(pm && (('outlineMode' in pm) || ('noOutline' in pm) || ('physics' in pm) || ('featuredType' in pm) || ('dnaFx' in pm) || ('name' in pm) || ('isSmoke' in pm)));
+        let meta = null;
+        if (hasPrevMeta) {
+          meta = pm;
+        } else if (src) {
+          _ensureBuiltinMetaIndex();
+          meta = _builtinMetaByCatSrc.get(catKey + '|' + src) || _builtinMetaBySrc.get(src) || null;
+        }
+        const defaultPhys = (catKey === 'Hair' || catKey === 'Special Hair') ? { enabled: true, type: 'hair', strength: 1.0, speed: 1.0 } : null;
+        baseRec.name = (meta && meta.name) ? String(meta.name) : '';
+        baseRec.base = (meta && meta.base) ? String(meta.base) : '';
+        baseRec.outlineMode = (meta && meta.outlineMode) ? meta.outlineMode : 'auto';
+        baseRec.noOutline = !!(meta && meta.noOutline);
+        baseRec.physics = (meta && meta.physics !== undefined) ? (meta.physics ? JSON.parse(JSON.stringify(meta.physics)) : null) : defaultPhys;
+        baseRec.animEnabled = (meta && meta.animEnabled !== undefined) ? meta.animEnabled : true;
+        baseRec.animSpeed = (meta && typeof meta.animSpeed === 'number') ? meta.animSpeed : 1;
+        const _fullNm = ((baseRec.base || '') + ' ' + (baseRec.name || '')).trim();
+        baseRec.featuredType = (meta && meta.featuredType) ? meta.featuredType : (_fullNm ? getFeatured30Type(catKey, null, _fullNm) : null);
+        baseRec.dnaFx = (meta && meta.dnaFx) ? meta.dnaFx : null;
+        baseRec.isSmoke = !!(meta && meta.isSmoke);
+        if (pm && pm.relicEnchant !== undefined) baseRec.relicEnchant = pm.relicEnchant;
+        if (pm && pm.relicAuthor !== undefined) baseRec.relicAuthor = pm.relicAuthor;
+        if (pm && pm.relicExpCount !== undefined) baseRec.relicExpCount = pm.relicExpCount;
+        return baseRec;
       }
 
       function getActiveCustomSrcMap() {
@@ -19124,7 +19265,20 @@
         Object.entries(state.equippedCustom).forEach(([catKey, slotIdx]) => {
           const item = state.customItems[slotIdx];
           if (item && item.category === catKey && item.src) {
-            map[catKey] = item.src;
+            const rec = buildCustomItemRecord(catKey, item.src, item);
+            map[catKey] = {
+              src: rec.src,
+              name: rec.name,
+              base: rec.base,
+              outlineMode: rec.outlineMode,
+              noOutline: rec.noOutline,
+              physics: rec.physics,
+              animEnabled: rec.animEnabled,
+              animSpeed: rec.animSpeed,
+              featuredType: rec.featuredType,
+              dnaFx: rec.dnaFx,
+              isSmoke: rec.isSmoke
+            };
           }
         });
         return map;
@@ -19216,7 +19370,18 @@
           const groups = getGroups(k);
           const sel = state.selection[k];
           if (groups.length > 0 && (!sel || sel.g < 0 || sel.g >= groups.length)) {
-            state.selection[k] = getDefaultItemForCat(k) || { g: 0, v: 0 };
+            if (k === 'DNA') {
+              const _exSlot = isRoomEditMode() ? state.activeSlotIdx : -1;
+              const _freeDna = getUnlockedPairs('DNA').filter((p) => canEquipKey('DNA', p.variant, null, _exSlot).ok);
+              if (_freeDna.length > 0) {
+                const _defDna = getDefaultItemForCat('DNA');
+                const _defFree = _defDna && _freeDna.find((p) => p.g === _defDna.g && p.v === _defDna.v);
+                const _pick = _defFree || _freeDna[0];
+                state.selection['DNA'] = makeDnaSelection(_pick.g, _pick.v);
+              }
+            } else {
+              state.selection[k] = getDefaultItemForCat(k) || { g: 0, v: 0 };
+            }
           }
         });
 
@@ -19292,10 +19457,11 @@
           state.selection[k] = null;
         });
 
-        // Default / Unlocked DNA
+        // Default / Unlocked DNA (strict unique: never pick occupied DNA)
         const unlockedDna = getUnlockedPairs('DNA');
-        if (unlockedDna.length > 0) {
-          const pick = unlockedDna[Math.floor(Math.random() * unlockedDna.length)];
+        const freeDna = unlockedDna.filter((p) => canEquipKey('DNA', p.variant, null, -1).ok);
+        if (freeDna.length > 0) {
+          const pick = freeDna[Math.floor(Math.random() * freeDna.length)];
           state.selection['DNA'] = makeDnaSelection(pick.g, pick.v);
           state.rememberedVariant[`DNA:${pick.g}`] = pick.v;
         }
@@ -19399,7 +19565,11 @@
             return canEquipKey(k, vObj, null).ok;
           });
           if (unlocked.length === 0) {
-            next[k] = REQUIRED_PNG_KEYS.has(k) ? findDefaultPair(k) : null;
+            if (k === 'DNA') {
+              next['DNA'] = state.selection['DNA'] ? JSON.parse(JSON.stringify(state.selection['DNA'])) : (findFirstFreeUnlockedDna(state.activeSlotIdx) || findDefaultPair('DNA'));
+            } else {
+              next[k] = REQUIRED_PNG_KEYS.has(k) ? findDefaultPair(k) : null;
+            }
             return;
           }
           if (REQUIRED_PNG_KEYS.has(k)) {
@@ -19472,6 +19642,10 @@
           return canEquipKey(catKey, vObj, null).ok;
         });
         if (!unlocked.length) {
+          if (catKey === 'DNA') {
+            showToast(t('toastSpeciesAllUsed') || 'All unlocked species forms are already in use.', 4200);
+            return;
+          }
           pushUndo();
           delete state.equippedCustom[catKey];
           state.selection[catKey] = REQUIRED_PNG_KEYS.has(catKey) ? findDefaultPair(catKey) : null;
@@ -19850,8 +20024,9 @@
         const cMap = customSrcMap || {};
         const layers = [];
         DRAW_ORDER.forEach((k) => {
-          let src = cMap[k] || null;
-          let noOl = false;
+          const _cEntry = resolveCustomEntry(k, cMap[k]);
+          let src = _cEntry ? _cEntry.src : null;
+          let noOl = (_cEntry && _cEntry.meta) ? isNoOutlineVariant(_cEntry.meta) : false;
           if (!src) {
             const vObj = getSelectedVariantObj(k, selMap);
             if (vObj) {
@@ -20580,7 +20755,12 @@
 
       function isSmokeLayer(catKey, selMap, cMap) {
         if (cMap && cMap[catKey]) {
-          return /smoke/i.test(String(cMap[catKey]));
+          const _ce = resolveCustomEntry(catKey, cMap[catKey]);
+          if (_ce && _ce.meta) {
+            if (_ce.meta.isSmoke) return true;
+            if (/(?:^|[_s-])smoke(?:[_s-]|$)/i.test(String(_ce.meta.name || ''))) return true;
+          }
+          return /smoke/i.test(String((_ce && _ce.src) || cMap[catKey]));
         }
         const vObj = getSelectedVariantObj(catKey, selMap);
         if (!vObj) return false;
@@ -20677,8 +20857,8 @@
       }
 
       // Match 1 of the 30 featured items (returns null for non-featured items so v92 renders them untouched)
-      function getFeatured30Type(catKey, selMap) {
-        const nm = getSelectedFullName(catKey, selMap).toLowerCase();
+      function getFeatured30Type(catKey, selMap, overrideName) {
+        const nm = (typeof overrideName === 'string' ? overrideName : getSelectedFullName(catKey, selMap)).toLowerCase();
         if (/bubble|gum/.test(nm)) return 'gum';                                          // #1 Bubble Gum
         if (/halo/.test(nm)) return 'halo';                                               // #2 Halo
         if (/flame/.test(nm)) return 'flame';                                             // #3 NOL_Flame / Blue Flame
@@ -21035,27 +21215,162 @@
       const RIGID_ITEM_RE = /helmet|crown|halo|horn|robot|mech|armor|metal|iron|steel|gold|tv|box|bucket|pot|visor|glass|hard|cyber|knight|astronaut/i;
       function isSoftFabricLayer(catKey, selMap, cMap) {
         if (catKey !== 'Hat' && catKey !== 'Outerwear') return false;
-        if (cMap && cMap[catKey]) return true;
+        if (cMap && cMap[catKey]) {
+          const _ce = resolveCustomEntry(catKey, cMap[catKey]);
+          if (_ce && _ce.meta && _ce.meta.name) return !RIGID_ITEM_RE.test(String(_ce.meta.name));
+          return true;
+        }
         const vObj = getSelectedVariantObj(catKey, selMap);
         const nm = vObj ? String(vObj.name || '') : '';
         return !RIGID_ITEM_RE.test(nm);
       }
 
       // Gapless pixel-bridging renderer: stretches/fills any gap between adjacent shifted pixels with original color (v88)
-      function drawBridgedPixels44(ctxTarget, pts, calcOffX) {
+      const _dnaMask22Cache = new Map();
+      function getDnaMask22(dnaImg) {
+        if (!dnaImg || !dnaImg.src || !dnaImg.complete || !dnaImg.naturalWidth) return null;
+        if (_dnaMask22Cache.has(dnaImg.src)) return _dnaMask22Cache.get(dnaImg.src);
+        const pts = getLayerPixels22(dnaImg);
+        if (!pts || !pts.length) return null;
+        const mask = new Uint8Array(GRID_SIZE * GRID_SIZE);
+        for (let i = 0; i < pts.length; i++) mask[pts[i].y * GRID_SIZE + pts[i].x] = 1;
+        _dnaMask22Cache.set(dnaImg.src, mask);
+        return mask;
+      }
+
+      const _scalpDistCache = new Map();
+      function getScalpAnchorDistMap22(layerImg, dnaImg) {
+        if (!layerImg || !layerImg.src) return null;
+        const key = layerImg.src + '|' + (dnaImg && dnaImg.src ? dnaImg.src : '');
+        if (_scalpDistCache.has(key)) return _scalpDistCache.get(key);
+        const pts = getLayerPixels22(layerImg);
+        if (!pts || !pts.length) return null;
+        const N = GRID_SIZE * GRID_SIZE;
+        const layerMask = new Uint8Array(N);
+        for (let i = 0; i < pts.length; i++) layerMask[pts[i].y * GRID_SIZE + pts[i].x] = 1;
+        const dnaMask = getDnaMask22(dnaImg);
+        const dist = new Int16Array(N);
+        dist.fill(-1);
+        const q = new Int16Array(N);
+        let qh = 0, qt = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const x = pts[i].x, y = pts[i].y;
+          const idx = y * GRID_SIZE + x;
+          let anchored = false;
+          if (dnaMask) {
+            for (let dy = -1; dy <= 1 && !anchored; dy++) {
+              const ny = y + dy;
+              if (ny < 0 || ny >= GRID_SIZE) continue;
+              for (let dx = -1; dx <= 1; dx++) {
+                const nx = x + dx;
+                if (nx < 0 || nx >= GRID_SIZE) continue;
+                if (dnaMask[ny * GRID_SIZE + nx]) { anchored = true; break; }
+              }
+            }
+          } else {
+            if (Math.hypot(x - 10.5, y - 9.5) <= 4.3) anchored = true;
+          }
+          if (anchored) {
+            dist[idx] = 0;
+            q[qt++] = idx;
+          }
+        }
+        const d4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        while (qh < qt) {
+          const cur = q[qh++];
+          const cx = cur % GRID_SIZE, cy = (cur - cx) / GRID_SIZE;
+          const nd = dist[cur] + 1;
+          for (let k = 0; k < 4; k++) {
+            const nx = cx + d4[k][0], ny = cy + d4[k][1];
+            if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
+            const ni = ny * GRID_SIZE + nx;
+            if (layerMask[ni] && dist[ni] === -1) {
+              dist[ni] = nd;
+              q[qt++] = ni;
+            }
+          }
+        }
+        if (dnaMask) {
+          const compVisited = new Uint8Array(N);
+          for (let i = 0; i < pts.length; i++) {
+            const startIdx = pts[i].y * GRID_SIZE + pts[i].x;
+            if (dist[startIdx] !== -1 || compVisited[startIdx]) continue;
+            const comp = [];
+            let ch = 0;
+            comp.push(startIdx);
+            compVisited[startIdx] = 1;
+            let bestD2 = 1e9;
+            while (ch < comp.length) {
+              const cur = comp[ch++];
+              const cx = cur % GRID_SIZE, cy = (cur - cx) / GRID_SIZE;
+              for (let dy = 0; dy < GRID_SIZE; dy++) {
+                for (let dx = 0; dx < GRID_SIZE; dx++) {
+                  if (!dnaMask[dy * GRID_SIZE + dx]) continue;
+                  const d2 = (cx - dx) * (cx - dx) + (cy - dy) * (cy - dy);
+                  if (d2 < bestD2) bestD2 = d2;
+                }
+              }
+              for (let k = 0; k < 4; k++) {
+                const nx = cx + d4[k][0], ny = cy + d4[k][1];
+                if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
+                const ni = ny * GRID_SIZE + nx;
+                if (layerMask[ni] && dist[ni] === -1 && !compVisited[ni]) {
+                  compVisited[ni] = 1;
+                  comp.push(ni);
+                }
+              }
+            }
+            qh = 0; qt = 0;
+            for (let j = 0; j < comp.length; j++) {
+              const ci = comp[j];
+              const cx = ci % GRID_SIZE, cy = (ci - cx) / GRID_SIZE;
+              let minD2 = 1e9;
+              for (let dy = 0; dy < GRID_SIZE; dy++) {
+                for (let dx = 0; dx < GRID_SIZE; dx++) {
+                  if (!dnaMask[dy * GRID_SIZE + dx]) continue;
+                  const d2 = (cx - dx) * (cx - dx) + (cy - dy) * (cy - dy);
+                  if (d2 < minD2) minD2 = d2;
+                }
+              }
+              if (minD2 === bestD2) {
+                dist[ci] = 0;
+                q[qt++] = ci;
+              }
+            }
+            while (qh < qt) {
+              const cur = q[qh++];
+              const cx = cur % GRID_SIZE, cy = (cur - cx) / GRID_SIZE;
+              const nd = dist[cur] + 1;
+              for (let k = 0; k < 4; k++) {
+                const nx = cx + d4[k][0], ny = cy + d4[k][1];
+                if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) continue;
+                const ni = ny * GRID_SIZE + nx;
+                if (layerMask[ni] && dist[ni] === -1) {
+                  dist[ni] = nd;
+                  q[qt++] = ni;
+                }
+              }
+            }
+          }
+        }
+        _scalpDistCache.set(key, dist);
+        return dist;
+      }
+
+      function drawBridgedPixels44(ctxTarget, pts, calcOffX, calcOffY, dnaMask, distMap) {
         const rowMap = new Map();
         for (let i = 0; i < pts.length; i++) {
           const pt = pts[i];
-          const offX = calcOffX(pt);
-          const item = { x: pt.x, y: pt.y, col: pt.col, offX };
+          const offX = calcOffX ? calcOffX(pt) : 0;
+          const offY = calcOffY ? calcOffY(pt) : 0;
+          const item = { x: pt.x, y: pt.y, col: pt.col, offX, offY };
           if (!rowMap.has(pt.y)) rowMap.set(pt.y, new Map());
           rowMap.get(pt.y).set(pt.x, item);
         }
-
         rowMap.forEach((cols, y) => {
           cols.forEach((item, x) => {
             const x0 = x * 2 + item.offX;
-            const y0 = y * 2;
+            const y0 = y * 2 + item.offY;
             let w = 2;
             const rightItem = cols.get(x + 1);
             if (rightItem) {
@@ -21071,50 +21386,93 @@
               const downItem = nextRow.get(x);
               if (downItem) {
                 const downX0 = x * 2 + downItem.offX;
-                const gap = downX0 - x0;
-                if (gap > 2) ctxTarget.fillRect(x0 + 2, y0 + 1, gap - 2, 2);
-                else if (gap < -2) ctxTarget.fillRect(downX0 + 2, y0 + 1, -gap - 2, 2);
+                const downY0 = (y + 1) * 2 + downItem.offY;
+                const gapX = downX0 - x0;
+                if (gapX > 2) ctxTarget.fillRect(x0 + 2, y0 + 1, gapX - 2, 2);
+                else if (gapX < -2) ctxTarget.fillRect(downX0 + 2, y0 + 1, -gapX - 2, 2);
+                const gapY = downY0 - y0;
+                if (gapY > 2) ctxTarget.fillRect(x0, y0 + 2, 2, gapY - 2);
               }
             }
           });
         });
       }
 
-      function drawRadialHair44(ctxTarget, img, swayX, flipX) {
+      function drawRadialHair44(ctxTarget, img, swayX, flipX, dnaImg) {
         const pts = getLayerPixels22(img);
         if (!pts || !pts.length) {
           ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
           return;
         }
         const dir = flipX ? -swayX : swayX;
-        const headCx = 10.5;
-        const headCy = 9.5;
-        drawBridgedPixels44(ctxTarget, pts, (pt) => {
-          const dist = Math.hypot(pt.x - headCx, pt.y - headCy);
-          if (dist > 4.3 && dir !== 0) {
-            const w = Math.min(1.65, Math.pow((dist - 4.3) / 4.8, 1.35));
-            return Math.round(dir * w);
+        if (dir === 0) {
+          ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
+          return;
+        }
+        const distMap = getScalpAnchorDistMap22(img, dnaImg);
+        const dnaMask = getDnaMask22(dnaImg);
+        let maxD = 0, maxY = 0;
+        const ptSet = new Set();
+        for (let i = 0; i < pts.length; i++) {
+          ptSet.add(pts[i].y * GRID_SIZE + pts[i].x);
+          if (pts[i].y > maxY) maxY = pts[i].y;
+          if (distMap) {
+            const dv = distMap[pts[i].y * GRID_SIZE + pts[i].x];
+            if (dv > maxD) maxD = dv;
           }
-          return 0;
-        });
+        }
+        const sgn = dir > 0 ? 1 : -1;
+        const isLongHanging = (maxD >= 6 && maxY >= 17);
+        drawBridgedPixels44(ctxTarget, pts, (pt) => {
+          const d = distMap ? distMap[pt.y * GRID_SIZE + pt.x] : 0;
+          if (d <= 1) return 0;
+          const w = isLongHanging
+            ? ((d >= 6) ? 1.85 : Math.min(1.55, (d - 1) * 0.55))
+            : ((d >= 6) ? 1.65 : Math.min(1.36, (d - 1) * 0.45));
+          let off = Math.round(dir * w);
+          if (((d >= 3 && maxY < 15) || (d === 2 && pt.y <= 10 && maxY < 17 && pts.length >= 20)) && (!dnaMask || !dnaMask[pt.y * GRID_SIZE + pt.x])) {
+            const hasFwd = (pt.x + sgn >= 0 && pt.x + sgn < GRID_SIZE) && ptSet.has(pt.y * GRID_SIZE + (pt.x + sgn));
+            const hasDown = (pt.y + 1 < GRID_SIZE) && ptSet.has((pt.y + 1) * GRID_SIZE + pt.x);
+            if (hasFwd || hasDown) {
+              off += Math.round(dir * 0.45);
+            }
+          }
+          return off;
+        }, null, dnaMask, distMap);
       }
 
-      function drawSoftFabric44(ctxTarget, img, catKey, swayX, flipX) {
+      function drawSoftFabric44(ctxTarget, img, catKey, swayX, flipX, dnaImg, relDy) {
         const pts = getLayerPixels22(img);
         if (!pts || !pts.length) {
           ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
           return;
         }
         const dir = flipX ? -swayX : swayX;
+        const dyHat = relDy || 0;
+        if (dir === 0 && dyHat === 0) {
+          ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
+          return;
+        }
+        if (catKey === 'Hat') {
+          const distMap = getScalpAnchorDistMap22(img, dnaImg);
+          const dnaMask = getDnaMask22(dnaImg);
+          drawBridgedPixels44(ctxTarget, pts, (pt) => {
+            if (dir === 0) return 0;
+            const d = distMap ? distMap[pt.y * GRID_SIZE + pt.x] : 0;
+            if (d <= 1) return 0;
+            const w = Math.pow(Math.min(1, (d - 1) / 4.0), 1.35) * 0.95;
+            return Math.round(dir * 0.72 * w);
+          }, (pt) => {
+            if (dyHat === 0) return 0;
+            const d = distMap ? distMap[pt.y * GRID_SIZE + pt.x] : 0;
+            if (d <= 3) return 0;
+            return Math.round(dyHat * Math.min(1, (d - 3) / 2.0));
+          }, dnaMask, distMap);
+          return;
+        }
         drawBridgedPixels44(ctxTarget, pts, (pt) => {
           if (dir === 0) return 0;
-          if (catKey === 'Hat') {
-            const dist = Math.hypot(pt.x - 10.5, pt.y - 8.5);
-            if (dist > 4.8) {
-              const w = Math.min(1.15, Math.pow((dist - 4.8) / 5.2, 1.25));
-              return Math.round(dir * 0.72 * w);
-            }
-          } else if (catKey === 'Outerwear') {
+          if (catKey === 'Outerwear') {
             const low = Math.max(0, (pt.y - 15) / 6);
             const edge = Math.max(0, (Math.abs(pt.x - 10.5) - 3.8) / 5.5);
             const w = Math.min(1.15, low * 0.85 + edge * 0.45);
@@ -21133,7 +21491,7 @@
             if (low > 0.15) return Math.round(dir * 0.6 * low);
           }
           return 0;
-        });
+        }, null);
       }
 
 
@@ -21851,7 +22209,7 @@
         }
       }
 
-      function renderActiveCustomEffectsLayer(targetCtx, selMap, layerPos, tickNum, fxTransform) {
+      function renderActiveCustomEffectsLayer(targetCtx, selMap, layerPos, tickNum, fxTransform, customSrcMap) {
         if (!Array.isArray(CUSTOM_EFFECTS) || !CUSTOM_EFFECTS.length) return;
         const now = performance.now();
         const ownerIdx = (fxTransform && typeof fxTransform.slotIdx === 'number') ? fxTransform.slotIdx : -1;
@@ -21885,16 +22243,19 @@
         });
 
         const activeSel = selMap || state.selection || {};
+        const cMap = customSrcMap || {};
         const wornTags = new Set();
         const wornNames = new Set();
         DRAW_ORDER.forEach((catKey) => {
-          const vObj = getSelectedVariantObj(catKey, activeSel);
+          const _ce = cMap[catKey] ? resolveCustomEntry(catKey, cMap[catKey]) : null;
+          const vObj = (_ce && _ce.meta) ? _ce.meta : getSelectedVariantObj(catKey, activeSel);
           if (!vObj) return;
           if (vObj.name) wornNames.add(String(vObj.name).toLowerCase());
           getVariantTags(vObj, catKey).forEach((tg) => wornTags.add(normalizeCanonicalTag(tg)));
         });
         const slotObj = (ownerIdx >= 0 && state.slots[ownerIdx]) ? state.slots[ownerIdx] : resolveSlotForSelection(selMap);
         const isSlotOverclocked = !!(slotObj && slotObj.pet && slotObj.pet.overclocked === true);
+        const hasDetTick = (typeof tickNum === 'number' && !isNaN(tickNum));
 
         CUSTOM_EFFECTS.forEach((fx) => {
           if (!fx || fx.enabled === false) return;
@@ -21904,7 +22265,8 @@
           const hasBindings = bTags.length > 0 || bItems.length > 0;
           const matchesBinding = !hasBindings || bTags.some((tg) => wornTags.has(tg)) || bItems.some((nm) => wornNames.has(nm));
 
-          const _lp = getFxLoopFrameOrRest(fx, now);
+          const _useDet = (fx.trigger === 'idle' && fx.loop && hasDetTick);
+          const _lp = getFxLoopFrameOrRest(fx, _useDet ? (tickNum * MOTION_FPS_MS) : now);
           if (fx.trigger === 'overclock') {
             if (isSlotOverclocked && matchesBinding && !_lp.resting) {
               renderPixelEffectOnCtx44(targetCtx, fx, _lp.frameIdx, fxTransform);
@@ -21942,6 +22304,21 @@
         el.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scaleX(' + sx + ')';
       }
 
+      // v225 A: Dynamic Occlusion Repair (rest-coverage mask, exposed species arc recolour, delta-seam fill; integer/alpha255/zeroAA)
+      const _mRestCanvas = document.createElement('canvas');
+      _mRestCanvas.width = MOTION_SIZE; _mRestCanvas.height = MOTION_SIZE;
+      const _mRestCtx = _mRestCanvas.getContext('2d', { willReadFrequently: true });
+      const _mRestBaseCanvas = document.createElement('canvas');
+      _mRestBaseCanvas.width = MOTION_SIZE; _mRestBaseCanvas.height = MOTION_SIZE;
+      const _mRestBaseCtx = _mRestBaseCanvas.getContext('2d', { willReadFrequently: true });
+      const _mRestCovCanvas = document.createElement('canvas');
+      _mRestCovCanvas.width = MOTION_SIZE; _mRestCovCanvas.height = MOTION_SIZE;
+      const _mRestCovCtx = _mRestCovCanvas.getContext('2d', { willReadFrequently: true });
+      const _mLiveCovCanvas = document.createElement('canvas');
+      _mLiveCovCanvas.width = MOTION_SIZE; _mLiveCovCanvas.height = MOTION_SIZE;
+      const _mLiveCovCtx = _mLiveCovCanvas.getContext('2d', { willReadFrequently: true });
+
+
       function drawAnimatedAvatarFrame44(targetCtx, bgColor, selMap, customSrcMap, pose, transparentBg, useGameboy, ownerSlotIdx) {
         const p = pose || getIdlePose(0);
         const cMap = customSrcMap || {};
@@ -21950,17 +22327,31 @@
         _mOlCtx.imageSmoothingEnabled = false;
         _mFlCtx.clearRect(0, 0, MOTION_SIZE, MOTION_SIZE);
         _mFlCtx.imageSmoothingEnabled = false;
+        _mLiveCovCtx.clearRect(0, 0, MOTION_SIZE, MOTION_SIZE);
+        _mLiveCovCtx.imageSmoothingEnabled = false;
 
         let hasOutlineable = false;
+        let _hasUpperDelta = false;
+        let _sealLiveC = null, _sealLiveCtx = null, _sealRestC = null, _sealRestCtx = null;
+        let _dnaImg = null;
+        {
+          const _dEntry = resolveCustomEntry('DNA', cMap['DNA']);
+          let _dSrc = _dEntry ? _dEntry.src : null;
+          if (!_dSrc) { const _dv = getSelectedVariantObj('DNA', selMap); if (_dv) _dSrc = _dv.src; }
+          if (_dSrc) {
+            const _di = getCachedImage(_dSrc);
+            if (_di && _di.complete && _di.naturalWidth) _dnaImg = _di;
+          }
+        }
         const _explicitSlot = (typeof ownerSlotIdx === 'number' && ownerSlotIdx >= 0 && state.slots[ownerSlotIdx]) ? state.slots[ownerSlotIdx] : null;
         const _ovSlot = _explicitSlot || ((typeof resolveSlotForSelection === 'function') ? resolveSlotForSelection(selMap) : null);
         const _ovJit = (_ovSlot && _ovSlot.pet && _ovSlot.pet.overclocked && ((Math.floor(performance.now() / 110) % 10) === 1 || (Math.floor(performance.now() / 110) % 10) === 5)) ? 2 : 0;
         const _resolvedSlotIdx = (typeof ownerSlotIdx === 'number' && ownerSlotIdx >= 0) ? ownerSlotIdx : (_ovSlot ? state.slots.indexOf(_ovSlot) : -1);
         const _fxTransform = { tx: Math.round(p.walkX || 0) + _ovJit, ty: Math.round(p.bodyDy || 0), flipX: !!p.flipX, slotIdx: _resolvedSlotIdx };
 
-        function drawLayerTo(ctxTarget, img, catKey, includeFx) {
-          const dy = catKey === 'Wings' ? p.wingsDy
-            : (catKey === 'Hat' ? p.hatDy : p.bodyDy);
+        function drawLayerTo(ctxTarget, img, catKey, includeFx, cMeta) {
+          const _hatRelDy = (catKey === 'Hat') ? (Math.round(p.hatDy || 0) - Math.round(p.bodyDy || 0)) : 0;
+          const dy = catKey === 'Wings' ? p.wingsDy : p.bodyDy;
           ctxTarget.save();
           ctxTarget.imageSmoothingEnabled = false;
           ctxTarget.translate(Math.round(p.walkX || 0) + _ovJit, Math.round(dy));
@@ -21970,20 +22361,21 @@
             ctxTarget.scale((p.flipX ? -1 : 1) * sxVal, 1);
             ctxTarget.translate(-MOTION_SIZE / 2, 0);
           }
-          const _vObjLayer = getSelectedVariantObj(catKey, selMap);
+          const _vObjLayer = cMeta || getSelectedVariantObj(catKey, selMap);
           const _phys = _vObjLayer && _vObjLayer.physics;
           const _physSpd = (_phys && typeof _phys.speed === 'number' && _phys.speed > 0) ? _phys.speed : 1;
           const _physStr = (_phys && typeof _phys.strength === 'number') ? _phys.strength : 1;
           const _dynWave = Math.sin((p.smokeTick || 0) * 0.25 * _physSpd) * 2.2 * _physStr;
           const _rawSway = (_phys && _phys.enabled) ? _dynWave : ((p.hairTipX || p.hairMidX) * _physStr);
-          const _featType = getFeatured30Type(catKey, selMap);
+          const _cFullNm = cMeta ? (((cMeta.base || '') + ' ' + (cMeta.name || '')).trim()) : null;
+          const _featType = cMeta ? (cMeta.featuredType || getFeatured30Type(catKey, selMap, _cFullNm || '')) : getFeatured30Type(catKey, selMap);
           if (_vObjLayer && typeof _vObjLayer.src === 'string' && _vObjLayer.src.startsWith('data:image/gif') && _vObjLayer.animEnabled !== false) {
             if (typeof syncLiveGifOverlay === 'function' && includeFx) syncLiveGifOverlay(catKey, _vObjLayer.src, p, dy);
             ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
-          } else if (_phys && _phys.enabled && _phys.type === 'hair' && _rawSway !== 0) {
-            drawRadialHair44(ctxTarget, img, _rawSway, p.flipX);
+          } else if (_phys && _phys.enabled && _phys.type === 'hair' && _rawSway !== 0 && _featType !== 'zombie_brain') {
+            drawRadialHair44(ctxTarget, img, _rawSway, p.flipX, _dnaImg);
           } else if (_phys && _phys.enabled && _phys.type === 'cloth' && _rawSway !== 0) {
-            drawSoftFabric44(ctxTarget, img, catKey, _rawSway, p.flipX);
+            drawSoftFabric44(ctxTarget, img, catKey, _rawSway, p.flipX, _dnaImg, _hatRelDy);
           } else if (_phys && _phys.enabled && _phys.type === 'wing') {
             const wy = Math.round(Math.sin((p.smokeTick || 0) * 0.25 * _physSpd) * 2 * _physStr);
             ctxTarget.drawImage(img, 0, wy, MOTION_SIZE, MOTION_SIZE);
@@ -21998,21 +22390,24 @@
             }
           } else if (_phys && _phys.enabled === false) {
             ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
-          } else if ((catKey === 'Hair' || catKey === 'Special Hair') && _rawSway !== 0) {
-            drawRadialHair44(ctxTarget, img, _rawSway, p.flipX);
+          } else if ((catKey === 'Hair' || catKey === 'Special Hair') && _rawSway !== 0 && _featType !== 'zombie_brain') {
+            drawRadialHair44(ctxTarget, img, _rawSway, p.flipX, _dnaImg);
+          } else if (catKey === 'Hat' && (_hatRelDy !== 0 || (isSoftFabricLayer(catKey, selMap, cMap) && _rawSway !== 0))) {
+            const _hatSway = isSoftFabricLayer(catKey, selMap, cMap) ? _rawSway : 0;
+            drawSoftFabric44(ctxTarget, img, catKey, _hatSway, p.flipX, _dnaImg, _hatRelDy);
           } else if (isSoftFabricLayer(catKey, selMap, cMap) && _rawSway !== 0) {
-            drawSoftFabric44(ctxTarget, img, catKey, _rawSway, p.flipX);
+            drawSoftFabric44(ctxTarget, img, catKey, _rawSway, p.flipX, _dnaImg, 0);
           } else {
             ctxTarget.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
           }
           // v184: ALWAYS apply DNA blink overlay & Diamond glints regardless of physics/GIF branch!
           if (catKey === 'DNA' && p.blink) {
             const _dnaGrp = (selMap && selMap.DNA) ? getGroups('DNA')[selMap.DNA.g] : null;
-            drawDnaBlinkOverlay(ctxTarget, img, p.blink, _vObjLayer && _vObjLayer.name, _dnaGrp && _dnaGrp.base);
+            drawDnaBlinkOverlay(ctxTarget, img, p.blink, _vObjLayer && _vObjLayer.name, (cMeta && cMeta.base) || (_dnaGrp && _dnaGrp.base));
           }
           if (catKey === 'DNA' && includeFx) {
-              const _dnaNm = getSelectedFullName('DNA', selMap);
-              if (/diamond/i.test(_dnaNm)) {
+              const _dnaNm = cMeta ? (_cFullNm || '') : getSelectedFullName('DNA', selMap);
+              if ((cMeta && cMeta.dnaFx === 'diamond') || /diamond/i.test(_dnaNm)) {
                 const tk = p.smokeTick || 0;
                 const isMoving = (p.walkX !== 0 || p.bodyDy > 0 || (p.itemBurst || 0) > 0);
                 // Crystal glint anchor points along Diamond Rock's cyan crown & shoulders (44x44 grid)
@@ -22048,8 +22443,10 @@
         }
 
         DRAW_ORDER.forEach((k) => {
-          let src = cMap[k] || null;
-          let noOl = false;
+          const _cEntry = resolveCustomEntry(k, cMap[k]);
+          let src = _cEntry ? _cEntry.src : null;
+          let _cMeta = _cEntry ? _cEntry.meta : null;
+          let noOl = _cMeta ? isNoOutlineVariant(_cMeta) : false;
           if (!src) {
             const vObj = getSelectedVariantObj(k, selMap);
             if (vObj) {
@@ -22063,7 +22460,7 @@
           if (!noOl && k === 'Hat') {
             _mShCtx.clearRect(0, 0, MOTION_SIZE, MOTION_SIZE);
             _mShCtx.imageSmoothingEnabled = false;
-            drawLayerTo(_mShCtx, img, k, false);
+            drawLayerTo(_mShCtx, img, k, false, _cMeta);
             const shData = _mShCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
             const flImg = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE);
             const flData = flImg.data;
@@ -22084,9 +22481,30 @@
             }
             _mFlCtx.putImageData(flImg, 0, 0);
           }
-          drawLayerTo(_mFlCtx, img, k, true);
+          drawLayerTo(_mFlCtx, img, k, true, _cMeta);
+          if (_dnaImg && (k === 'Hair' || k === 'Special Hair' || k === 'Hat')) {
+            if (!_sealLiveC) {
+              _sealLiveC = document.createElement('canvas'); _sealLiveC.width = MOTION_SIZE; _sealLiveC.height = MOTION_SIZE;
+              _sealLiveCtx = _sealLiveC.getContext('2d', { willReadFrequently: true }); _sealLiveCtx.imageSmoothingEnabled = false;
+              _sealRestC = document.createElement('canvas'); _sealRestC.width = MOTION_SIZE; _sealRestC.height = MOTION_SIZE;
+              _sealRestCtx = _sealRestC.getContext('2d', { willReadFrequently: true }); _sealRestCtx.imageSmoothingEnabled = false;
+            }
+            _hasUpperDelta = true;
+            drawLayerTo(_sealLiveCtx, img, k, false, _cMeta);
+            _sealRestCtx.save();
+            _sealRestCtx.imageSmoothingEnabled = false;
+            _sealRestCtx.translate(Math.round(p.walkX || 0) + _ovJit, Math.round(p.bodyDy || 0));
+            const _sxR = (typeof p.scaleX === 'number' && p.scaleX !== 1) ? p.scaleX : 1;
+            if (p.flipX || _sxR !== 1) {
+              _sealRestCtx.translate(MOTION_SIZE / 2, 0);
+              _sealRestCtx.scale((p.flipX ? -1 : 1) * _sxR, 1);
+              _sealRestCtx.translate(-MOTION_SIZE / 2, 0);
+            }
+            _sealRestCtx.drawImage(img, 0, 0, MOTION_SIZE, MOTION_SIZE);
+            _sealRestCtx.restore();
+          }
           if (!noOl) {
-            drawLayerTo(_mOlCtx, img, k, false);
+            drawLayerTo(_mOlCtx, img, k, false, _cMeta);
             hasOutlineable = true;
           }
         });
@@ -22098,12 +22516,13 @@
           targetCtx.fillRect(0, 0, MOTION_SIZE, MOTION_SIZE);
         }
 
+        // Scalp-anchor fixed roots: zero seam/exposure at source, rest/idle pixel-identical
         fillInteriorHolesNearest(_mFlCtx, MOTION_SIZE);
         const _hasEat = !!(p.eatFood && p.eatFood.px && p.eatFrame > 0);
         const _eatMask = new Uint8Array(MOTION_SIZE * MOTION_SIZE);
+        const flData = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
         if (hasOutlineable) {
           const olData = _mOlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
-          const flData = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
           targetCtx.fillStyle = OUTLINE_COLOR;
           const dirs = [[2, 0], [-2, 0], [0, 2], [0, -2], [1, 0], [-1, 0], [0, 1], [0, -1]];
           for (let y = 0; y < MOTION_SIZE; y++) {
@@ -22132,16 +22551,73 @@
             }
           }
         } else {
-          const flData = _mFlCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
           for (let idx = 0; idx < MOTION_SIZE * MOTION_SIZE; idx++) {
             if (flData[idx * 4 + 3] >= 128) _eatMask[idx] = 1;
           }
         }
 
-        renderActiveCustomEffectsLayer(targetCtx, selMap, 'behind', p.smokeTick || 0, _fxTransform);
+        renderActiveCustomEffectsLayer(targetCtx, selMap, 'behind', p.smokeTick || 0, _fxTransform, cMap);
         targetCtx.drawImage(_mFlCanvas, 0, 0, MOTION_SIZE, MOTION_SIZE);
         fillInteriorHolesWithMask(targetCtx, _eatMask, MOTION_SIZE);
-        renderActiveCustomEffectsLayer(targetCtx, selMap, 'front', p.smokeTick || 0, _fxTransform);
+        if (_hasUpperDelta && _dnaImg && _sealLiveCtx && _sealRestCtx) {
+          const _sealBaseC = document.createElement('canvas'); _sealBaseC.width = MOTION_SIZE; _sealBaseC.height = MOTION_SIZE;
+          const _sealBaseCtx = _sealBaseC.getContext('2d', { willReadFrequently: true }); _sealBaseCtx.imageSmoothingEnabled = false;
+          _sealBaseCtx.save();
+          _sealBaseCtx.translate(Math.round(p.walkX || 0) + _ovJit, Math.round(p.bodyDy || 0));
+          const _sxB = (typeof p.scaleX === 'number' && p.scaleX !== 1) ? p.scaleX : 1;
+          if (p.flipX || _sxB !== 1) {
+            _sealBaseCtx.translate(MOTION_SIZE / 2, 0);
+            _sealBaseCtx.scale((p.flipX ? -1 : 1) * _sxB, 1);
+            _sealBaseCtx.translate(-MOTION_SIZE / 2, 0);
+          }
+          _sealBaseCtx.drawImage(_dnaImg, 0, 0, MOTION_SIZE, MOTION_SIZE);
+          _sealBaseCtx.restore();
+          const _bD = _sealBaseCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
+          const _rD = _sealRestCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
+          const _lD = _sealLiveCtx.getImageData(0, 0, MOTION_SIZE, MOTION_SIZE).data;
+          const _n4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+          const _adj4 = (arr, px, py) => {
+            for (let k4 = 0; k4 < 4; k4++) {
+              const nx = px + _n4[k4][0], ny = py + _n4[k4][1];
+              if (nx < 0 || nx >= MOTION_SIZE || ny < 0 || ny >= MOTION_SIZE) continue;
+              if (arr[(ny * MOTION_SIZE + nx) * 4 + 3] >= 128) return true;
+            }
+            return false;
+          };
+          for (let py = 0; py < MOTION_SIZE; py++) {
+            for (let px = 0; px < MOTION_SIZE; px++) {
+              const i4 = (py * MOTION_SIZE + px) * 4;
+              if (flData[i4 + 3] >= 128) continue;
+              if (_bD[i4 + 3] >= 128) continue;
+              if (!_adj4(_bD, px, py)) continue;
+              if (!_adj4(_lD, px, py) && !_adj4(_rD, px, py)) continue;
+              if (_rD[i4 + 3] < 128 && _adj4(_rD, px, py)) continue;
+              let _rS = 0, _gS = 0, _bS = 0, _foundS = 0;
+              const _srcs = [_lD, _rD, _bD];
+              for (let _si = 0; _si < 3 && !_foundS; _si++) {
+                const _sD = _srcs[_si];
+                for (let _rad = 1; _rad <= 2 && !_foundS; _rad++) {
+                  for (let _dy = -_rad; _dy <= _rad && !_foundS; _dy++) {
+                    for (let _dx = -_rad; _dx <= _rad; _dx++) {
+                      if (Math.max(Math.abs(_dx), Math.abs(_dy)) !== _rad) continue;
+                      const nx = px + _dx, ny = py + _dy;
+                      if (nx < 0 || nx >= MOTION_SIZE || ny < 0 || ny >= MOTION_SIZE) continue;
+                      const ni4 = (ny * MOTION_SIZE + nx) * 4;
+                      if (_sD[ni4 + 3] < 128) continue;
+                      if (isOutlineRgb(_sD[ni4], _sD[ni4 + 1], _sD[ni4 + 2])) continue;
+                      _rS = _sD[ni4]; _gS = _sD[ni4 + 1]; _bS = _sD[ni4 + 2]; _foundS = 2; break;
+                    }
+                  }
+                }
+              }
+              if (_foundS) {
+                targetCtx.fillStyle = 'rgb(' + _rS + ',' + _gS + ',' + _bS + ')';
+                targetCtx.fillRect(px, py, 1, 1);
+              }
+            }
+          }
+        }
+        renderActiveCustomEffectsLayer(targetCtx, selMap, 'front', p.smokeTick || 0, _fxTransform, cMap);
 
         // Crisp 100% Pixel-Art Eating Motion using the EXACT fed food (Zero Anti-Aliasing) (v101 + v195 hole-free)
         if (_hasEat) {
@@ -22544,6 +23020,11 @@
 
       // BOTTOM 5-ROOM BAR (DNA-preserving outfit update, confirm before DNA reset)
       function commitSaveToRoom(idx, keepPet) {
+        const _commitDnaVar = getSelectedVariantObj('DNA', state.selection);
+        if (_commitDnaVar) {
+          const _commitDnaChk = canEquipKey('DNA', _commitDnaVar, null, idx);
+          if (!_commitDnaChk.ok) { notifyWornByOther(_commitDnaChk.ownerSlot, true); return; }
+        }
         renderAvatar();
         const thumb = avatarCanvas.toDataURL('image/png');
         const prev = state.slots[idx];
@@ -22652,6 +23133,11 @@
       }
 
       function saveToSlot(idx) {
+        const _curDnaVar = getSelectedVariantObj('DNA', state.selection);
+        if (_curDnaVar) {
+          const _dnaChk = canEquipKey('DNA', _curDnaVar, null, idx);
+          if (!_dnaChk.ok) { notifyWornByOther(_dnaChk.ownerSlot, true); return; }
+        }
         const existing = state.slots[idx];
         if (!existing) {
           commitSaveToRoom(idx, false);
@@ -23103,7 +23589,7 @@
               return;
             }
             pushUndo();
-            state.customItems[slotIdx] = { category: item.category, src: item.src };
+            state.customItems[slotIdx] = buildCustomItemRecord(item.category, item.src, item);
             state.equippedCustom[item.category] = slotIdx;
             state.selection[item.category] = null;
             enforceRules(item.category);
@@ -23121,9 +23607,10 @@
       }
 
 
-      // v209 A: Variant-level Item Exclusivity (HARD unavailable for other crew; DNA/Background/isDefault exempt)
+      // v225 B: Strict Variant-level Exclusivity (ALL strict unique including DNA::<variant.name>; NO default exemption)
       function isExclusivityExempt(catKey, variantObj) {
-        if (!catKey || catKey === 'DNA' || catKey === 'Background' || catKey === 'TreasureChest') return true;
+        if (!catKey || catKey === 'Background' || catKey === 'TreasureChest') return true;
+        if (catKey === 'DNA') return false;
         if (variantObj && variantObj.isDefault) return true;
         return false;
       }
@@ -23135,7 +23622,6 @@
           if (!sl || sIdx === skipIdx) return;
           if (sl.selection) {
             DRAW_ORDER.forEach((cat) => {
-              if (cat === 'DNA') return;
               const vObj = getSelectedVariantObj(cat, sl.selection);
               if (!vObj || isExclusivityExempt(cat, vObj)) return;
               const k = makeItemKey(cat, vObj.name);
@@ -23143,14 +23629,37 @@
             });
           }
           if (sl.customOverrides && typeof sl.customOverrides === 'object') {
-            Object.entries(sl.customOverrides).forEach(([cat, cSrc]) => {
-              if (!cSrc) return;
+            Object.entries(sl.customOverrides).forEach(([cat, cVal]) => {
+              const cSrc = getCustomEntrySrc(cVal);
+              if (!cSrc || cat === 'DNA') return;
               const ck = 'custom::' + cSrc;
               if (!map.has(ck)) map.set(ck, sIdx);
             });
           }
         });
         return map;
+      }
+
+      function findFirstFreeUnlockedDna(excludeSlotIdx, preferGroupIdx) {
+        const worn = getWornByMap(excludeSlotIdx);
+        const groups = getGroups('DNA');
+        if (typeof preferGroupIdx === 'number' && groups[preferGroupIdx]) {
+          const vars = groups[preferGroupIdx].variants || [];
+          for (let v = 0; v < vars.length; v++) {
+            if (isVariantUnlocked('DNA', vars[v]) && !worn.has(makeItemKey('DNA', vars[v].name))) {
+              return makeSelectionEntry('DNA', preferGroupIdx, v);
+            }
+          }
+        }
+        for (let g = 0; g < groups.length; g++) {
+          const vars = (groups[g] && groups[g].variants) || [];
+          for (let v = 0; v < vars.length; v++) {
+            if (isVariantUnlocked('DNA', vars[v]) && !worn.has(makeItemKey('DNA', vars[v].name))) {
+              return makeSelectionEntry('DNA', g, v);
+            }
+          }
+        }
+        return null;
       }
 
       function isDefaultUnlocked(catKey, itemName) {
@@ -23180,23 +23689,38 @@
         return makeSelectionEntry(catKey, 0, 0);
       }
 
-      function canEquipKey(catKey, variantObj, customSrc) {
+      function canEquipKey(catKey, variantObj, customSrc, excludeSlotIdx) {
+        const skipIdx = (typeof excludeSlotIdx === 'number') ? excludeSlotIdx : state.activeSlotIdx;
         if (customSrc) {
-          const worn = getWornByMap(state.activeSlotIdx);
+          if (catKey === 'DNA') return { ok: false, ownerSlot: -1 };
+          const worn = getWornByMap(skipIdx);
           const owner = worn.get('custom::' + customSrc);
           if (typeof owner === 'number') return { ok: false, ownerSlot: owner };
           return { ok: true, ownerSlot: -1 };
         }
         if (isExclusivityExempt(catKey, variantObj)) return { ok: true, ownerSlot: -1 };
-        const worn = getWornByMap(state.activeSlotIdx);
+        const worn = getWornByMap(skipIdx);
         const owner = worn.get(makeItemKey(catKey, variantObj.name));
         if (typeof owner === 'number') return { ok: false, ownerSlot: owner };
         return { ok: true, ownerSlot: -1 };
       }
 
-      function notifyWornByOther(ownerSlotIdx) {
+      function notifyWornByOther(ownerSlotIdx, isDna) {
         playSfx('undo');
-        showToast(t('toastWornByOther', ownerSlotIdx + 1));
+        const n = ownerSlotIdx + 1;
+        if (isDna) {
+          const msgMap = {
+            en: 'This form is already used by Crew ' + n + '. Choose another form.',
+            'zh-Hant': '此款式已由 Crew ' + n + ' 使用中，請選擇其他款式。',
+            'zh-Hans': '此款式已由 Crew ' + n + ' 使用中，请选择其他款式。',
+            ja: 'このフォームは Crew ' + n + ' が使用中です。別のフォームを選んでください。',
+            ko: '이 폼은 Crew ' + n + '이(가) 사용 중입니다. 다른 폼을 선택하세요.',
+            th: 'รูปแบบนี้ถูกใช้โดย Crew ' + n + ' แล้ว กรุณาเลือกรูปแบบอื่น'
+          };
+          showToast(msgMap[currentLang] || msgMap.en, 4200);
+          return;
+        }
+        showToast(t('toastWornByOther', n), 4200);
       }
 
       function sanitizeActiveAgainstWorn() {
@@ -23204,12 +23728,16 @@
         let changed = false;
         if (state.selection) {
           DRAW_ORDER.forEach((cat) => {
-            if (cat === 'DNA') return;
             const vObj = getSelectedVariantObj(cat, state.selection);
             if (!vObj || isExclusivityExempt(cat, vObj)) return;
             if (worn.has(makeItemKey(cat, vObj.name))) {
-              state.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
-              changed = true;
+              if (cat === 'DNA') {
+                const freeDna = findFirstFreeUnlockedDna(state.activeSlotIdx, state.selection.DNA && state.selection.DNA.g);
+                if (freeDna) { state.selection.DNA = freeDna; changed = true; }
+              } else {
+                state.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
+                changed = true;
+              }
             }
           });
         }
@@ -23235,15 +23763,45 @@
           if (!sl) continue;
           let slotChanged = false;
           if (sl.selection) {
+            if (sl.customOverrides && sl.customOverrides.DNA) {
+              delete sl.customOverrides.DNA;
+              slotChanged = true;
+              cleaned = true;
+            }
             DRAW_ORDER.forEach((cat) => {
-              if (cat === 'DNA') return;
               const vObj = getSelectedVariantObj(cat, sl.selection);
               if (!vObj || isExclusivityExempt(cat, vObj)) return;
               const k = makeItemKey(cat, vObj.name);
               if (seen.has(k)) {
-                sl.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
-                slotChanged = true;
-                cleaned = true;
+                if (cat === 'DNA') {
+                  const freeDna = findFirstFreeUnlockedDna(i, sl.selection.DNA && sl.selection.DNA.g);
+                  if (freeDna) {
+                    const freeVar = getSelectedVariantObj('DNA', { DNA: freeDna });
+                    sl.selection.DNA = freeDna;
+                    if (freeVar) seen.add(makeItemKey('DNA', freeVar.name));
+                    if (sl.pet) sl.pet.dnaSig = getDnaSignature(sl.selection);
+                    slotChanged = true;
+                    cleaned = true;
+                  } else {
+                    // Exhausted legacy duplicate: retain without deleting or unlocking locked DNA
+                    if (!window._v225LegacyDupToasted) {
+                      window._v225LegacyDupToasted = true;
+                      const dupMsg = {
+                        en: 'Legacy duplicate species form retained. New duplicate placements are blocked.',
+                        'zh-Hant': '已保留舊存檔的重複款式，新增重複配置已停用。',
+                        'zh-Hans': '已保留旧存档的重复款式，新增重复配置已停用。',
+                        ja: '既存セーブの重複フォームは保持されます。新規の重複配置はブロックされます。',
+                        ko: '기존 세이브의 중복 폼은 유지됩니다. 새로운 중복 배치는 차단됩니다.',
+                        th: 'รูปแบบซ้ำจากเซฟเดิมถูกเก็บไว้แล้ว แต่ไม่สามารถวางซ้ำเพิ่มได้'
+                      };
+                      showToast(dupMsg[currentLang] || dupMsg.en, 4500);
+                    }
+                  }
+                } else {
+                  sl.selection[cat] = REQUIRED_PNG_KEYS.has(cat) ? findDefaultPair(cat) : null;
+                  slotChanged = true;
+                  cleaned = true;
+                }
               } else {
                 seen.add(k);
               }
@@ -23251,7 +23809,7 @@
           }
           if (sl.customOverrides && typeof sl.customOverrides === 'object') {
             Object.keys(sl.customOverrides).forEach((cat) => {
-              const cSrc = sl.customOverrides[cat];
+              const cSrc = getCustomEntrySrc(sl.customOverrides[cat]);
               if (!cSrc) return;
               const ck = 'custom::' + cSrc;
               if (seen.has(ck)) {
@@ -23271,7 +23829,7 @@
               _tctx.fillStyle = sl.bgColor || DEFAULT_BG_COLOR;
               _tctx.fillRect(0, 0, GRID_SIZE, GRID_SIZE);
               DRAW_ORDER.forEach((_k) => {
-                let _s = (sl.customOverrides && sl.customOverrides[_k]) || null;
+                let _s = getCustomEntrySrc(sl.customOverrides && sl.customOverrides[_k]);
                 if (!_s) { const _v = getSelectedVariantObj(_k, sl.selection); if (_v) _s = _v.src; }
                 if (_s) { const _im = getCachedImage(_s); if (_im && _im.complete) _tctx.drawImage(_im, 0, 0, GRID_SIZE, GRID_SIZE); }
               });
@@ -23279,10 +23837,20 @@
             } catch (_) {}
           }
         }
+        if (state.activeSlotIdx >= 0 && state.slots[state.activeSlotIdx] && state.slots[state.activeSlotIdx].selection && state.slots[state.activeSlotIdx].selection.DNA) {
+          state.selection.DNA = JSON.parse(JSON.stringify(state.slots[state.activeSlotIdx].selection.DNA));
+        }
         const worn = getWornByMap(state.activeSlotIdx);
         if (state.selection) {
           DRAW_ORDER.forEach((cat) => {
-            if (cat === 'DNA') return;
+            if (cat === 'DNA') {
+              const vObj = getSelectedVariantObj('DNA', state.selection);
+              if (vObj && worn.has(makeItemKey('DNA', vObj.name))) {
+                const freeDna = findFirstFreeUnlockedDna(state.activeSlotIdx, state.selection.DNA && state.selection.DNA.g);
+                if (freeDna) { state.selection.DNA = freeDna; cleaned = true; }
+              }
+              return;
+            }
             const vObj = getSelectedVariantObj(cat, state.selection);
             if (!vObj || isExclusivityExempt(cat, vObj)) return;
             if (worn.has(makeItemKey(cat, vObj.name))) {
@@ -23417,7 +23985,14 @@
             + (isCatBlocked ? ' disabled' : '')
             + (isWornByOther ? ' worn-by' : '');
           if (isWornByOther) {
-            card.setAttribute('aria-label', 'Crew ' + (wornCheck.ownerSlot + 1));
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+            card.setAttribute('aria-disabled', 'true');
+            card.setAttribute('aria-label', (activeVariant.name || group.base || cat.key) + ' (Crew ' + (wornCheck.ownerSlot + 1) + ')');
+            card.addEventListener('keydown', (ke) => {
+              if (ke.target && ke.target.closest && ke.target.closest('.nav-arrow')) return;
+              if (ke.key === 'Enter' || ke.key === ' ') { ke.preventDefault(); card.click(); }
+            });
             const wb = document.createElement('span');
             wb.className = 'item-worn-badge';
             wb.textContent = 'Crew ' + (wornCheck.ownerSlot + 1);
@@ -23473,7 +24048,7 @@
               }
               if (nextV < 0) {
                 const wc = canEquipKey(cat.key, activeVariant, null);
-                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0);
+                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0, cat.key === 'DNA');
                 return;
               }
               const nextVarObj = group.variants[nextV];
@@ -23504,7 +24079,7 @@
               }
               if (nextV < 0) {
                 const wc = canEquipKey(cat.key, activeVariant, null);
-                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0);
+                notifyWornByOther(wc.ownerSlot >= 0 ? wc.ownerSlot : 0, cat.key === 'DNA');
                 return;
               }
               const nextVarObj = group.variants[nextV];
@@ -23525,7 +24100,7 @@
 
           card.addEventListener('click', () => {
             if (isCatBlocked) { showToast(blockedMsg); return; }
-            if (isWornByOther) { notifyWornByOther(wornCheck.ownerSlot); return; }
+            if (isWornByOther) { notifyWornByOther(wornCheck.ownerSlot, cat.key === 'DNA'); return; }
             let clearedNew = false;
             unlockedVarIndices.forEach((vi) => {
               const vObj = group.variants[vi];
@@ -24221,7 +24796,7 @@
         if (img && !img.complete) img.onload = () => renderAvatar();
 
         pushUndo();
-        state.customItems[slotIdx] = { category: catKey, src: dataUrl };
+        state.customItems[slotIdx] = buildCustomItemRecord(catKey, dataUrl, state.customItems[slotIdx]);
         recordPetStat('draw', 3);
         addDiaryMemory('diaryFirstDraw');
 
@@ -25658,7 +26233,9 @@
           const finalSrc = decoded.src;
           const img = getCachedImage(finalSrc);
           if (img && !img.complete) img.onload = () => renderAvatar();
-          state.customItems[slotIdx] = { category: decoded.category, src: finalSrc, relicEnchant: decoded.relicEnchant || '', relicAuthor: decoded.relicAuthor || '', relicExpCount: decoded.relicExpCount || 0 };
+          const _prevQr = (state.customItems[slotIdx] && state.customItems[slotIdx].category === decoded.category) ? state.customItems[slotIdx] : null;
+          const _qrSeed = Object.assign({}, _prevQr || {}, decoded, { relicEnchant: decoded.relicEnchant || '', relicAuthor: decoded.relicAuthor || '', relicExpCount: decoded.relicExpCount || 0 });
+          state.customItems[slotIdx] = buildCustomItemRecord(decoded.category, finalSrc, _qrSeed);
           if (!(decoded.category === 'Eyewear' && isAlienDNA()) && !isRobotBlockedCat(decoded.category)) {
             const wc = canEquipKey(decoded.category, null, finalSrc);
             if (wc.ok) {
@@ -26400,7 +26977,7 @@
           px(sx + 2, sy + 2, 66, 1, 'rgba(8, 24, 8, 0.28)');
           px(sx + 2, sy + 2, 1, 66, 'rgba(8, 24, 8, 0.28)');
 
-          // GameBoy template disallows level frames (v209)
+          // GameBoy template disallows level frames (v225)
 
           // 5. Under-Screen Pixel Brand Label ("pi22x22el BOY")
           if (chkSocialWatermark.checked) {
@@ -27937,7 +28514,7 @@
             const wc = canEquipKey(item.category, null, item.src);
             if (!wc.ok) { notifyWornByOther(wc.ownerSlot); return; }
             pushUndo();
-            state.customItems[slotIdx] = { category: item.category, src: item.src };
+            state.customItems[slotIdx] = buildCustomItemRecord(item.category, item.src, item);
             state.equippedCustom[item.category] = slotIdx;
             state.selection[item.category] = null;
             enforceRules(item.category);
@@ -28172,12 +28749,10 @@
             await pushCloudSaveNow();
             return;
           }
-          const newEntry = {
+          const newEntry = Object.assign({
             id: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            category: latest.category,
-            src: latest.src,
             createdAt: Date.now()
-          };
+          }, buildCustomItemRecord(latest.category, latest.src, latest));
           personalGallery.unshift(newEntry);
           saveLocalSnapshot();
           if (state.activeTab === 'TreasureChest') renderDrawer();
@@ -28610,7 +29185,7 @@
         const _gObj = getGroups(catKey)[g];
         const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
         const _wc = canEquipKey(catKey, _vObj, null);
-        if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
+        if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot, catKey === 'DNA'); return; }
         if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
         if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
         if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -28897,7 +29472,7 @@
           const _gObj = getGroups(catKey)[g];
           const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
           const _wc = canEquipKey(catKey, _vObj, null);
-          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
+          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot, catKey === 'DNA'); return; }
           if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
           if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
         if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -29131,7 +29706,7 @@
               if (isRobotBlockedCat(it.catKey)) { showToast(t('toastRobotBlocked')); return; }
               if (it.catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
               const _wcShop = canEquipKey(it.catKey, it.variant, null);
-              if (!_wcShop.ok) { notifyWornByOther(_wcShop.ownerSlot); return; }
+              if (!_wcShop.ok) { notifyWornByOther(_wcShop.ownerSlot, it.catKey === 'DNA'); return; }
               pushUndo();
               delete state.equippedCustom[it.catKey];
               state.selection[it.catKey] = makeSelectionEntry(it.catKey, it.g, it.v);
@@ -29468,7 +30043,7 @@
           const _gObj = getGroups(catKey)[g];
           const _vObj = _gObj && _gObj.variants && _gObj.variants[v];
           const _wc = canEquipKey(catKey, _vObj, null);
-          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot); return; }
+          if (!_wc.ok) { notifyWornByOther(_wc.ownerSlot, catKey === 'DNA'); return; }
           if (catKey === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
           if (isRobotBlockedCat(catKey)) { showToast(t('toastRobotBlocked')); return; }
           if (catKey === 'Nose' && isNoNoseDNA()) { showToast(t('toastNoNose')); return; }
@@ -30949,7 +31524,7 @@
           const p = ensureSlotPet(sl);
           p.expeditions = (p.expeditions || 0) + 1;
         });
-        const _tfExp = (typeof evaluateTripleFormations === 'function') ? evaluateTripleFormations() : { goldTriples: 0, gemBonusMult: 1 };
+        const _tfExp = (typeof evaluateTripleFormations === 'function') ? evaluateTripleFormations() : { monkeyTriples: 0, gemBonusMult: 1 };
         const _relicExp = (typeof getActiveRelicBonuses === 'function') ? getActiveRelicBonuses(assignedRooms) : { gemPct: 0 };
         const _totalGemBonusPct = ((_tfExp.gemBonusMult - 1) * 100) + (_relicExp.gemPct || 0);
         if (_totalGemBonusPct > 0) {
@@ -31570,13 +32145,13 @@
          ========================================================= */
       const NOTICE_READ_KEY = 'pi22x22el_notice_seen_v41';
       const _V195_FALLBACK_ANN = [
-        { id: 'v209-update', tag: 'UPDATE', promo: false, date: '2026-12-17', titles: { en: 'v193 Update: New Effects & RPG Features!', 'zh-Hant': 'v193 更新：全新特效與 RPG 玩法上線！', 'zh-Hans': 'v193 更新：全新特效与 RPG 玩法上线！', ja: 'v193アップデート：新エフェクト＆RPG要素登場！', ko: 'v193 업데이트: 새 이펙트 & RPG 기능!', th: 'อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!' }, bodies: { en: 'Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!', 'zh-Hant': '蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！', 'zh-Hans': '蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！', ja: '蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！', ko: '스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!', th: 'อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!' } },
-        { id: 'v209-event',  tag: 'PROMO',  promo: true,  date: '2026-12-17', titles: { en: 'New Year Limited Event Kuji Now Open', 'zh-Hant': '新年限定特典賞開放中', 'zh-Hans': '新年限定特典赏开放中', ja: '新年限定イベントくじ開催中', ko: '신년 한정 이벤트 쿠지 오픈', th: 'กาชาอีเวนต์ปีใหม่เปิดแล้ว' }, bodies: { en: "Limited items are here for a short time — don't miss your chance to draw!", 'zh-Hant': '限定物品登場，活動期間限定，記得把握時間抽啦！', 'zh-Hans': '限定物品登场，活动期间限定，记得把握时间抽啦！', ja: '限定アイテム登場。期間限定なのでお見逃しなく！', ko: '한정 아이템 등장! 기간 한정이니 놓치지 마세요!', th: 'ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!' } }
+        { id: 'v225-update', tag: 'UPDATE', promo: false, date: '2026-12-17', titles: { en: 'v193 Update: New Effects & RPG Features!', 'zh-Hant': 'v193 更新：全新特效與 RPG 玩法上線！', 'zh-Hans': 'v193 更新：全新特效与 RPG 玩法上线！', ja: 'v193アップデート：新エフェクト＆RPG要素登場！', ko: 'v193 업데이트: 새 이펙트 & RPG 기능!', th: 'อัปเดต v193: เอฟเฟกต์ใหม่ & ฟีเจอร์ RPG!' }, bodies: { en: 'Steam Puff, Level Up, Kuji Shockwave and more effects are upgraded, plus Forbidden Dish, Stealth and Relic Awakening. Come try them!', 'zh-Hant': '蒸氣雲團、升級星衝、抽獎衝擊波等特效全面升級，新增禁忌料理、潛行與遺物覺醒玩法，快啲入嚟試下啦！', 'zh-Hans': '蒸气云团、升级星冲、抽奖冲击波等特效全面升级，新增禁忌料理、潜行与遗物觉醒玩法，快来试试吧！', ja: '蒸気・レベルアップ・くじ衝撃波などのエフェクトを刷新。禁忌料理・ステルス・遺物覚醒も追加！', ko: '스팀 퍼프, 레벨업, 쿠지 충격파 등 이펙트 업그레이드와 금기 요리·스텔스·유물 각성이 추가됐어요!', th: 'อัปเกรดเอฟเฟกต์ Steam Puff, Level Up, Kuji Shockwave และเพิ่มเมนูต้องห้าม ลอบเร้น และปลุกพลังเรลิก!' } },
+        { id: 'v225-event',  tag: 'PROMO',  promo: true,  date: '2026-12-17', titles: { en: 'New Year Limited Event Kuji Now Open', 'zh-Hant': '新年限定特典賞開放中', 'zh-Hans': '新年限定特典赏开放中', ja: '新年限定イベントくじ開催中', ko: '신년 한정 이벤트 쿠지 오픈', th: 'กาชาอีเวนต์ปีใหม่เปิดแล้ว' }, bodies: { en: "Limited items are here for a short time — don't miss your chance to draw!", 'zh-Hant': '限定物品登場，活動期間限定，記得把握時間抽啦！', 'zh-Hans': '限定物品登场，活动期间限定，记得把握时间抽啦！', ja: '限定アイテム登場。期間限定なのでお見逃しなく！', ko: '한정 아이템 등장! 기간 한정이니 놓치지 마세요!', th: 'ไอเทมลิมิเต็ดมาแล้ว ช่วงเวลาจำกัด อย่าพลาดนะ!' } }
       ];
       function _isOldSeedAnn(a) {
         if (!a || typeof a !== 'object') return true;
         const id = String(a.id || '').trim().toLowerCase();
-        if (/^v(42|18d|19d|20[0-8])-(update|event|gacha|level)$/.test(id)) return true;
+        if (/^v(42|18d|19d|20[0-9]|21[0-9]|22[0-4])-(update|event|gacha|level)$/.test(id)) return true;
         const enT = String((a.titles && a.titles.en) || a.title || '').trim();
         if (enT === 'RPG Phase 3 & Custom Studio Live!' || enT === 'New Year Limited Kuji Pool') return true;
         return false;
@@ -31952,6 +32527,11 @@
       function saveActiveOutfitToCrew() {
         ensureFirstCrewExists();
         const idx = state.activeSlotIdx >= 0 ? state.activeSlotIdx : 0;
+        const _curDnaVar = getSelectedVariantObj('DNA', state.selection);
+        if (_curDnaVar) {
+          const _dnaChk = canEquipKey('DNA', _curDnaVar, null, idx);
+          if (!_dnaChk.ok) { notifyWornByOther(_dnaChk.ownerSlot, true); return; }
+        }
         const existing = state.slots[idx];
         renderAvatar();
           const thumb = avatarCanvas.toDataURL('image/png');
@@ -32192,6 +32772,9 @@
 
         const dnaGroups = getGroups('DNA');
         const curSel = isChangingExisting ? state.selection['DNA'] : null;
+        // v225: New Crew must NOT exclude activeSlotIdx (active-slot exclusion trap fix)
+        const excludeIdx = isChangingExisting ? slotIdx : -1;
+        const wornMap = getWornByMap(excludeIdx);
 
         dnaGroups.forEach((group, gIdx) => {
           const unlockedVarIndices = [];
@@ -32204,16 +32787,44 @@
           const memKey = 'DNA:' + gIdx;
           let displayV = isSelectedGroup ? curSel.v : (state.rememberedVariant[memKey] ?? unlockedVarIndices[0]);
           if (!unlockedVarIndices.includes(displayV)) displayV = unlockedVarIndices[0];
+          // Prefer a free variant by default if the remembered one is occupied
+          if (!isSelectedGroup && wornMap.has(makeItemKey('DNA', group.variants[displayV].name))) {
+            const freeIdx = unlockedVarIndices.find((vi) => !wornMap.has(makeItemKey('DNA', group.variants[vi].name)));
+            if (typeof freeIdx === 'number') displayV = freeIdx;
+          }
           let posInUnlocked = unlockedVarIndices.indexOf(displayV);
 
           const card = document.createElement('div');
-          card.className = 'item-card' + (isSelectedGroup ? ' active' : '');
-
           const thumb = document.createElement('div');
           thumb.className = 'item-thumb';
           thumb.style.backgroundColor = 'var(--shell-bg)';
-          renderItemPreviewCanvas(thumb, 'DNA', group.variants[displayV], null);
+
+          const wornBadge = document.createElement('span');
+          wornBadge.className = 'item-worn-badge';
+          wornBadge.style.display = 'none';
           card.appendChild(thumb);
+          card.appendChild(wornBadge);
+
+          const syncCardState = () => {
+            const vObj = group.variants[displayV];
+            const ownerIdx = wornMap.has(makeItemKey('DNA', vObj.name)) ? wornMap.get(makeItemKey('DNA', vObj.name)) : -1;
+            const isActiveVar = isSelectedGroup && curSel != null && curSel.v === displayV;
+            card.className = 'item-card' + (isActiveVar ? ' active' : '') + (ownerIdx >= 0 ? ' worn-by' : '');
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+            if (ownerIdx >= 0) {
+              card.setAttribute('aria-disabled', 'true');
+              card.setAttribute('aria-label', (vObj.name || group.base) + ' (Crew ' + (ownerIdx + 1) + ')');
+              wornBadge.textContent = 'Crew ' + (ownerIdx + 1);
+              wornBadge.style.display = '';
+            } else {
+              card.removeAttribute('aria-disabled');
+              card.setAttribute('aria-label', vObj.name || group.base || 'Species');
+              wornBadge.style.display = 'none';
+            }
+            renderItemPreviewCanvas(thumb, 'DNA', vObj, null);
+          };
+          syncCardState();
 
           if (unlockedVarIndices.length > 1) {
             const nav = document.createElement('div');
@@ -32223,14 +32834,14 @@
             prevBtn.type = 'button';
             prevBtn.className = 'nav-arrow';
             prevBtn.setAttribute('aria-label', 'Previous');
-        prevBtn.setAttribute('title', 'Previous');
+            prevBtn.setAttribute('title', 'Previous');
             prevBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>';
             prevBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               posInUnlocked = (posInUnlocked - 1 + unlockedVarIndices.length) % unlockedVarIndices.length;
               displayV = unlockedVarIndices[posInUnlocked];
               state.rememberedVariant[memKey] = displayV;
-              renderItemPreviewCanvas(thumb, 'DNA', group.variants[displayV], null);
+              syncCardState();
               playSfx('pop');
             });
 
@@ -32238,14 +32849,14 @@
             nextBtn.type = 'button';
             nextBtn.className = 'nav-arrow';
             nextBtn.setAttribute('aria-label', 'Next');
-        nextBtn.setAttribute('title', 'Next');
+            nextBtn.setAttribute('title', 'Next');
             nextBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
             nextBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               posInUnlocked = (posInUnlocked + 1) % unlockedVarIndices.length;
               displayV = unlockedVarIndices[posInUnlocked];
               state.rememberedVariant[memKey] = displayV;
-              renderItemPreviewCanvas(thumb, 'DNA', group.variants[displayV], null);
+              syncCardState();
               playSfx('pop');
             });
 
@@ -32254,7 +32865,23 @@
             card.appendChild(nav);
           }
 
+          card.addEventListener('keydown', (ke) => {
+            if (ke.target && ke.target.closest && ke.target.closest('.nav-arrow')) return;
+            if (ke.key === 'Enter' || ke.key === ' ') { ke.preventDefault(); card.click(); }
+          });
+
           card.addEventListener('click', () => {
+            const vObj = group.variants[displayV];
+            // Own re-pick is a no-op (no pet reset!)
+            if (isChangingExisting && curSel != null && curSel.g === gIdx && curSel.v === displayV) {
+              closeSpeciesPicker();
+              return;
+            }
+            const chk = canEquipKey('DNA', vObj, null, excludeIdx);
+            if (!chk.ok) {
+              notifyWornByOther(chk.ownerSlot, true);
+              return;
+            }
             closeSpeciesPicker();
             createOrReplaceCrewWithSpecies(slotIdx, gIdx, displayV, isChangingExisting);
           });
@@ -32274,6 +32901,12 @@
         }
       }
       function createOrReplaceCrewWithSpecies(slotIdx, gIdx, vIdx, isChangingExisting) {
+        const _dnaGrp = getGroups('DNA')[gIdx];
+        const _dnaVar = _dnaGrp && _dnaGrp.variants && _dnaGrp.variants[vIdx];
+        if (_dnaVar) {
+          const _chk = canEquipKey('DNA', _dnaVar, null, isChangingExisting ? slotIdx : -1);
+          if (!_chk.ok) { notifyWornByOther(_chk.ownerSlot, true); return; }
+        }
         if (!isChangingExisting) initDefaultSelection();
         state.selection['DNA'] = makeDnaSelection(gIdx, vIdx);
         enforceRules('DNA');
@@ -32376,7 +33009,7 @@
             const card = document.createElement('div');
             card.className = 'v2-chest-card' + (isEq ? ' equipped' : '');
             card.innerHTML =
-              '<div class="item-thumb" style="width:58px;height:58px;background:' + state.bgColor + ';">' + (DUMMY_DNA_SRC ? '<img src="' + DUMMY_DNA_SRC + '" alt="" />' : '') + '<img src="' + item.src + '" alt="" /></div>' +
+              '<div class="item-thumb v2-chest-real-thumb" style="width:58px;height:58px;background:' + state.bgColor + ';"></div>' +
               '<span style="font-size:9.5px;font-weight:800;color:#300983;">' + getCatLabel(item.category) + '</span>' +
               '<div class="v2-chest-actions">' +
                 '<button class="v2-chest-btn wear" type="button">' + t('chestWear') + '</button>' +
@@ -32384,6 +33017,8 @@
                 '<button class="v2-chest-btn del" type="button">' + t('chestDel') + '</button>' +
               '</div>';
 
+            const chestThumbEl = card.querySelector('.v2-chest-real-thumb');
+            if (chestThumbEl) renderItemPreviewCanvas(chestThumbEl, item.category, { src: item.src, name: item.id || 'custom' }, DUMMY_DNA_SRC);
             card.querySelector('.wear').addEventListener('click', () => {
               if (slotIdx < 0) return;
               const wc = canEquipKey(item.category, null, item.src);
@@ -32391,7 +33026,7 @@
               if (item.category === 'Eyewear' && isAlienDNA()) { showToast(t('toastNoEyewear')); return; }
               if (isRobotBlockedCat(item.category)) { showToast(t('toastRobotBlocked')); return; }
               pushUndo();
-              state.customItems[slotIdx] = { category: item.category, src: item.src };
+              state.customItems[slotIdx] = buildCustomItemRecord(item.category, item.src, item);
               state.equippedCustom[item.category] = slotIdx;
               state.selection[item.category] = null;
               enforceRules(item.category);
@@ -32784,18 +33419,19 @@
             const img = getCachedImage(dataUrl);
             if (img && !img.complete) img.onload = () => renderAvatar();
             pushUndo();
-            state.customItems[slotIdx] = { category: catKey, src: dataUrl };
+            const _prevEditItem = (v2EditingChestIdx >= 0 && personalGallery[v2EditingChestIdx]) ? personalGallery[v2EditingChestIdx] : state.customItems[slotIdx];
+            const _builtRec = buildCustomItemRecord(catKey, dataUrl, _prevEditItem);
+            state.customItems[slotIdx] = _builtRec;
             recordPetStat('draw', 3);
             addDiaryMemory('diaryFirstDraw');
 
             if (v2EditingChestIdx >= 0 && personalGallery[v2EditingChestIdx]) {
-              personalGallery[v2EditingChestIdx].src = dataUrl;
-              personalGallery[v2EditingChestIdx].category = catKey;
+              Object.assign(personalGallery[v2EditingChestIdx], _builtRec);
               v2EditingChestIdx = -1;
             } else {
               const cap = getGalleryCapacity();
               if (personalGallery.length < cap) {
-                const newItem = { id: 'local_' + Date.now(), category: catKey, src: dataUrl, created_at: new Date().toISOString() };
+                const newItem = Object.assign({ id: 'local_' + Date.now(), created_at: new Date().toISOString() }, _builtRec);
                 personalGallery.unshift(newItem);
                 pushCloudGalleryItem(catKey, dataUrl);
               } else {
@@ -33086,37 +33722,37 @@
         en: {
           codexNameStealth: 'Phantom Thief', codexRiddleStealth: 'Wear Stealth gear in Ichiban Kuji to pilfer 1 normal item per week (-20% Bond).',
           codexNameRelic: 'Awakened Canvas Relic', codexRiddleRelic: 'Send a custom Canvas item on 5 expeditions to awaken an ancient enchantment.',
-          codexNameTriple: 'Triple Formation', codexRiddleTriple: 'Line up 3 Monkeys for daily snacks, or 3 Gold Crew for +25% GEM resonance.',
+          codexNameTriple: 'Triple Formation', codexRiddleTriple: 'Line up 3 Monkeys in a row for daily snack bonuses.',
           codexNameAlien: 'Midnight UFO Visitor', codexRiddleAlien: 'Keep an Alien in your Crew between 00:00 and 05:00 for a morning surprise.'
         },
         'zh-Hant': {
           codexNameStealth: '怪盜潛行者', codexRiddleStealth: '穿著 Stealth 裝備到一番賞，每週可免費偷取 1 件普通物品（Bond -20%）。',
           codexNameRelic: '覺醒聖遺物', codexRiddleRelic: '帶著自繪 Canvas 作品完成 5 次遠征，即可覺醒隨機附魔與作者印記。',
-          codexNameTriple: '三連共鳴陣', codexRiddleTriple: '同排集齊 3 隻猴子每日掉落食物，3 位金人類則觸發 GEM +25% 共鳴。',
+          codexNameTriple: '三連共鳴陣', codexRiddleTriple: '同排集齊 3 隻猴子每日掉落食物獎勵。',
           codexNameAlien: '深夜飛碟訪客', codexRiddleAlien: '於 00:00–05:00 期間讓外星人駐守 Crew，翌朝結算獲得星際紀念品。'
         },
         'zh-Hans': {
           codexNameStealth: '怪盗潜行者', codexRiddleStealth: '穿着 Stealth 装备到一番赏，每周可免费偷取 1 件普通物品（Bond -20%）。',
           codexNameRelic: '觉醒圣遗物', codexRiddleRelic: '带着自绘 Canvas 作品完成 5 次远征，即可觉醒随机附魔与作者印记。',
-          codexNameTriple: '三连共鸣阵', codexRiddleTriple: '同排集齐 3 只猴子每日掉落食物，3 位金人类则触发 GEM +25% 共鸣。',
+          codexNameTriple: '三连共鸣阵', codexRiddleTriple: '同排集齐 3 只猴子每日掉落食物奖励。',
           codexNameAlien: '深夜飞碟访客', codexRiddleAlien: '于 00:00–05:00 期间让外星人驻守 Crew，翌朝结算获得星际纪念品。'
         },
         ja: {
           codexNameStealth: '怪盗ステルス', codexRiddleStealth: 'Stealth装備で一番くじに行くと週1回通常アイテムを盗める（Bond -20%）。',
           codexNameRelic: '覚醒キャンバス遺物', codexRiddleRelic: '自作Canvas装備で遠征に5回行くとランダムエンチャントが覚醒。',
-          codexNameTriple: 'トリプル陣形', codexRiddleTriple: 'モンキー3体で毎日おやつ、ゴールド3体でGEM +25%共鳴。',
+          codexNameTriple: 'トリプル陣形', codexRiddleTriple: 'モンキー3体を並べると毎日おやつ報酬を獲得できます。',
           codexNameAlien: '深夜UFO訪問者', codexRiddleAlien: '00:00〜05:00にエイリアンをCrewに置くと翌朝ギフトが届く。'
         },
         ko: {
           codexNameStealth: '괴도 스텔스', codexRiddleStealth: 'Stealth 장비 착용 시 이치방쿠지에서 주 1회 일반 아이템 훔치기 (Bond -20%).',
           codexNameRelic: '각성 캔버스 유물', codexRiddleRelic: '자작 Canvas 아이템으로 원정 5회 완료 시 랜덤 인챈트 각성.',
-          codexNameTriple: '트리플 진형', codexRiddleTriple: '원숭이 3마리 배치 시 매일 간식, 골드 3명 배치 시 GEM +25%.',
+          codexNameTriple: '트리플 진형', codexRiddleTriple: '원숭이 3마리를 나란히 배치하면 매일 간식 보너스를 얻습니다.',
           codexNameAlien: '심야 UFO 방문객', codexRiddleAlien: '00:00~05:00 사이 외계인을 Crew에 두면 다음 날 아침 선물 정산.'
         },
         th: {
           codexNameStealth: 'จอมโจรล่องหน', codexRiddleStealth: 'สวมชุด Stealth ที่ตู้สุ่มเพื่อขโมยไอเทมทั่วไปฟรีสัปดาห์ละ 1 ชิ้น (Bond -20%)',
           codexNameRelic: 'เรลิกแคนวาสตื่นรู้', codexRiddleRelic: 'สวมไอเทมวาดเองออกสำรวจ 5 ครั้งเพื่อปลุกพลังสุ่ม',
-          codexNameTriple: 'ขบวนทัพสามประสาน', codexRiddleTriple: 'จัดลิง 3 ตัวรับขนมฟรี หรือร่างทอง 3 ตัวรับ GEM +25%',
+          codexNameTriple: 'ขบวนทัพสามประสาน', codexRiddleTriple: 'จัดลิง 3 ตัวเรียงกันเพื่อรับขนมฟรีประจำวัน',
           codexNameAlien: 'ผู้มาเยือน UFO เที่ยงคืน', codexRiddleAlien: 'ให้เอเลี่ยนเฝ้า Crew ช่วง 00:00-05:00 เพื่อรับของขวัญตอนเช้า'
         }
       };
@@ -33373,8 +34009,34 @@
       function reincarnateSlotSpecies(slotIdx, targetMatch, codexId, reasonKey, keepBondFull) {
         const slot = state.slots[slotIdx];
         if (!slot) return false;
-        const dnaTarget = findDnaTargetIndex(targetMatch);
-        if (!dnaTarget) return false;
+        // v225: pick first unoccupied variant matching targetMatch; defer with honest toast if occupied
+        const _wornRec = getWornByMap(slotIdx);
+        let dnaTarget = null;
+        const _dnaGrps = getGroups('DNA');
+        const _re = new RegExp(String(targetMatch || ''), 'i');
+        for (let gi = 0; gi < _dnaGrps.length && !dnaTarget; gi++) {
+          const g = _dnaGrps[gi];
+          const vars = (g && g.variants) || [];
+          for (let vi = 0; vi < vars.length; vi++) {
+            const v = vars[vi];
+            if ((_re.test(g.base || '') || _re.test(v.name || '')) && !_wornRec.has(makeItemKey('DNA', v.name))) {
+              dnaTarget = { g: gi, v: vi, variant: v, base: g.base };
+              break;
+            }
+          }
+        }
+        if (!dnaTarget) {
+          const _deferMsg = {
+            en: 'Transformation deferred: this species form is already occupied by another Crew.',
+            'zh-Hant': '變身暫緩：此種族款式已由其他 Crew 使用中。',
+            'zh-Hans': '变身暂缓：此种族款式已由其他 Crew 使用中。',
+            ja: '変身は保留されました：このフォームは他の Crew が使用中です。',
+            ko: '변신이 보류되었습니다: 이 폼은 다른 Crew가 사용 중입니다.',
+            th: 'เลื่อนการแปลงร่าง: รูปแบบนี้ถูกใช้โดย Crew อื่นแล้ว'
+          };
+          showToast(_deferMsg[currentLang] || _deferMsg.en, 4200);
+          return false;
+        }
 
         const pet = ensureSlotPet(slot);
         const oldName = getSlotDisplayName(slot, slotIdx);
@@ -33612,7 +34274,8 @@
               for (let k = 0; k < MAX_SLOTS; k++) {
                 if (isSlotUnlocked(k) && !state.slots[k]) { emptyIdx = k; break; }
               }
-              if (emptyIdx >= 0 && lavaTarget) {
+              const _lavaWorn = lavaTarget && lavaTarget.variant && getWornByMap(-1).has(makeItemKey('DNA', lavaTarget.variant.name));
+              if (emptyIdx >= 0 && lavaTarget && !_lavaWorn) {
                 const newSel = { DNA: { g: lavaTarget.g, v: lavaTarget.v } };
                 const newSlot = { bgColor: DEFAULT_BG_COLOR, selection: newSel, customOverrides: {}, thumb: '' };
                 newSlot.pet = createFreshPet(getDnaSignature(newSel));
@@ -33679,13 +34342,6 @@
           unlockCodexVariant('triple_formation');
           changed = true;
         }
-        if (tf.goldTriples > 0 && _p3Daily.tripleGoldGemBonusPct > 0) {
-          const dailyGoldGem = Math.max(1, Math.ceil(4 * (_p3Daily.tripleGoldGemBonusPct / 100)));
-          gachaState.tokens += dailyGoldGem;
-          unlockCodexVariant('triple_formation');
-          showToast(({ en: '👑 3Gold Daily Resonance: +' + dailyGoldGem + ' GEM!', 'zh-Hant': '👑 三金每日共鳴：+' + dailyGoldGem + ' GEM！', 'zh-Hans': '👑 三金每日共鸣：+' + dailyGoldGem + ' GEM！', ja: '👑 3ゴールド毎日共鳴：+' + dailyGoldGem + ' GEM！', ko: '👑 3골드 일일 공명: +' + dailyGoldGem + ' GEM!', th: '👑 โบนัส 3 ทองประจำวัน: +' + dailyGoldGem + ' GEM!' })[currentLang] || ('👑 3Gold Daily Resonance: +' + dailyGoldGem + ' GEM!'));
-          changed = true;
-        }
         checkAlienNightAbduction();
         if (changed) {
           saveGachaState();
@@ -33718,7 +34374,6 @@
           relicEnchantPool: rawPool,
           tripleMonkeyFoodBonus: Math.max(0, _p3Num(c, 'tripleMonkeyFoodBonus', 1)),
           tripleMonkeyFoodId: typeof c.tripleMonkeyFoodId === 'string' ? c.tripleMonkeyFoodId.trim() : '',
-          tripleGoldGemBonusPct: Math.max(0, _p3Num(c, 'tripleGoldGemBonusPct', 25)),
           alienAbductionChancePct: Math.max(0, Math.min(100, _p3Num(c, 'alienAbductionChancePct', 35))),
           alienStartHour: Math.max(0, Math.min(23, _p3Num(c, 'alienStartHour', 0))),
           alienEndHour: Math.max(0, Math.min(24, _p3Num(c, 'alienEndHour', 5))),
@@ -33840,22 +34495,17 @@
       }
 
       function evaluateTripleFormations() {
-        const rules = getPhase3Rules();
         let monkeyTriples = 0;
-        let goldTriples = 0;
         for (let row = 0; row < 2; row++) {
           for (let col = 0; col <= 2; col++) {
             const i0 = row * 5 + col;
             const sps = [state.slots[i0], state.slots[i0+1], state.slots[i0+2]].map((sl) => sl ? getSlotSpeciesCategory(sl) : '');
-            const raws = [state.slots[i0], state.slots[i0+1], state.slots[i0+2]].map((sl) => sl ? getSlotDnaRawName(sl).toLowerCase() : '');
             if (sps[0] === 'monkey' && sps[1] === 'monkey' && sps[2] === 'monkey') monkeyTriples++;
-            if (raws.every((r) => r.includes('gold'))) goldTriples++;
           }
         }
         return {
           monkeyTriples,
-          goldTriples,
-          gemBonusMult: (goldTriples > 0 && rules.tripleGoldGemBonusPct > 0) ? (1 + (rules.tripleGoldGemBonusPct / 100)) : 1
+          gemBonusMult: 1
         };
       }
 
@@ -34219,7 +34869,7 @@
       }
 
       /* =========================================================
-         v209: CHARACTER STATUS CLUSTER & DETAIL MODAL
+         v225: CHARACTER STATUS CLUSTER & DETAIL MODAL
          ========================================================= */
       function _escHtmlSt(s) {
         return String(s == null ? '' : s)
